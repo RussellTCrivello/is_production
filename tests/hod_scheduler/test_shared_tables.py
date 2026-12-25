@@ -40,6 +40,22 @@ class SharedTableTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             policy.sites({'sites': [{'location': 'Koppie'}, {'location': ''}]})
 
+    def test_recipient_locations_are_derived_from_explicit_selections(self):
+        rows = [
+            {'user': 'runner', 'hod_sites': '["Koppie", "Uitgevallen"]'},
+            {'user': 'other', 'hod_sites': '["Uitgevallen", "Gwab"]'},
+        ]
+        self.assertEqual(policy.recipient_locations(rows), ['Koppie', 'Uitgevallen', 'Gwab'])
+
+    def test_recipient_locations_reject_missing_or_invalid_selections(self):
+        for rows in (
+            [{'user': 'runner', 'hod_sites': '[]'}],
+            [{'user': 'runner', 'hod_sites': 'not-json'}],
+            [{'user': 'runner', 'hod_sites': '[null]'}],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                policy.recipient_locations(rows)
+
     def test_recipients_resolve_user_email_instead_of_cached_email(self):
         doc = recipient_document([{'user': 'juan', 'user_email': 'old@example.com'}])
         lookup = lambda user: {'email': 'juan@example.com', 'enabled': 1}
