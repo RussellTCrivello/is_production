@@ -2,21 +2,24 @@
 
 ## 2026-12-25 — fail-closed Arabic review workflow
 
-The localization tooling now separates Frappe-compatible review CSV columns
-from review metadata and checks placeholders, percent signs, HTML, comments,
-and entities. A new release auditor rejects fuzzy, empty, formatting-damaged,
-or source-incomplete catalogs instead of allowing Babel to omit fuzzy entries
-from an MO. The current-source POT has **7,888 msgids**; its regenerated
-temporary draft has **508 fuzzy matches and 7,380 untranslated entries**. It is
-not a release catalog. The earlier regeneration retained all 6,726 previous
-msgids and added 1,120; the latest native onboarding regeneration added six
-messages and replaced one intentionally shortened report description, and the
-floating checklist/tour added 17 source messages. See
-[`docs/localization.md`](localization.md) for commands and review boundaries.
-No model-generated Arabic was applied, and no release Arabic PO/MO/CSV or
-authenticated workstation RTL approval was produced. This localization-only
-update did not rerun a clean installation, migration, asset build, or browser
-validation; the earlier results remain separately recorded below.
+The localization tooling separates Frappe-compatible review CSV columns from
+review metadata and checks placeholders, percent signs, HTML, comments, and
+entities. A release auditor rejects fuzzy, empty, formatting-damaged, or
+source-incomplete catalogs instead of allowing Babel to omit fuzzy entries from
+an MO. The current-source POT has **7,888 msgids**. The uploaded machine-assisted
+Arabic draft now has a populated review value for every entry, but **every entry
+remains fuzzy and unapproved**; its exact coverage and fallback counts are in
+`is_production/locale/ar-machine-audit-summary.json` and
+[`docs/localization.md`](localization.md). The earlier memory-only regeneration
+retained all 6,726 previous msgids and added 1,120; the latest native onboarding
+regeneration added six messages and replaced one intentionally shortened report
+description, and the floating checklist/tour added 17 source messages. No
+approved release Arabic `ar.po`/`ar.mo`/`translations/ar.csv` or authenticated
+workstation RTL approval was produced. Machine-generated output is confined to
+the explicitly named draft artifacts and must not be installed as a release.
+This localization update did not rerun a clean installation, migration, asset
+build, or browser validation; the earlier results remain separately recorded
+below.
 
 The counts in the earlier sections below are historical snapshots from before
 this current-source regeneration; they are not the current POT/draft totals.
@@ -165,9 +168,10 @@ have **not** been verified here.
    never guessed or silently discarded.
 3. Complete the application-owned A&U database/report backend; the new module
    covers only pure summary/rounding operations.
-4. Complete professional Arabic translation and RTL review. The current POT is
-   only a source catalog; no final `locale/ar.po`, `translations/ar.csv`, MO,
-   or validated RTL artifact has been produced.
+4. Review the uploaded machine-assisted Arabic draft entry by entry, replace
+   source fallbacks and unsuitable model wording, and complete professional
+   Arabic translation and RTL review. No final `locale/ar.po`,
+   `translations/ar.csv`, MO, or validated RTL artifact has been produced.
 5. Review the repeated `execute` definitions in `productivity.py` behaviorally;
    do not delete them merely to make the file shorter.
 6. Add architectural CI checks for direct and transitive dependencies and
@@ -176,10 +180,13 @@ have **not** been verified here.
 
 ### Localization status
 
-- English remains the source language. Arabic is not complete.
+- English remains the source language. The uploaded Arabic file is a complete
+  machine-assisted **review draft**, not a completed or approved translation.
+  Every entry remains fuzzy; source fallbacks and unchanged model output are
+  listed in its review CSV and audit summary.
 - Preserve `{0}`, other placeholders, `%s`, HTML, acronyms, dates, units, and
   technical identifiers during translation. Reused translation-memory entries
-  remain fuzzy until reviewed in their actual app context.
+  and all model output remain fuzzy until reviewed in their actual app context.
 - The source extractor retains numeric, version, and time-only options as well
   as alphabetic messages; do not reintroduce an alphabetic-only filter.
 

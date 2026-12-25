@@ -1,0 +1,26 @@
+{
+  "messages": 7888,
+  "entries": 7888,
+  "translated_entries": 7888,
+  "untranslated_entries": 0,
+  "fuzzy_entries": 7888,
+  "token_mismatches": 0,
+  "unchanged_source_warnings": 1289,
+  "missing_from_po": 0,
+  "extra_in_po": 0,
+  "release_ready": false,
+  "status_counts": {
+    "model": 5940,
+    "model-unchanged": 1206,
+    "technical": 124,
+    "normalized-memory": 94,
+    "memory": 507,
+    "source-fallback": 17
+  },
+  "arabic_entries": 6247,
+  "source_fallbacks": 17,
+  "po": "is_production/locale/ar-machine-draft.po",
+  "csv": "is_production/locale/ar-machine-draft.csv",
+  "review_csv": "is_production/locale/ar-machine-review.csv",
+  "mo": null
+}

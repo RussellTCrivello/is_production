@@ -116,8 +116,9 @@ The following disposable validation was also performed in this workspace; it did
 not touch `site1.local` or a production database:
 
 - 32 focused onboarding Python tests, 16 onboarding JavaScript tests (the original
-  five plus eleven floating-component tests), and 11 translation tests passed;
-  Python compilation, JavaScript syntax checks, and `git diff --check` passed.
+  five plus eleven floating-component tests), and 15 translation tests (11 existing
+  plus four machine-draft tests) passed; Python compilation, JavaScript syntax
+  checks, and `git diff --check` passed.
 - A clean SQLite clone imported one Module Onboarding, six Onboarding Steps, one
   Form Tour with six steps, and the 49-block Production Workspace. A repeat
   migration exited 0, confirming idempotent record import. The existing 9 custom
@@ -138,16 +139,21 @@ not touch `site1.local` or a production database:
   `enable_onboarding = 0`, so that check attached the existing native widget
   directly rather than changing the site setting. No production or onboarding
   record was changed by the browser check.
-- The source POT now contains 7,888 messages. The temporary Arabic review draft
-  has 508 fuzzy matches, 7,380 untranslated entries, zero token mismatches, and
-  `release_ready = false`; no release Arabic PO/MO/CSV was produced.
+- The source POT now contains 7,888 messages. The uploaded machine-assisted
+  Arabic review draft has a populated review value for every entry, zero checked
+  token mismatches, and `release_ready = false` because every entry remains
+  fuzzy. It contains 6,247 Arabic-containing entries, 1,349 exact source-text
+  rows, and 17 explicit source fallbacks; coverage and fallback counts are in
+  `is_production/locale/ar-machine-audit-summary.json`, with row-level detail in
+  `ar-machine-review.csv`. No release Arabic PO/MO/CSV was produced.
 - Frappe printed its non-fatal flow-server setup warning after migration. Table-row
   tour steps, MariaDB, production migration/rollback, and authenticated Arabic/RTL
   workstation layouts remain unverified.
 
-The source POT is refreshed from the tracked application tree. A temporary Arabic
-review draft remains incomplete and unapproved; no `ar.po`, release `ar.mo`, or
-release Arabic CSV is produced by this onboarding change.
+The source POT is refreshed from the tracked application tree. The uploaded
+Arabic machine draft is for human review only; it is not an approved translation,
+and no `ar.po`, release `ar.mo`, or release Arabic CSV is produced by this
+onboarding change.
 
 ## Complete local update, build, migration, and restart commands
 
@@ -156,16 +162,33 @@ Run these commands **from the bench root**, the directory containing `apps/` and
 not executed against `site1.local` in this workspace:
 
 ```bash
-git -C apps/is_production pull
-bench build --app is_production
+cd ~/frappe-bench
+
+git -C apps/is_production fetch origin
+git -C apps/is_production checkout arena/0c16b09c-is-production
+git -C apps/is_production pull --ff-only origin arena/0c16b09c-is-production
+
+# Build this app and its production assets.
+bench build --app is_production --force --production
+
+# Build the entire configured bench, including Frappe and all installed apps.
+bench build
+
 bench --site site1.local migrate
 bench restart
 ```
 
+For a fresh clone where the local branch does not exist yet, use
+`git -C apps/is_production checkout -b arena/0c16b09c-is-production --track origin/arena/0c16b09c-is-production`
+instead of the `checkout` line. See [`local-development.md`](local-development.md)
+for prerequisites, new-site installation, focused tests, and the Arabic review
+commands.
+
 The app-only `bench build --app is_production --force --production` command was
-verified successfully in the disposable Node 24/SQLite runtime. The update,
-site migration, and restart sequence above was **not** executed against
-`site1.local` or a production site.
+verified successfully in the disposable Node 24/SQLite runtime. The full-bench
+build requires all configured apps and dependencies. The update, site
+migration, and restart sequence above was **not** executed against `site1.local`
+or a production site.
 
 Before running the migration on a real site, take the site's approved backup and
 complete the outstanding Engineering/ERPNext ownership, MPP 2 mapping, migration,

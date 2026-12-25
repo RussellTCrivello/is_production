@@ -5,6 +5,7 @@ Isambane Mining Frappe App for Production Records
 - [Mining Simulation](#mining-simulation)
 - [GIS Workstation (QGIS)](#gis-workstation-qgis)
 - [Acknowledgements and Licensing](#acknowledgements-and-licensing)
+- [Local development and verification](docs/local-development.md)
 
 #### Mining Simulation
 

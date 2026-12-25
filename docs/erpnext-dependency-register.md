@@ -144,22 +144,29 @@ decoupled**, not fully standalone.
 - `tools/extract_translations.py` uses the pinned Frappe v16.68.0 extractors;
   it retains numeric/time options and reports extraction errors separately.
 - `tools/build_translation_catalog.py` creates a POT and an explicitly fuzzy
-  Arabic review draft. It rejects translation-memory matches whose checked
-  placeholders, percent signs, HTML, comments, or entities differ. Its CSV
-  export uses `msgid,msgstr,msgctxt`; review status is separate in
+  memory-only Arabic review draft. It rejects translation-memory matches whose
+  checked placeholders, percent signs, HTML, comments, or entities differ. Its
+  CSV export uses `msgid,msgstr,msgctxt`; review status is separate in
   `ar-review.csv` (the Frappe row export is headerless), and neither draft CSV
   is import-ready.
+- `tools/build_arabic_machine_draft.py` creates the uploaded
+  `ar-machine-draft.po`, headerless `ar-machine-draft.csv`, and provenance-rich
+  `ar-machine-review.csv`. It uses exact/normalized translation memory and an
+  offline Argos model, preserves formatting through validation, and marks every
+  entry fuzzy. It never writes an MO. The model's attribution and reuse review
+  remain separate from structural validation.
 - `tools/validate_translation_catalog.py` is a fail-closed release gate. It
   rejects fuzzy, empty, formatting-damaged, or source-incomplete catalogs and
   verifies MO completeness before writing an optional MO. Babel otherwise
   omits fuzzy entries, so the fuzzy draft must not be compiled as a release.
-- Current regenerated temporary draft: **508 fuzzy matches, 7,380 untranslated,
-  0 formatting mismatches** across 7,888 entries. It is not a release catalog.
-  Final `locale/ar.po`,
-  `translations/ar.csv`, and MO remain outstanding. A disposable core-page
-  browser RTL check passed, but it does not validate the app's release catalog
-  or authenticated workstation layouts. See [`localization.md`](localization.md)
-  for the review workflow and current audit results.
+- The uploaded machine draft covers all 7,888 source identities with populated
+  review values and zero checked formatting mismatches. It is **not a release
+  catalog**: Arabic coverage, unchanged-source warnings, and source fallbacks
+  are recorded in `is_production/locale/ar-machine-audit-summary.json` and the
+  review CSV. Final `locale/ar.po`, `translations/ar.csv`, and MO remain
+  outstanding. A disposable core-page browser RTL check passed, but it does not
+  validate the app's release catalog or authenticated workstation layouts. See
+  [`localization.md`](localization.md) for the review workflow and audit.
 
 ## Verification commands
 
@@ -329,9 +336,11 @@ no backup or destructive migration was performed.
   to be configured; the successful disposable build is not deployment readiness.
 - Native GIS/QGIS validation requires MariaDB and the QGIS/PyQGIS toolchain.
   SQLite's BLOB/bbox fallback is not a claim of native spatial or QGIS support.
-- Arabic release artifacts (`ar.po`/`ar.mo`), professional translation review,
-  and authenticated app workstation/release-catalog RTL validation remain
-  outstanding. The fuzzy review draft is not a release catalog.
+- Arabic release artifacts (`ar.po`/`ar.mo`), professional review of the
+  uploaded machine-assisted draft (including its source fallbacks and unchanged
+  model output), license/attribution review, and authenticated app workstation/
+  release-catalog RTL validation remain outstanding. The fuzzy review draft is
+  not a release catalog.
 - Engineering ownership, external record migration, transitive dependency
   review, and normal-operation testing remain open. The application is still
   partially decoupled, and PR #2 is not approved for merge or deployment.

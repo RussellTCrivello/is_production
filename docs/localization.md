@@ -7,26 +7,67 @@ existing Frappe/Babel/gettext workflow. The regenerated source catalog contains
 **7,888 msgids** from the current tracked tree (ignored build/dependency
 directories are excluded). The latest native onboarding regeneration added six
 messages and replaced one over-length report description; the floating checklist
-and guided-tour presentation added 17 source messages. The earlier
-6,726-to-7,846 and 7,846-to-7,866 regenerations remain historical snapshots. The
-regenerated temporary review draft contains:
+and guided-tour presentation added 17 source messages. Earlier regeneration
+counts remain historical snapshots.
 
-- **508** exact Frappe/ERPNext translation-memory matches, all marked `fuzzy`;
-- **7,380** untranslated entries;
-- **0** rejected memory matches under the expanded formatting checks.
+The uploaded `is_production/locale/ar-machine-draft.*` files are a complete
+**machine-assisted review draft**: every one of the 7,888 source identities has
+a populated review value. This does **not** mean the Arabic is approved or
+linguistically complete. Every PO entry is marked `fuzzy`; the audit summary and
+review CSV identify Arabic coverage, unchanged source text, and source fallbacks.
+There is no approved `is_production/locale/ar.po`, release `ar.mo`, or release
+`translations/ar.csv`. No professional translation review or authenticated
+Arabic GIS/CAD workstation validation has been completed. Disposable core-page
+RTL checks do not approve the application catalog or its workstation layouts.
 
-This is a review draft, **not a completed Arabic release**. There is no approved
-`is_production/locale/ar.po`, release `ar.mo`, or release `translations/ar.csv`.
-No professional translation review or authenticated Arabic GIS/CAD workstation
-validation has been completed. Disposable core-page RTL checks do not approve
-the application catalog or its workstation layouts.
+### Final draft audit
 
-Normalized matches, fuzzy candidates, and offline-model suggestions are not
-automatically imported. In particular, the temporary Argos model output is an
-unapproved review experiment and is not used to populate the catalog; its
-license/attribution and linguistic quality remain unresolved. Technical
-identifiers, placeholders, HTML, entities, and numeric/time values must be
-preserved during human review.
+| Metric | Result |
+|---|---:|
+| Source identities / populated review values | 7,888 / 7,888 |
+| Entries containing Arabic | 6,247 |
+| Exact source-text rows in the review CSV | 1,349 |
+| Auditor unchanged-source warnings | 1,289 |
+| Explicit source fallbacks | 17 |
+| Fuzzy entries | 7,888 |
+| Empty entries / token mismatches | 0 / 0 |
+| Missing / extra source identities | 0 / 0 |
+| `release_ready` | `false` |
+
+The review statuses are **507** exact memory matches, **94** normalized memory
+matches, **124** technical values, **5,940** model translations, **1,206**
+unchanged model results, and **17** source fallbacks. These are review provenance
+counts, not approval counts.
+
+The earlier memory-only temporary draft had **508 fuzzy matches and 7,380
+untranslated entries**. It is not the uploaded machine draft and is not a
+release catalog.
+
+## Draft artifacts and provenance
+
+- `is_production/locale/ar-machine-draft.po`: PO review catalog; all entries are
+  fuzzy and no MO is written by the builder.
+- `is_production/locale/ar-machine-draft.csv`: headerless
+  `msgid,msgstr,msgctxt` rows for review/export.
+- `is_production/locale/ar-machine-review.csv`: the same rows plus status,
+  origin, issues, comments, and source locations.
+- `is_production/locale/ar-machine-audit-summary.json`: structural counts and
+  release-gate result.
+- `is_production/locale/ar-machine-draft.README.md`: provenance and safety
+  notice.
+
+The builder combines valid exact/normalized Frappe or ERPNext translation-memory
+matches, intentionally unchanged technical values, and output from the offline
+Argos `translate-en_ar` 1.0 model. The model README attributes OpenSubtitles,
+UNPC, and Stanza sources. Its reuse license/attribution and the linguistic
+quality of the output remain review items; no professional translator approval
+is claimed. Unsafe or empty model results are retained as explicit source
+fallbacks rather than being released with damaged placeholders, HTML, entities,
+percent signs, bare ampersands, or layout.
+
+Normalized matches and model suggestions are review candidates, not approved
+translations. Technical identifiers, placeholders, HTML, entities, numeric/time
+values, and literal punctuation must be preserved during human review.
 
 ## Source and draft commands
 
@@ -38,23 +79,37 @@ source tree and choose a temporary output directory:
 ```bash
 FRAPPE_SOURCE=/tmp/frappe_ref TR_OUT=/tmp/tr-current \
   python3 tools/extract_translations.py
+```
 
-python3 tools/build_translation_catalog.py /tmp/tr-current/msgids.json /tmp/tr-current/catalog \
+The original memory-only builder can still be used for comparison:
+
+```bash
+python3 tools/build_translation_catalog.py /tmp/tr-current/msgids.json \
+  /tmp/tr-current/catalog \
   --frappe-tm /tmp/tr/frappe_ar.json \
   --erpnext-tm /tmp/tr/erpnext_ar.json
 ```
 
-The builder writes:
+It writes `main.pot`, `ar-draft.po`, `ar-draft.csv`, and `ar-review.csv`. Its
+CSV files are review artifacts, not import-ready release files. Do not copy
+either one into `translations/` while any row is fuzzy or untranslated.
 
-- `main.pot`: the source template;
-- `ar-draft.po`: exact memory matches marked fuzzy and all other entries empty;
-- `ar-draft.csv`: headerless `msgid,msgstr,msgctxt` rows for review/export;
-- `ar-review.csv`: the same review data plus a header, status, comments, and locations.
+To regenerate the machine-assisted draft, use an environment with Babel,
+`ctranslate2`, and `sentencepiece`, and a converted Argos English/Arabic model:
 
-The CSV files are **review artifacts, not import-ready release files**. Do not
-copy either one into `translations/` while any row is fuzzy or untranslated.
-In particular, the review status belongs only in `ar-review.csv`; Frappe's old
-CSV importer interprets its third column as `msgctxt`.
+```bash
+python3 tools/build_arabic_machine_draft.py /tmp/tr-current/msgids.json \
+  /tmp/tr-current/machine-catalog \
+  --model-root /path/to/argos-en-ar/en_ar \
+  --frappe-tm /tmp/tr/frappe_ar.json \
+  --erpnext-tm /tmp/tr/erpnext_ar.json \
+  --audit-report /tmp/tr-current/machine-catalog/audit.json
+```
+
+The model and temporary translation-memory JSON files are not committed source
+artifacts. The supplied draft can be reviewed without installing the model.
+The builder tries whole messages first, then uses protected segments for
+rejected results. Every output row is checked again before the PO is written.
 
 ## Formatting and fuzzy safety
 
@@ -67,11 +122,9 @@ linguistic quality:
 - literal percent signs, including `100%` and `%%`;
 - HTML tag/comment order and HTML entities.
 
-A damaged memory match is left empty and reported as `rejected-mismatch` in the
-review CSV. Exact memory matches remain fuzzy until a translator reviews them in
-the actual application context. Unchanged Latin text can be intentional for a
-technical value, but it is listed as a human-review warning by the release
-auditor.
+The machine-draft builder additionally checks newline/layout preservation and
+literal ampersands. A damaged candidate is not accepted: it is retried with
+protected segments or retained as an explicit fuzzy source fallback.
 
 Babel's MO writer omits fuzzy messages. Therefore the draft must never be
 compiled as though it were a release: doing so would silently produce a partial
@@ -79,21 +132,24 @@ MO. `tools/validate_translation_catalog.py` makes that behavior fail closed.
 
 ## Audit and release gate
 
-Audit the current draft and save the complete report:
+Audit the uploaded draft and save the complete report:
 
 ```bash
-python3 tools/validate_translation_catalog.py /tmp/tr-current/catalog/ar-draft.po \
+python3 tools/validate_translation_catalog.py \
+  is_production/locale/ar-machine-draft.po \
   --inventory /tmp/tr-current/msgids.json \
-  --report /tmp/tr-current/catalog/audit.json
+  --report /tmp/tr-current/machine-catalog/audit.json
 ```
 
-The command exits nonzero for the current incomplete draft. Its summary should
-show 7,888 entries, 508 translated/fuzzy entries, 7,380 untranslated entries,
-zero formatting mismatches, and `release_ready: false`.
+The command is expected to exit nonzero while fuzzy entries remain. Its summary
+should show 7,888 entries, zero untranslated entries, zero checked formatting
+mismatches, zero missing/extra identities, and `release_ready: false`. The
+summary also reports unchanged-source warnings; those are human-review items,
+not proof of correct Arabic.
 
-Only after a human has filled every entry, reviewed every memory match, cleared
-fuzzy flags, and confirmed intentional unchanged technical values may the release
-PO be compiled:
+Only after a human has filled or corrected every entry, reviewed every memory
+and model match, cleared fuzzy flags, and confirmed intentional unchanged
+technical values may a separate release PO be compiled:
 
 ```bash
 python3 tools/validate_translation_catalog.py is_production/locale/ar.po \
@@ -119,8 +175,10 @@ actual application workstations and a record of the translator/reviewer.
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_translation*.py' -v
+python3 -m unittest tests.test_arabic_machine_draft -v
 ```
 
 The tests cover protected tokens, rejected formatting damage, fuzzy and empty
-entries, source-inventory mismatches, context preservation, and MO completeness.
-They do not establish translation quality or production readiness.
+entries, source-inventory mismatches, context preservation, MO completeness,
+whole-message/segmented fallback, and literal ampersand preservation. They do
+not establish translation quality or production readiness.
