@@ -551,13 +551,17 @@
         return call("dismiss_first_time", {});
     }
 
+    function shouldShowFirstTime(dashboard) {
+        return Boolean(dashboard && dashboard.first_time && !dashboard.native_onboarding_pending);
+    }
+
     function maybeShowFirstTime() {
         if (!hasDOM() || !root.frappe || !root.frappe.session || root.frappe.session.user === "Guest") return;
         const firstTimeKey = firstTimeStorageKey();
         try { if (sessionStorage.getItem(firstTimeKey)) return; sessionStorage.setItem(firstTimeKey, "1"); } catch (error) { return; }
         call("dashboard", { language: state.language }).then((response) => {
             const dashboard = message(response) || {};
-            if (!dashboard.first_time || !root.frappe.ui || !root.frappe.ui.Dialog) return;
+            if (!shouldShowFirstTime(dashboard) || !root.frappe.ui || !root.frappe.ui.Dialog) return;
             const introduction = (dashboard.lessons || []).find((lesson) => lesson.first_time);
             const dialog = new root.frappe.ui.Dialog({ title: translate("Welcome to Production"), fields: [] });
             dialog.show();
@@ -615,6 +619,7 @@
         routeParts,
         storageKeyForUser,
         firstTimeStorageKey,
+        shouldShowFirstTime,
         state,
     };
     root.IsProductionOnboarding = exported;

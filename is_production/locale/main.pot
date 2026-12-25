@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: is_production 1.0\n"
 "Report-Msgid-Bugs-To: developers@isambane.co.za\n"
-"POT-Creation-Date: 2026-12-25 17:10+0000\n"
+"POT-Creation-Date: 2026-12-25 17:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1225,7 +1225,7 @@ msgid "ADT Distance"
 msgstr ""
 
 #. Label of a shortcut in the Production Workspace
-#: production/workspace/production/production.json:656
+#: production/workspace/production/production.json:657
 msgid "ADT Hourly Productivity"
 msgstr ""
 
@@ -1677,12 +1677,22 @@ msgstr ""
 msgid "Add a recipient first."
 msgstr ""
 
+#. description in Form Tour step 5 of Hourly Production Form Tour
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:89
+msgid "Add and review truck rows, including loads and BCM values, before saving."
+msgstr ""
+
 #: templates/pages/survey_portal.py:128
 msgid "Add at least one Surveyed Values row before submitting."
 msgstr ""
 
 #: production/doctype/onboarding_lesson/onboarding_lesson.py:33
 msgid "Add at least one instructional step."
+msgstr ""
+
+#. description in Form Tour step 6 of Hourly Production Form Tour
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:106
+msgid "Add dozer rows where applicable and review the calculated production totals."
 msgstr ""
 
 #: public/js/gis_workstation/edit.js:331
@@ -3753,7 +3763,7 @@ msgstr ""
 #. Name of a Page
 #: production/page/bell_data_health/bell_data_health.js:180
 #: production/page/bell_data_health/bell_data_health.json:5
-#: production/workspace/production/production.json:705
+#: production/workspace/production/production.json:706
 msgid "Bell Data Health"
 msgstr ""
 
@@ -5950,6 +5960,11 @@ msgstr ""
 msgid "Choose 85% A & U or 100% A & U."
 msgstr ""
 
+#. description in Form Tour step 3 of Hourly Production Form Tour
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:55
+msgid "Choose Day or Night. The application derives the hour slot from the shift and hour values."
+msgstr ""
+
 #: production/owned/engineering/report/availability_and_utilisation_engine_(24)/availability_and_utilisation_engine_(24).py:33
 msgid "Choose Industry Formula or Isambane Formula."
 msgstr ""
@@ -6793,6 +6808,11 @@ msgstr ""
 msgid "Compare Revisions…"
 msgstr ""
 
+#. Description of a report in the Onboarding Step 'Review Daily Reporting'
+#: production/onboarding_step/review_daily_reporting/review_daily_reporting.json:16
+msgid "Compare daily totals with hourly records for the selected site and production date."
+msgstr ""
+
 #: public/js/cad_workstation/surface_commands.js:354
 msgid "Compare with"
 msgstr ""
@@ -6978,6 +6998,16 @@ msgstr ""
 msgid "Configure"
 msgstr ""
 
+#. Title of an Onboarding Step
+#: production/onboarding_step/configure_hourly_productivity_settings/configure_hourly_productivity_settings.json:19
+msgid "Configure Hourly Productivity Settings"
+msgstr ""
+
+#. Title of an Onboarding Step
+#: production/onboarding_step/configure_hourly_site_control/configure_hourly_site_control.json:19
+msgid "Configure Hourly Site Control"
+msgstr ""
+
 #. Description of the 'Recipients Per Site' (Table) field in DocType 'Pre Use Deviation Settings'
 #: production/doctype/pre_use_deviation_settings/pre_use_deviation_settings.json:23
 msgid "Configure recipients for open Pre-Use Deviation notifications by site."
@@ -7095,7 +7125,7 @@ msgid "Control Clerk"
 msgstr ""
 
 #. Label of a shortcut in the Production Workspace
-#: production/workspace/production/production.json:719
+#: production/workspace/production/production.json:720
 msgid "Control Room Corrections"
 msgstr ""
 
@@ -7414,6 +7444,13 @@ msgstr ""
 
 #: public/js/gis_workstation/BrowserPanel.vue:44
 msgid "Create one"
+msgstr ""
+
+#. Description of the Onboarding Step 'Configure Hourly Site Control'
+#: production/onboarding_step/configure_hourly_site_control/configure_hourly_site_control.json:5
+msgid ""
+"Create the site control record for the company, year, complex, and sites used by hourly "
+"production. Review existing control records before adding another."
 msgstr ""
 
 #. Label of the blocks_created (Int) field in DocType 'CAD Design Publication'
@@ -7893,7 +7930,7 @@ msgstr ""
 #. Name of a Page
 #: production/page/daily_availability_and_utilization_dashboard/daily_availability_and_utilization_dashboard.js:32
 #: production/page/daily_availability_and_utilization_dashboard/daily_availability_and_utilization_dashboard.json:18
-#: production/workspace/production/production.json:628
+#: production/workspace/production/production.json:629
 msgid "Daily A&U Engine Dashboard"
 msgstr ""
 
@@ -9381,7 +9418,7 @@ msgstr ""
 #: production/page/diesel_cap/diesel_cap.js:10 production/page/diesel_cap/diesel_cap.js:17
 #: production/page/diesel_cap/diesel_cap.js:37 production/page/diesel_cap/diesel_cap.json:5
 #: production/report/diesel_cap_report/diesel_cap_report.py:218
-#: production/workspace/production/production.json:712
+#: production/workspace/production/production.json:713
 msgid "Diesel Cap"
 msgstr ""
 
@@ -10089,11 +10126,13 @@ msgstr ""
 #. Name of a DocType
 #. Label of the dozer_production (Table) field in DocType 'Hourly Production'
 #. Label of the dozer_production (Table) field in DocType 'HP 2'
+#. title in Form Tour step 6 of Hourly Production Form Tour
 #. HTML of Print Format Hourly Production
 #. HTML of Print Format Hourly Production Report
 #. HTML of Print Format Summarized Hourly Production
 #: production/doctype/dozer_production/dozer_production.json:109
 #: production/doctype/hourly_production/hourly_production.json:155 production/doctype/hp_2/hp_2.json:35
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:119
 #: production/print_format/hourly_production/hourly_production.json:64
 #: production/print_format/hourly_production/hourly_production.json:184
 #: production/print_format/hourly_production_report/hourly_production_report.json:149
@@ -11690,6 +11729,13 @@ msgstr ""
 msgid "English Title"
 msgstr ""
 
+#. Title of an Onboarding Step
+#. Label of an action in the Onboarding Step 'Enter Hourly Production'
+#: production/onboarding_step/enter_hourly_production/enter_hourly_production.json:3
+#: production/onboarding_step/enter_hourly_production/enter_hourly_production.json:20
+msgid "Enter Hourly Production"
+msgstr ""
+
 #: public/js/cad_workstation/PropertiesPanel.vue:298
 msgid "Enter X, Y or X, Y, Z."
 msgstr ""
@@ -11735,6 +11781,11 @@ msgstr ""
 
 #: geo_planning/services/gis_map_service.py:149
 msgid "Enter the API key before enabling the service."
+msgstr ""
+
+#. description in Form Tour step 2 of Hourly Production Form Tour
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:38
+msgid "Enter the start date of the production shift."
 msgstr ""
 
 #: public/js/gis_workstation/App.vue:1188
@@ -12250,7 +12301,7 @@ msgstr ""
 #: production/page/excavator_production/excavator_production.js:9
 #: production/page/excavator_production/excavator_production.json:5
 #: production/print_format/hourly_production_report/hourly_production_report.json:98
-#: production/workspace/production/production.json:663
+#: production/workspace/production/production.json:664
 msgid "Excavator Production"
 msgstr ""
 
@@ -15431,7 +15482,7 @@ msgid "HO-DB-0001"
 msgstr ""
 
 #. Label of a shortcut in the Production Workspace
-#: production/workspace/production/production.json:642
+#: production/workspace/production/production.json:643
 msgid "HOD Hourly Productivity Analysis"
 msgstr ""
 
@@ -15441,7 +15492,7 @@ msgstr ""
 #: production/page/hod_presentation/hod_presentation.js:178
 #: production/page/hod_presentation/hod_presentation.json:5
 #: production/report/hod_presentation/hod_presentation.json:22
-#: production/workspace/production/production.json:677
+#: production/workspace/production/production.json:678
 msgid "HOD Presentation"
 msgstr ""
 
@@ -15605,7 +15656,7 @@ msgstr ""
 #: production/page/hauling_distance/hauling_distance.js:5
 #: production/page/hauling_distance/hauling_distance.json:5
 #: production/report/productivity/productivity.js:22989
-#: production/workspace/production/production.json:698
+#: production/workspace/production/production.json:699
 msgid "Hauling Distance"
 msgstr ""
 
@@ -15953,12 +16004,14 @@ msgstr ""
 #. Label of the hour_slot (Data) field in DocType 'Hourly Production Summary'
 #. Label of the hour_slot (Read Only) field in DocType 'Machine Availability Hourly'
 #. Label of the hour_slot (Data) field in DocType 'Shift Production Summary'
+#. title in Form Tour step 4 of Hourly Production Form Tour
 #: production/doctype/daily_production_summary/daily_production_summary.json:104
 #: production/doctype/hourly_downtime_summary/hourly_downtime_summary.json:35
 #: production/doctype/hourly_production/hourly_production.json:126
 #: production/doctype/hourly_production_summary/hourly_production_summary.json:104
 #: production/doctype/machine_availability_hourly/machine_availability_hourly.json:47
 #: production/doctype/shift_production_summary/shift_production_summary.json:104
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:85
 msgid "Hour Slot"
 msgstr ""
 
@@ -16020,7 +16073,7 @@ msgstr ""
 #. Name of a Page
 #: production/page/hourly_dashboard/hourly_dashboard.json:37
 #: production/report/hourly_dashboard/hourly_dashboard.json:30
-#: production/workspace/production/production.json:635 templates/pages/portal_hourly_dashboard.html:155
+#: production/workspace/production/production.json:636 templates/pages/portal_hourly_dashboard.html:155
 msgid "Hourly Dashboard"
 msgstr ""
 
@@ -16073,6 +16126,11 @@ msgstr ""
 #. Label of a Link in the Production Workspace
 #: production/workspace/production/production.json:28
 msgid "Hourly Production (Capture)"
+msgstr ""
+
+#. Title of Form Tour Hourly Production Form Tour
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:123
+msgid "Hourly Production Form Tour"
 msgstr ""
 
 #: production/doctype/hourly_production/hourly_production.py:371
@@ -16135,7 +16193,7 @@ msgstr ""
 #. Label of a shortcut in the Production Workspace
 #. Name of a Page
 #: production/page/hourly_productivity_summary/hourly_productivity_summary.json:8
-#: production/workspace/production/production.json:649
+#: production/workspace/production/production.json:650
 msgid "Hourly Productivity Summary"
 msgstr ""
 
@@ -17235,7 +17293,7 @@ msgstr ""
 msgid "Invalid machine filter."
 msgstr ""
 
-#: production/onboarding/service.py:122
+#: production/onboarding/service.py:158
 msgid "Invalid onboarding lesson."
 msgstr ""
 
@@ -23844,7 +23902,7 @@ msgstr ""
 msgid "Onboarding User Preference"
 msgstr ""
 
-#: production/onboarding/service.py:126
+#: production/onboarding/service.py:162
 msgid "Onboarding lesson not found."
 msgstr ""
 
@@ -24100,6 +24158,16 @@ msgstr ""
 msgid "Open CASCADE is not available: {0}"
 msgstr ""
 
+#. Label of an action in the Onboarding Step 'Review Daily Reporting'
+#: production/onboarding_step/review_daily_reporting/review_daily_reporting.json:3
+msgid "Open Daily Reporting"
+msgstr ""
+
+#. Description of the Onboarding Step 'Review Daily Reporting'
+#: production/onboarding_step/review_daily_reporting/review_daily_reporting.json:5
+msgid "Open Daily Reporting after entering the hourly source records."
+msgstr ""
+
 #: production/page/diesel_cap/diesel_cap.js:60
 msgid "Open Diesel Cap Report"
 msgstr ""
@@ -24120,8 +24188,30 @@ msgstr ""
 msgid "Open Gantt View"
 msgstr ""
 
+#. Title of an Onboarding Step
+#. Label of an action in the Onboarding Step 'Open Hourly Dashboard'
+#: production/onboarding_step/open_hourly_dashboard/open_hourly_dashboard.json:3
+#: production/onboarding_step/open_hourly_dashboard/open_hourly_dashboard.json:19
+msgid "Open Hourly Dashboard"
+msgstr ""
+
+#. Label of an action in the Onboarding Step 'Configure Hourly Productivity Settings'
+#: production/onboarding_step/configure_hourly_productivity_settings/configure_hourly_productivity_settings.json:3
+msgid "Open Hourly Productivity Settings"
+msgstr ""
+
+#. Label of an action in the Onboarding Step 'Configure Hourly Site Control'
+#: production/onboarding_step/configure_hourly_site_control/configure_hourly_site_control.json:3
+msgid "Open Hourly Site Control"
+msgstr ""
+
 #: production/owned/engineering/report/hourly_downtime_report/hourly_downtime_report.py:39
 msgid "Open Hours at Hour End"
+msgstr ""
+
+#. Label of an action in the Onboarding Step 'Open Onboarding & Knowledge Center'
+#: production/onboarding_step/open_onboarding_knowledge_center/open_onboarding_knowledge_center.json:3
+msgid "Open Knowledge Center"
 msgstr ""
 
 #: production/report/top_risk_machines/top_risk_machines.js:187
@@ -24134,6 +24224,11 @@ msgstr ""
 
 #: public/js/cad_workstation/App.vue:390
 msgid "Open Model in Desk"
+msgstr ""
+
+#. Title of an Onboarding Step
+#: production/onboarding_step/open_onboarding_knowledge_center/open_onboarding_knowledge_center.json:19
+msgid "Open Onboarding & Knowledge Center"
 msgstr ""
 
 #: geo_planning/doctype/gis_processing_job/gis_processing_job.js:18
@@ -24251,6 +24346,13 @@ msgstr ""
 
 #: public/js/gis_workstation/ImportDialog.vue:116
 msgid "Open the Project"
+msgstr ""
+
+#. Description of the Onboarding Step 'Open Onboarding & Knowledge Center'
+#: production/onboarding_step/open_onboarding_knowledge_center/open_onboarding_knowledge_center.json:5
+msgid ""
+"Open the bilingual lessons and answers for your role. Your lesson progress remains private to "
+"your Frappe user; native Module Onboarding progress is site-wide."
 msgstr ""
 
 #: production/owned/engineering/report/down_time/downtime_verification.py:269
@@ -24507,6 +24609,20 @@ msgstr ""
 #. Description of the 'Allowed Values' (Small Text) field in DocType 'GIS Attribute Definition'
 #: geo_planning/doctype/gis_attribute_definition/gis_attribute_definition.json:69
 msgid "Optional. One value per line; when set, only these values are accepted."
+msgstr ""
+
+#. Description of the Onboarding Step 'Open Hourly Dashboard'
+#: production/onboarding_step/open_hourly_dashboard/open_hourly_dashboard.json:5
+msgid ""
+"Optionally open the existing Hourly Dashboard to review the hourly production summary after "
+"entering the source records."
+msgstr ""
+
+#. Description of the Onboarding Step 'Configure Hourly Productivity Settings'
+#: production/onboarding_step/configure_hourly_productivity_settings/configure_hourly_productivity_settings.json:5
+msgid ""
+"Optionally review the achievement thresholds used by hourly productivity reports. Only System "
+"Manager can edit them; other roles may skip this step."
 msgstr ""
 
 #. Label of the options (JSON) field in DocType 'CAD Import Export'
@@ -27082,7 +27198,7 @@ msgstr ""
 #. Label of a shortcut in the Production Workspace
 #. Name of a Page
 #: production/page/production_dashboard/production_dashboard.json:28
-#: production/workspace/production/production.json:621
+#: production/workspace/production/production.json:622
 msgid "Production Dashboard"
 msgstr ""
 
@@ -27129,7 +27245,7 @@ msgstr ""
 #. Label of a shortcut in the Production Workspace
 #: production/doctype/production_efficiency/production_efficiency.json:278
 #: production/doctype/production_notification_group/production_notification_group.json:26
-#: production/workspace/production/production.json:733
+#: production/workspace/production/production.json:734
 msgid "Production Efficiency"
 msgstr ""
 
@@ -27430,8 +27546,10 @@ msgstr ""
 
 #. Label of the prod_date (Date) field in DocType 'Hourly Production'
 #. Label of the date (Date) field in DocType 'Machine Availability Hourly'
+#. title in Form Tour step 2 of Hourly Production Form Tour
 #: production/doctype/hourly_production/hourly_production.json:93
 #: production/doctype/machine_availability_hourly/machine_availability_hourly.json:29
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:51
 msgid "Production Shift Start Date"
 msgstr ""
 
@@ -30116,6 +30234,11 @@ msgstr ""
 msgid "Review"
 msgstr ""
 
+#. Title of an Onboarding Step
+#: production/onboarding_step/review_daily_reporting/review_daily_reporting.json:22
+msgid "Review Daily Reporting"
+msgstr ""
+
 #: geo_planning/doctype/mining_schedule_scenario/mining_schedule_scenario.js:248
 msgid "Review Rule Schedule"
 msgstr ""
@@ -30123,6 +30246,13 @@ msgstr ""
 #. Label of the section_approval (Section Break) field in DocType 'CAD Design Revision'
 #: cad_engineering/doctype/cad_design_revision/cad_design_revision.json:131
 msgid "Review and Approval"
+msgstr ""
+
+#. description in Form Tour step 4 of Hourly Production Form Tour
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:72
+msgid ""
+"Review the derived hour slot before entering quantities. This field is read-only; do not "
+"overwrite a locked slot."
 msgstr ""
 
 #. Option for the 'Layout Status' (Select) field in DocType 'Geo Pit Layout'
@@ -31953,6 +32083,13 @@ msgstr ""
 msgid "Select an available Failure Classification."
 msgstr ""
 
+#. Description of the Onboarding Step 'Enter Hourly Production'
+#: production/onboarding_step/enter_hourly_production/enter_hourly_production.json:5
+msgid ""
+"Select an existing site and shift, review the derived hour slot, then enter the truck and dozer "
+"quantities. Save the record to complete this step."
+msgstr ""
+
 #: public/js/cad_workstation/App.vue:685
 msgid "Select an extruded solid (made with the Extrude tool window)."
 msgstr ""
@@ -32049,6 +32186,13 @@ msgstr ""
 
 #: public/js/cad_workstation/mining_commands.js:661
 msgid "Select the block limit (a closed polyline, e.g. the pit's top crest or daylight line)."
+msgstr ""
+
+#. description in Form Tour step 1 of Hourly Production Form Tour
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:21
+msgid ""
+"Select the existing operational Location for this production record. Do not rename a site to make"
+" a new record fit."
 msgstr ""
 
 #: public/js/cad_workstation/mining_commands.js:313
@@ -32461,6 +32605,11 @@ msgstr ""
 msgid "Set the QGIS Project Directory in GIS Settings first."
 msgstr ""
 
+#. Title of the Module Onboarding 'Production Onboarding'
+#: production/module_onboarding/production_onboarding/production_onboarding.json:46
+msgid "Set up Production"
+msgstr ""
+
 #. Description of the 'Fault Code' (Data) field in DocType 'Machine Risk Settlement'
 #: production/doctype/machine_risk_settlement/machine_risk_settlement.json:51
 msgid ""
@@ -32660,6 +32809,7 @@ msgstr ""
 #. Label of the shift (Select) field in DocType 'Shift Production Summary'
 #. Label of the shift (Select) field in DocType 'Startup and Fatigue spesification'
 #. Label of the shift (Select) field in DocType 'Support Equipment'
+#. title in Form Tour step 3 of Hourly Production Form Tour
 #. HTML of Print Format Daily Lost Hours Recon - Detailed
 #: production/doctype/asset_required_hours_exception/asset_required_hours_exception.json:36
 #: production/doctype/au_invalid_shift_exclusion/au_invalid_shift_exclusion.json:51
@@ -32686,6 +32836,7 @@ msgstr ""
 #: production/doctype/shift_production_summary/shift_production_summary.json:94
 #: production/doctype/startup_and_fatigue_spesification/startup_and_fatigue_spesification.json:33
 #: production/doctype/support_equipment/support_equipment.json:81
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:68
 #: production/page/daily_reporting/daily_reporting.js:65
 #: production/print_format/daily_lost_hours_recon___detailed/daily_lost_hours_recon___detailed.json:29
 #: production/report/daily_drilling_report/daily_drilling_report.py:40
@@ -33215,6 +33366,7 @@ msgstr ""
 #. Label of the location (Link) field in DocType 'WearCheck Users'
 #. Label of the site (Link) field in DocType 'Weather Daily Rainfall'
 #. Label of the site (Link) field in DocType 'Weather Forecast Snapshot'
+#. title in Form Tour step 1 of Hourly Production Form Tour
 #. HTML of Print Format Daily Lost Hours Recon - Detailed
 #: production/doctype/au_invalid_shift_exclusion/au_invalid_shift_exclusion.json:36
 #: production/doctype/availability_per_hour/availability_per_hour.json:15
@@ -33267,6 +33419,7 @@ msgstr ""
 #: production/doctype/survey/survey.json:51 production/doctype/wearcheck_users/wearcheck_users.json:28
 #: production/doctype/weather_daily_rainfall/weather_daily_rainfall.json:31
 #: production/doctype/weather_forecast_snapshot/weather_forecast_snapshot.json:27
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:34
 #: production/owned/engineering/report/down_time/down_time.py:35
 #: production/owned/engineering/report/hourly_downtime_report/hourly_downtime_report.py:32
 #: production/page/bell_data_health/bell_data_health.js:185
@@ -33400,7 +33553,7 @@ msgstr ""
 #. Label of a shortcut in the Production Workspace
 #. Name of a Page
 #: production/page/site_volume_graphs/site_volume_graphs.json:37
-#: production/workspace/production/production.json:691
+#: production/workspace/production/production.json:692
 #: templates/pages/portal_site_volume_graphs.html:155
 msgid "Site Volume Graphs"
 msgstr ""
@@ -33408,7 +33561,7 @@ msgstr ""
 #. Label of a shortcut in the Production Workspace
 #. Name of a Page
 #: production/page/ceo_dashboard_1/ceo_dashboard_1.json:43
-#: production/workspace/production/production.json:684
+#: production/workspace/production/production.json:685
 #: templates/pages/portal_site_volume_tracking.html:151
 msgid "Site Volume Tracking"
 msgstr ""
@@ -36994,7 +37147,7 @@ msgstr ""
 msgid "The selected site and date must match the production plan."
 msgstr ""
 
-#: production/onboarding/service.py:414
+#: production/onboarding/service.py:452
 msgid "The selected step does not belong to this lesson."
 msgstr ""
 
@@ -38705,7 +38858,9 @@ msgid "Trucks"
 msgstr ""
 
 #. Label of the truck_loads (Table) field in DocType 'Hourly Production'
+#. title in Form Tour step 5 of Hourly Production Form Tour
 #: production/doctype/hourly_production/hourly_production.json:143
+#: production/form_tour/hourly_production_form_tour/hourly_production_form_tour.json:102
 msgid "Trucks Loads"
 msgstr ""
 
@@ -40632,7 +40787,7 @@ msgstr ""
 #. Name of a Page
 #: production/page/weekly_production_da/weekly_production_da.json:34
 #: production/report/weekly_production_dashboard/weekly_production_dashboard.json:44
-#: production/workspace/production/production.json:670
+#: production/workspace/production/production.json:671
 msgid "Weekly Production Dashboard"
 msgstr ""
 
@@ -41164,7 +41319,7 @@ msgstr ""
 msgid "You do not have access to the {0} report."
 msgstr ""
 
-#: production/onboarding/service.py:144
+#: production/onboarding/service.py:180
 msgid "You do not have access to this lesson."
 msgstr ""
 
@@ -41256,7 +41411,7 @@ msgstr ""
 msgid "You must be logged in to download this PDF."
 msgstr ""
 
-#: production/onboarding/service.py:53
+#: production/onboarding/service.py:55
 msgid "You must be logged in to use onboarding."
 msgstr ""
 
@@ -43175,7 +43330,7 @@ msgstr ""
 msgid "{0} must be one of: {1}."
 msgstr ""
 
-#: production/onboarding/service.py:537
+#: production/onboarding/service.py:575
 #, python-brace-format
 msgid "{0} must be true or false."
 msgstr ""

@@ -69,6 +69,11 @@ class FakeDoc(FakeRow):
         self.fake.store.setdefault(self.doctype, {})[self.name] = self
         return self
 
+    def required_steps_done(self):
+        if self.doctype == "Module Onboarding":
+            return bool(self.get("required_done", 0))
+        raise AssertionError("Only native Module Onboarding uses this fake method")
+
 
 class FakeDB:
     def __init__(self, fake):
@@ -117,7 +122,11 @@ class FakeFrappe(types.ModuleType):
     def reset(self):
         self.store = {}
         self.counter = 1
+        self.system_settings = {}
         self.db = FakeDB(self)
+
+    def get_system_settings(self, key):
+        return self.system_settings.get(key, 0)
 
     def get_roles(self, user=None):
         user = user or self.session.user
@@ -195,6 +204,24 @@ class OnboardingServiceTests(unittest.TestCase):
         self.fake.local.lang = "en"
         self.service.ensure_default_content()
 
+    def enable_native_onboarding(self, complete=0):
+        self.fake.known_doctypes.update({"Module Onboarding", "Onboarding Permission"})
+        self.fake.system_settings["enable_onboarding"] = 1
+        self.fake.get_doc({
+            "doctype": "Module Onboarding",
+            "name": "Production Onboarding",
+            "module": "Production",
+            "is_complete": complete,
+        }).insert()
+        for role in ("Production Manager", "Production User"):
+            self.fake.get_doc({
+                "doctype": "Onboarding Permission",
+                "name": f"native-{role}",
+                "parent": "Production Onboarding",
+                "parenttype": "Module Onboarding",
+                "role": role,
+            }).insert()
+
     def test_dashboard_filters_roles_and_localizes_arabic(self):
         result = self.service.get_dashboard("ar_SA")
         names = {lesson["name"] for lesson in result["lessons"]}
@@ -203,6 +230,35 @@ class OnboardingServiceTests(unittest.TestCase):
         self.assertNotIn("administrator-guide", names)
         self.assertEqual(result["user"]["direction"], "rtl")
         self.assertTrue(all(lesson["title"] for lesson in result["lessons"]))
+        self.assertTrue(result["first_time"])
+        self.assertFalse(result["native_onboarding_pending"])
+
+    def test_native_pending_onboarding_is_role_and_completion_aware(self):
+        self.enable_native_onboarding()
+        result = self.service.get_dashboard()
+        self.assertTrue(result["native_onboarding_pending"])
+        # The custom preference remains intact; the browser guard prevents a duplicate modal.
+        self.assertTrue(result["first_time"])
+
+        self.fake.session.user = "other@example.com"
+        self.assertFalse(self.service.get_dashboard()["native_onboarding_pending"])
+
+        self.fake.session.user = "user@example.com"
+        native = self.fake.get_doc("Module Onboarding", "Production Onboarding")
+        native.required_done = 1
+        native.save()
+        # Frappe hides the native panel when required work is already done,
+        # even before its summary completion flag is persisted.
+        self.assertFalse(self.service.get_dashboard()["native_onboarding_pending"])
+        native.is_complete = 1
+        native.save()
+        self.assertFalse(self.service.get_dashboard()["native_onboarding_pending"])
+
+    def test_disabled_native_onboarding_leaves_custom_intro_available(self):
+        self.enable_native_onboarding()
+        self.fake.system_settings["enable_onboarding"] = 0
+        result = self.service.get_dashboard()
+        self.assertFalse(result["native_onboarding_pending"])
         self.assertTrue(result["first_time"])
 
     def test_manager_can_see_administrator_guidance(self):

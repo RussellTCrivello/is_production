@@ -111,6 +111,21 @@ def json_messages(path):
         for key in ('name', 'label', 'title', 'description', 'empty_state_message'):
             if data.get(key):
                 yield line_number(text, key, data[key]), '_', data[key], [f'{key} of {kind}']
+    elif kind == 'Form Tour':
+        # Frappe's pinned JSON map does not include Form Tour. Extract only
+        # visible copy; selectors, routes, fieldnames, and conditions are code.
+        if data.get('title'):
+            yield line_number(text, 'title', data['title']), '_', data['title'], [
+                f'Title of Form Tour {data.get("name")}'
+            ]
+        for index, step in enumerate(data.get('steps') or [], 1):
+            if not isinstance(step, dict):
+                continue
+            for key in ('title', 'description', 'ondemand_description'):
+                if step.get(key):
+                    yield line_number(text, key, step[key]), '_', step[key], [
+                        f'{key} in Form Tour step {index} of {data.get("name")}'
+                    ]
     elif kind == 'DocType':
         # Default extractor handles these; no supplement needed.
         return
@@ -125,7 +140,7 @@ def supplement_json():
         except Exception:
             continue
         if isinstance(data, dict) and data.get('doctype') in {
-            'Page', 'Number Card', 'Print Format', 'Dashboard', 'Dashboard Chart Source'
+            'Page', 'Number Card', 'Print Format', 'Dashboard', 'Dashboard Chart Source', 'Form Tour'
         }:
             with path.open('rb') as stream:
                 # Reuse the file object API expected by Babel.

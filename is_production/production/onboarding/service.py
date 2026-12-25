@@ -33,6 +33,8 @@ LESSON_STEP = "Onboarding Lesson Step"
 PROGRESS = "Onboarding Progress"
 PREFERENCE = "Onboarding User Preference"
 SETTINGS = "Onboarding Settings"
+NATIVE_ONBOARDING = "Production Onboarding"
+NATIVE_DOCTYPES = ("Module Onboarding", "Onboarding Permission")
 
 DEFAULT_SETTINGS = {
     "enabled": 1,
@@ -56,6 +58,40 @@ def _require_user() -> str:
 
 def _roles(user: str | None = None) -> list[str]:
     return list(frappe.get_roles(user or _require_user()))
+
+
+def _native_onboarding_pending(user: str) -> bool:
+    """Return whether the native Production onboarding can show this user a pending panel.
+
+    Native Module Onboarding progress is site-wide.  The custom dashboard keeps its own
+    per-user lesson progress, so the browser must not display both first-time introductions
+    while the native panel is pending.  Missing native doctypes are normal on older sites;
+    in that case the existing custom introduction remains available.
+    """
+    try:
+        if not all(frappe.db.exists("DocType", doctype) for doctype in NATIVE_DOCTYPES):
+            return False
+        enabled = frappe.get_system_settings("enable_onboarding")
+        if not enabled or str(enabled) == "0":
+            return False
+        if not frappe.db.exists("Module Onboarding", NATIVE_ONBOARDING):
+            return False
+        allowed_roles = set(frappe.get_all(
+            "Onboarding Permission",
+            filters={"parent": NATIVE_ONBOARDING, "parenttype": "Module Onboarding"},
+            pluck="role",
+        ))
+        # Frappe adds System Manager implicitly to every Module Onboarding role list.
+        allowed_roles.add("System Manager")
+        if not allowed_roles.intersection(_roles(user)):
+            return False
+        onboarding = frappe.get_doc("Module Onboarding", NATIVE_ONBOARDING)
+        # Mirror Desktop.get_onboarding_doc without persisting completion or enqueueing
+        # its background task from this read-only custom dashboard endpoint.
+        return not bool(onboarding.get("is_complete")) and not onboarding.required_steps_done()
+    except (AttributeError, frappe.DoesNotExistError):
+        # Optional native integration must never disable the existing custom dashboard.
+        return False
 
 
 def _is_manager(user: str | None = None) -> bool:
@@ -262,6 +298,7 @@ def get_dashboard(language: str | None = None) -> dict[str, Any]:
     progress = _progress_for_lessons(user, lessons)
     preferences = _preferences(user)
     settings = _settings()
+    native_onboarding_pending = _native_onboarding_pending(user)
     for item in serialized:
         item["progress"] = progress.get(item["name"], progress_summary(item["steps"]))
     first_time = bool(
@@ -283,6 +320,7 @@ def get_dashboard(language: str | None = None) -> dict[str, Any]:
         "lessons": serialized,
         "progress": progress,
         "first_time": first_time,
+        "native_onboarding_pending": native_onboarding_pending,
     }
 
 

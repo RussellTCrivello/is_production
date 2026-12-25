@@ -6,10 +6,11 @@ The localization tooling now separates Frappe-compatible review CSV columns
 from review metadata and checks placeholders, percent signs, HTML, comments,
 and entities. A new release auditor rejects fuzzy, empty, formatting-damaged,
 or source-incomplete catalogs instead of allowing Babel to omit fuzzy entries
-from an MO. The current-source POT has **7,846 msgids**; its regenerated
-temporary draft has **507 fuzzy matches and 7,339 untranslated entries**. It is
-not a release catalog. Regeneration retained all 6,726 previous msgids and added
-1,120 current-source messages. See
+from an MO. The current-source POT has **7,871 msgids**; its regenerated
+temporary draft has **507 fuzzy matches and 7,364 untranslated entries**. It is
+not a release catalog. The earlier regeneration retained all 6,726 previous
+msgids and added 1,120; the latest native onboarding regeneration added six
+messages and replaced one intentionally shortened report description. See
 [`docs/localization.md`](localization.md) for commands and review boundaries.
 No model-generated Arabic was applied, and no release Arabic PO/MO/CSV or
 authenticated workstation RTL approval was produced. This localization-only

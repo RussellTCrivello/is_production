@@ -21,6 +21,13 @@ test('onboarding pure client helpers preserve language and progress semantics', 
     assert.notEqual(ui.firstTimeStorageKey('one@example.com'), ui.firstTimeStorageKey('two@example.com'));
 });
 
+test('native pending onboarding suppresses only the duplicate custom introduction', () => {
+    assert.equal(ui.shouldShowFirstTime({ first_time: true }), true);
+    assert.equal(ui.shouldShowFirstTime({ first_time: true, native_onboarding_pending: true }), false);
+    assert.equal(ui.shouldShowFirstTime({ first_time: false, native_onboarding_pending: false }), false);
+    assert.equal(ui.shouldShowFirstTime(null), false);
+});
+
 test('onboarding client does not inject instructional HTML', () => {
     const source = fs.readFileSync(path.join(__dirname, '../is_production/public/js/onboarding.js'), 'utf8');
     assert.equal(source.includes('innerHTML'), false);

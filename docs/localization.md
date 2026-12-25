@@ -4,13 +4,14 @@
 
 The application UI and documentation are in scope for Arabic through the
 existing Frappe/Babel/gettext workflow. The regenerated source catalog contains
-**7,846 msgids** from the current tracked tree (ignored build/dependency
-directories are excluded). Regeneration retained all previous 6,726 msgids and
-added 1,120 current-source messages; none were removed. The regenerated temporary
-review draft contains:
+**7,871 msgids** from the current tracked tree (ignored build/dependency
+directories are excluded). The latest native onboarding regeneration added six
+messages and replaced one over-length report description; the earlier
+6,726-to-7,846 and 7,846-to-7,866 regenerations remain historical snapshots. The
+regenerated temporary review draft contains:
 
 - **507** exact Frappe/ERPNext translation-memory matches, all marked `fuzzy`;
-- **7,339** untranslated entries;
+- **7,364** untranslated entries;
 - **0** rejected memory matches under the expanded formatting checks.
 
 This is a review draft, **not a completed Arabic release**. There is no approved
@@ -86,7 +87,7 @@ python3 tools/validate_translation_catalog.py /tmp/tr-current/catalog/ar-draft.p
 ```
 
 The command exits nonzero for the current incomplete draft. Its summary should
-show 7,846 entries, 507 translated/fuzzy entries, 7,339 untranslated entries,
+show 7,871 entries, 507 translated/fuzzy entries, 7,364 untranslated entries,
 zero formatting mismatches, and `release_ready: false`.
 
 Only after a human has filled every entry, reviewed every memory match, cleared
