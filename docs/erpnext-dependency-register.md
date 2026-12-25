@@ -139,7 +139,7 @@ decoupled**, not fully standalone.
 ## Localization artifacts and verification
 
 - `is_production/locale/main.pot` is generated from the current application
-  source and contains **7,871 unique msgids**; ignored `dist`, `node_modules`,
+  source and contains **7,888 unique msgids**; ignored `dist`, `node_modules`,
   and `build` directories are excluded from extraction.
 - `tools/extract_translations.py` uses the pinned Frappe v16.68.0 extractors;
   it retains numeric/time options and reports extraction errors separately.
@@ -153,8 +153,8 @@ decoupled**, not fully standalone.
   rejects fuzzy, empty, formatting-damaged, or source-incomplete catalogs and
   verifies MO completeness before writing an optional MO. Babel otherwise
   omits fuzzy entries, so the fuzzy draft must not be compiled as a release.
-- Current regenerated temporary draft: **507 fuzzy matches, 7,364 untranslated,
-  0 formatting mismatches** across 7,871 entries. It is not a release catalog.
+- Current regenerated temporary draft: **508 fuzzy matches, 7,380 untranslated,
+  0 formatting mismatches** across 7,888 entries. It is not a release catalog.
   Final `locale/ar.po`,
   `translations/ar.csv`, and MO remain outstanding. A disposable core-page
   browser RTL check passed, but it does not validate the app's release catalog

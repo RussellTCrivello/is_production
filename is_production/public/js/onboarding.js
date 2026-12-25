@@ -156,6 +156,13 @@
         });
     }
 
+    function refreshFloatingVisibility() {
+        if (root.IsProductionFloatingOnboarding &&
+            typeof root.IsProductionFloatingOnboarding.refreshVisibility === "function") {
+            root.IsProductionFloatingOnboarding.refreshVisibility();
+        }
+    }
+
     function closeWalkthrough() {
         removeHighlight();
         if (hasDOM()) {
@@ -164,6 +171,7 @@
         }
         state.walkthrough = null;
         clearWalkthroughStorage();
+        refreshFloatingVisibility();
     }
 
     function ensureOverlay() {
@@ -247,6 +255,7 @@
             tooltip.appendChild(make("p", "text-muted", translate("Open the module if the highlighted element is not visible yet.")));
         }
         positionTooltip(target, tooltip);
+        refreshFloatingVisibility();
     }
 
     function startWalkthrough(lesson, stepKey) {
@@ -256,6 +265,10 @@
         }
         const step = findStep(lesson, stepKey || (lesson.steps[0] && lesson.steps[0].key));
         if (!step) return;
+        if (root.IsProductionFloatingOnboarding &&
+            typeof root.IsProductionFloatingOnboarding.closeActiveTour === "function") {
+            root.IsProductionFloatingOnboarding.closeActiveTour();
+        }
         state.walkthrough = { lesson, stepKey: step.key };
         setDirection(state.language);
         saveWalkthrough();
@@ -611,6 +624,7 @@
     const exported = {
         initPage,
         showContextHelp,
+        closeWalkthrough,
         resumeStoredWalkthrough,
         normalizeLanguage,
         progressPercent,

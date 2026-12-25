@@ -49,6 +49,31 @@ Clerk, Production Supervisor, Production Foreman, and Engineering roles are not
 silently granted this workflow; their existing custom Knowledge Center access is
 unchanged.
 
+## Floating checklist and guided tour
+
+`public/js/floating_onboarding.js` and `public/css/floating_onboarding.css` add a
+reusable bottom-right presentation for a Frappe native onboarding widget. The
+component attaches to the existing native widget factory and hides its workspace
+source outside customize mode; it does not create another progress store or a
+second completion workflow. Start Step, Skip, Skip all, route hooks, validation,
+and Form Tour startup still call the native widget methods and native APIs.
+
+The view accepts `headerTitle`, `title`, `introduction`, `labels`, `hideSource`,
+and `skipOptional` options. Task names, descriptions, optional labels, completion
+rules, and tour steps remain configurable in the existing Module Onboarding,
+Onboarding Step, and Form Tour records. By default Skip all skips every pending
+step, including optional steps; set `skipOptional: false` to preserve optional
+steps. Collapse only changes the panel layout. Close hides it for the browser
+session and offers a reopen control. Hide for a day uses Frappe's existing
+`dismissed-onboarding` 24-hour preference.
+
+The native Form Tour remains Driver.js-based. The enhancement adds scoped dimming
+and field highlighting, progress dots, Back/Next labels, and a close control that
+returns to the checklist. It preserves native field selectors, table-row handling,
+route hooks, and `save_on_complete` behavior. Starting the existing custom lesson
+walkthrough closes an active native tour, and starting a native tour closes the
+custom walkthrough, avoiding two overlays at once.
+
 ## Progress and first-time behavior
 
 The two progress stores are intentionally different:
@@ -90,8 +115,9 @@ cover native pending, disabled, completed, and role-filtered states.
 The following disposable validation was also performed in this workspace; it did
 not touch `site1.local` or a production database:
 
-- 32 onboarding Python tests, 5 onboarding Node tests, and 11 translation tests
-  passed; Python compilation and `git diff --check` passed.
+- 32 focused onboarding Python tests, 16 onboarding JavaScript tests (the original
+  five plus eleven floating-component tests), and 11 translation tests passed;
+  Python compilation, JavaScript syntax checks, and `git diff --check` passed.
 - A clean SQLite clone imported one Module Onboarding, six Onboarding Steps, one
   Form Tour with six steps, and the 49-block Production Workspace. A repeat
   migration exited 0, confirming idempotent record import. The existing 9 custom
@@ -100,13 +126,24 @@ not touch `site1.local` or a production database:
   onboarding enabled in the process, the custom pending guard was true; after
   marking only required steps complete in a rolled-back transaction, it became
   false even while the summary flag remained 0. The transaction was rolled back.
-- The Production app asset build passed with Node 24 and Frappe (`DONE`, exit
-  0). A full all-app build also completed the Production bundle, but its later
-  Studio phase failed because the disposable `common_site_config.json` lacks the
-  unrelated `socketio_port` setting.
-- Frappe printed its non-fatal flow-server setup warning after migration. This
-  SQLite run does not certify MariaDB, authenticated browser behavior, or
-  production rollback.
+- The Production app asset build passed again with Node 24 and Frappe (`DONE`,
+  exit 0) after adding the floating assets. A full all-app build had already
+  completed the Production bundle, but its later Studio phase failed because the
+  disposable `common_site_config.json` lacks the unrelated `socketio_port` setting.
+- Synthetic Chromium checks passed for panel controls, Driver.js overlay/highlight,
+  progress dots, Back/Next, close-to-checklist, rerender rebinding, source
+  restoration, stale-response suppression, and route/reset ordering. An
+  authenticated disposable browser check rendered all six native steps and opened
+  the real Hourly Production Form Tour; closing it restored the checklist. The disposable site had
+  `enable_onboarding = 0`, so that check attached the existing native widget
+  directly rather than changing the site setting. No production or onboarding
+  record was changed by the browser check.
+- The source POT now contains 7,888 messages. The temporary Arabic review draft
+  has 508 fuzzy matches, 7,380 untranslated entries, zero token mismatches, and
+  `release_ready = false`; no release Arabic PO/MO/CSV was produced.
+- Frappe printed its non-fatal flow-server setup warning after migration. Table-row
+  tour steps, MariaDB, production migration/rollback, and authenticated Arabic/RTL
+  workstation layouts remain unverified.
 
 The source POT is refreshed from the tracked application tree. A temporary Arabic
 review draft remains incomplete and unapproved; no `ar.po`, release `ar.mo`, or
@@ -124,6 +161,11 @@ bench build --app is_production
 bench --site site1.local migrate
 bench restart
 ```
+
+The app-only `bench build --app is_production --force --production` command was
+verified successfully in the disposable Node 24/SQLite runtime. The update,
+site migration, and restart sequence above was **not** executed against
+`site1.local` or a production site.
 
 Before running the migration on a real site, take the site's approved backup and
 complete the outstanding Engineering/ERPNext ownership, MPP 2 mapping, migration,

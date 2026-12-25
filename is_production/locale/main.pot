@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: is_production 1.0\n"
 "Report-Msgid-Bugs-To: developers@isambane.co.za\n"
-"POT-Creation-Date: 2026-12-25 17:31+0000\n"
+"POT-Creation-Date: 2026-12-25 18:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3573,7 +3573,8 @@ msgstr ""
 msgid "BELL"
 msgstr ""
 
-#: public/js/cad_workstation/App.vue:415
+#: public/js/cad_workstation/App.vue:415 public/js/floating_onboarding.js:791
+#: public/js/floating_onboarding.js:873
 msgid "Back"
 msgstr ""
 
@@ -6213,10 +6214,12 @@ msgstr ""
 
 #: geo_planning/page/mining_block_selecto/mining_block_selecto.js:1801
 #: public/js/cad_workstation/AnalysisPanel.vue:5 public/js/cad_workstation/ImportDialog.vue:188
-#: public/js/cad_workstation/ObjectPanel.vue:106 public/js/gis_workstation/AlgorithmDialog.vue:9
-#: public/js/gis_workstation/AlgorithmDialog.vue:22 public/js/gis_workstation/App.vue:170
-#: public/js/gis_workstation/App.vue:189 public/js/gis_workstation/ExportDialog.vue:47
-#: public/js/gis_workstation/ImportDialog.vue:118 public/js/gis_workstation/PluginManager.vue:9
+#: public/js/cad_workstation/ObjectPanel.vue:106 public/js/floating_onboarding.js:148
+#: public/js/floating_onboarding.js:796 public/js/floating_onboarding.js:877
+#: public/js/gis_workstation/AlgorithmDialog.vue:9 public/js/gis_workstation/AlgorithmDialog.vue:22
+#: public/js/gis_workstation/App.vue:170 public/js/gis_workstation/App.vue:189
+#: public/js/gis_workstation/ExportDialog.vue:47 public/js/gis_workstation/ImportDialog.vue:118
+#: public/js/gis_workstation/PluginManager.vue:9
 msgid "Close"
 msgstr ""
 
@@ -6235,6 +6238,10 @@ msgstr ""
 #: production/doctype/daily_diesel_sheet/daily_diesel_sheet.js:63
 #: production/doctype/daily_diesel_sheet/daily_diesel_sheet.js:84
 msgid "Close Reading cannot be less than Open Reading."
+msgstr ""
+
+#: public/js/floating_onboarding.js:756
+msgid "Close guided tour"
 msgstr ""
 
 #: public/js/gis_workstation/App.vue:13 public/js/gis_workstation/App.vue:30
@@ -6476,6 +6483,10 @@ msgstr ""
 #. Option for the 'Supplier' (Select) field in DocType 'Rental Equipment'
 #: production/doctype/rental_equipment/rental_equipment.json:67
 msgid "Collab Chain"
+msgstr ""
+
+#: public/js/floating_onboarding.js:149
+msgid "Collapse checklist"
 msgstr ""
 
 #. Label of the rl_m (Float) field in DocType 'Geo Drillhole'
@@ -6914,6 +6925,10 @@ msgstr ""
 msgid "Complete all required filters before downloading."
 msgstr ""
 
+#: public/js/floating_onboarding.js:139
+msgid "Complete the required steps to get started."
+msgstr ""
+
 #. Option for the 'Processing Status' (Select) field in DocType 'Geo Import Batch'
 #: geo_planning/doctype/geo_import_batch/geo_import_batch.json:90
 msgid "Complete."
@@ -6931,6 +6946,7 @@ msgstr ""
 #: geo_planning/doctype/gis_processing_job/gis_processing_job.json:58
 #: master_data/doctype/project/project.json:40
 #: production/doctype/onboarding_progress/onboarding_progress.json:42
+#: public/js/floating_onboarding.js:152
 msgid "Completed"
 msgstr ""
 
@@ -9879,6 +9895,10 @@ msgstr ""
 msgid "Don't operate machine"
 msgstr ""
 
+#: public/js/floating_onboarding.js:154 public/js/floating_onboarding.js:876
+msgid "Done"
+msgstr ""
+
 #. Option for the 'Line Type' (Select) field in DocType 'CAD Entity'
 #. Option for the 'Line Type' (Select) field in DocType 'CAD Layer'
 #: cad_engineering/doctype/cad_entity/cad_entity.json:124
@@ -12551,6 +12571,10 @@ msgstr ""
 msgid "Exited"
 msgstr ""
 
+#: public/js/floating_onboarding.js:150
+msgid "Expand checklist"
+msgstr ""
+
 #: public/js/cad_workstation/mining_commands.js:225
 msgid "Expand the floor by (m)"
 msgstr ""
@@ -15134,6 +15158,10 @@ msgstr ""
 msgid "Geotechnical berm width (m)"
 msgstr ""
 
+#: public/js/floating_onboarding.js:138
+msgid "Getting Started"
+msgstr ""
+
 #: public/js/cad_workstation/mining_commands.js:351
 msgid "Give 1 to 12 stages."
 msgstr ""
@@ -15771,6 +15799,10 @@ msgstr ""
 
 #: public/js/cad_workstation/LayerPanel.vue:28 public/js/cad_workstation/ReferencePanel.vue:5
 msgid "Hide"
+msgstr ""
+
+#: public/js/floating_onboarding.js:147
+msgid "Hide for a day"
 msgstr ""
 
 #. Name of a report
@@ -22351,6 +22383,8 @@ msgid "Newer"
 msgstr ""
 
 #: public/js/cad_workstation/cloud_commands.js:65 public/js/cad_workstation/mining_commands.js:451
+#: public/js/floating_onboarding.js:794 public/js/floating_onboarding.js:874
+#: public/js/floating_onboarding.js:875
 msgid "Next"
 msgstr ""
 
@@ -24571,6 +24605,10 @@ msgstr ""
 #. Option for the 'Selection Type' (Select) field in DocType 'Mining Schedule Selection'
 #: geo_planning/doctype/mining_schedule_selection/mining_schedule_selection.json:76
 msgid "Option 6"
+msgstr ""
+
+#: public/js/floating_onboarding.js:151
+msgid "Optional"
 msgstr ""
 
 #. Description of the 'Action Desk Route' (Data) field in DocType 'Onboarding Lesson Step'
@@ -30179,6 +30217,10 @@ msgstr ""
 msgid "Retrying WearCheck import..."
 msgstr ""
 
+#: public/js/floating_onboarding.js:757
+msgid "Return to checklist"
+msgstr ""
+
 #. Label of the returned_timestamp (Datetime) field in DocType 'Bell Fuel Import Attempt'
 #. Label of the returned_timestamp (Datetime) field in DocType 'Bell Operating Hours Import Attempt'
 #: production/doctype/bell_fuel_import_attempt/bell_fuel_import_attempt.json:83
@@ -32677,6 +32719,10 @@ msgstr ""
 msgid "Settled {0} by {1}"
 msgstr ""
 
+#: public/js/floating_onboarding.js:186
+msgid "Setup checklist"
+msgstr ""
+
 #. Label of a Card Break in the Survey Data Workspace
 #: production/workspace/survey_data/survey_data.json:328
 msgid "Setup-1"
@@ -33195,6 +33241,10 @@ msgstr ""
 msgid "Show line weights"
 msgstr ""
 
+#: public/js/floating_onboarding.js:156
+msgid "Show setup checklist"
+msgstr ""
+
 #: production/doctype/support_equipment/support_equipment.js:79
 msgid "Showing all support equipment rows."
 msgstr ""
@@ -33655,6 +33705,10 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
+#: public/js/floating_onboarding.js:146
+msgid "Skip all"
+msgstr ""
+
 #: public/js/cad_workstation/ImportDialog.vue:169
 msgid "Skip exact duplicates"
 msgstr ""
@@ -33663,6 +33717,7 @@ msgstr ""
 #. Option for the 'Status' (Select) field in DocType 'Onboarding Progress'
 #: geo_planning/doctype/mining_schedule_block/mining_schedule_block.json:152
 #: production/doctype/onboarding_progress/onboarding_progress.json:42
+#: public/js/floating_onboarding.js:153
 msgid "Skipped"
 msgstr ""
 
@@ -34606,6 +34661,10 @@ msgstr ""
 msgid "Start Load Time"
 msgstr ""
 
+#: public/js/floating_onboarding.js:145
+msgid "Start Step"
+msgstr ""
+
 #. Label of the start_time (Time) field in DocType 'Daily General Lost Hours'
 #. Label of the start_time (Datetime) field in DocType 'Mechanical Service Report'
 #: production/doctype/daily_general_lost_hours/daily_general_lost_hours.json:49
@@ -34839,6 +34898,11 @@ msgstr ""
 
 #: production/doctype/onboarding_lesson/onboarding_lesson.py:54
 msgid "Step sequences must be positive and unique."
+msgstr ""
+
+#: public/js/floating_onboarding.js:773
+#, python-brace-format
+msgid "Step {0} of {1}"
 msgstr ""
 
 #. Label of the steps (Table) field in DocType 'Onboarding Lesson'
@@ -37077,6 +37141,10 @@ msgstr ""
 
 #: geo_planning/services/gis_plugin_service.py:506
 msgid "The repository listing is unexpectedly large."
+msgstr ""
+
+#: public/js/floating_onboarding.js:116
+msgid "The request could not be completed. Please try again."
 msgstr ""
 
 #: geo_planning/services/gis_edit_service.py:318
@@ -41415,6 +41483,10 @@ msgstr ""
 msgid "You must be logged in to use onboarding."
 msgstr ""
 
+#: public/js/floating_onboarding.js:155
+msgid "You're all set."
+msgstr ""
+
 #: production/report/down_time/down_time.js:3748
 msgid "Your account does not have a downtime verification role."
 msgstr ""
@@ -43393,6 +43465,11 @@ msgstr ""
 #: public/js/gis_workstation/AttributeTable.vue:10
 #, python-brace-format
 msgid "{0} of {1} features in view"
+msgstr ""
+
+#: public/js/floating_onboarding.js:413 public/js/floating_onboarding.js:419
+#, python-brace-format
+msgid "{0} of {1} steps completed"
 msgstr ""
 
 #: geo_planning/services/gis_processing_service.py:75

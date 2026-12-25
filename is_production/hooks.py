@@ -109,6 +109,7 @@ override_whitelisted_methods = {
 app_include_js = [
     "/assets/is_production/js/hourly_production_ui.js",
     "/assets/is_production/js/onboarding.js",
+    "/assets/is_production/js/floating_onboarding.js",
 ]
 
 # ------------------------------------------------------------------------
@@ -122,6 +123,7 @@ doctype_js = {
 app_include_css = [
     "/assets/is_production/css/dashboards.css",
     "/assets/is_production/css/onboarding.css",
+    "/assets/is_production/css/floating_onboarding.css",
     "/assets/is_production/css/engineering.css",
 ]
 
