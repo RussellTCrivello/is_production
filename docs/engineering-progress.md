@@ -4,7 +4,8 @@
 
 ### Pull request and branch
 
-- PR: https://github.com/RussellTCrivello/is_production/pull/1
+- PR under final integration review: https://github.com/RussellTCrivello/is_production/pull/2 (OPEN, unmerged)
+- Merged PR #1: https://github.com/RussellTCrivello/is_production/pull/1
 - Read directly through GitHub: **MERGED**, target `main`, head
   `arena/44f9b4d1-is-production`.
 - Merged at: `2026-12-25T02:48:48Z`.
@@ -20,6 +21,19 @@
   Thus its “self-contained” README wording did not prove standalone operation;
   the current branch removes WhatsApp only and still has engineering blockers.
 - Current development branch: `arena/0c16b09c-is-production`.
+- Final PR #2 review replaced the four stale HOD client tests with coverage of
+  the current recipient-grid and explicit-site-preview contract, added two
+  recipient-location policy tests, and left production HOD source unchanged.
+  Results: **41 scheduler Python tests passed; 134 non-browser JS tests passed**.
+- The final review added **150 ADT + 150 PBM + 150 A&U differential scenarios**
+  against the engineering reference; all matched. It independently matched
+  **6,726 POT msgids, 0 missing/extra**, reproduced the **449 fuzzy / 6,277
+  untranslated / 0 placeholder-mismatch** draft, and found **6 static engineering
+  imports, 1 dynamic import, 9 external Link/Table targets, 8 workspace/report
+  references, and 5 fixture references**.
+- Detailed results are in `docs/erpnext-dependency-register.md` under “Final
+  integration review — 2026-12-25.” PR #2 remains open and unmerged; no standalone
+  or migration approval is implied.
 - The recovered working tree was committed locally as `a195537`
   (`Complete standalone recovery and owned calculation ports`). The merged
   PR #1 commit remains the base; no push or additional merge followed that

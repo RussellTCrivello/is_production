@@ -148,3 +148,73 @@ python3 tools/build_translation_catalog.py /tmp/tr/msgids.json /tmp/tr/catalog \
 
 The register will be updated with the replacement commit, migration patch, and
 test evidence as each item is completed.
+
+## Final integration review — 2026-12-25
+
+### Differential and static review
+
+- A deterministic differential harness loaded the local ports and the read-only
+  engineering reference with lightweight Frappe date/number stubs. **150 ADT
+  hourly scenarios, 150 PBM segment scenarios, and 150 A&U scenarios across
+  `build_summary_row`, `apply_au_percentage_basis`, and `round_engine_row`**
+  matched. These checks cover pure calculations only; they do not validate
+  database loading, permissions, rendering, migrations, or real-Frappe behavior.
+- The expanded AST/JSON scan found **6 static engineering imports**, **1 dynamic
+  `importlib` expression**, **9 external Link/Table targets**, **8 external
+  workspace/sidebar/report references**, and **5 Custom DocPerm fixture
+  references**. Frappe core targets such as User, File, and Currency were not
+  incorrectly classified as engineering dependencies.
+- The dynamic expression is
+  `importlib.import_module(f"engineering.engineering.report.{name}.{name}")` at
+  `production/report/hod_presentation/hod_presentation.py:1393`.
+- Engineering's checked `engineering/hooks.py` still declares
+  `required_apps = ["frappe/erpnext", "buff0k/ir"]`; therefore removing ERPNext
+  directly from this app does not establish transitive independence.
+- No external-model data migration was performed. No MPP 2 schema, representative
+  records, or automatic Monthly Production Planning mapping was inferred.
+
+The detailed machine-readable surface inventory from this review is retained at
+`/tmp/integration-dependency-surface.json`; the differential harness is retained
+at `/tmp/differential_review.py`.
+
+### Translation and browser validation
+
+- A second independent extraction against the pinned Frappe source produced
+  **6,726 unique msgids and 0 errors**. Its msgids exactly match the committed
+  POT: **0 missing and 0 extra**.
+- Rebuilding `/tmp/tr-integration/catalog/ar-draft.po` reproduced **449 fuzzy
+  matches, 6,277 untranslated entries, and 0 rejected matches**. A separate CSV
+  and PO check found **0 placeholder/HTML mismatches** among translated rows.
+- No `ar.po`, `ar.mo`, or RTL release artifact exists in the app tree. The fuzzy
+  draft is not suitable for release, and no Arabic/RTL browser or layout check
+  has been performed.
+
+### Test results after replacing stale HOD client assertions
+
+The obsolete HOD tests called `sites_add`, `run_as`, and an undefined `__`; these
+handlers are not in the current client. They were replaced with tests of the
+actual recipient-grid refresh, Daily HOD read-only behavior, explicit-site
+preview, and parent scoping. Two tests of recipient-location derivation were
+also added. **Production HOD source was not changed.**
+
+| Check | Result |
+|---|---|
+| Non-browser JavaScript test files, including the weather saved-render stub | **134 passed, 0 failed** |
+| `python3 -m unittest discover -s tests/hod_scheduler` | **41 passed** |
+| `python3 -m unittest discover -s tests -p 'test_*.py'` | **132 run, 2 import errors** (missing `frappe`) |
+| `python3 -m unittest discover -s is_production -p 'test_*.py'` | **167 run, 147 import errors** (missing `frappe`, `numpy`, `pptx`, and `openpyxl`) |
+| Python syntax compilation across `is_production`, `tests`, and `tools` | **937 files, 0 errors** |
+
+The seven browser JavaScript files could not start because `playwright-core` is
+not installed. The weather saved-render test passed when rerun with a `[]` input
+instead of the prior interactive/timeout invocation. These environment-limited
+results are not a full-suite or production-readiness pass.
+
+### Merge disposition
+
+**PR #2 remains OPEN and unmerged.** Standalone completion is blocked by the
+required engineering app and its ERPNext/`buff0k/ir` dependencies, unresolved
+external DocType/report/fixture relationships, absent data migrations, missing
+Arabic/RTL release validation, and unavailable real-Frappe v16.68.0 installation,
+migration, data-preservation, and normal-operation tests. This review does not
+approve merging, deleting records, renaming models, or retargeting MPP 2 links.
