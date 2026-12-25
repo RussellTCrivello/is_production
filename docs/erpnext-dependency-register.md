@@ -248,3 +248,59 @@ external DocType/report/fixture relationships, absent data migrations, missing
 Arabic/RTL release validation, and unavailable real-Frappe v16.68.0 installation,
 migration, data-preservation, and normal-operation tests. This review does not
 approve merging, deleting records, renaming models, or retargeting MPP 2 links.
+
+## Clean-site validation update — 2026-12-25
+
+This update supersedes the earlier statement that real-Frappe installation and
+migration were unavailable. The validation used the disposable SQLite site
+`clean-validation-4.local`; it did not use or modify `onboarding-test.local`, and
+no backup or destructive migration was performed.
+
+### Completed checks
+
+- The final `install-app is_production` completed with exit code 0 on a site with
+  only `frappe` and `is_production` installed. Two subsequent `migrate` commands
+  also completed with exit code 0. The fixes were to initialize the GIS basemap
+  after Frappe's `init_singles()` and to distinguish Frappe's automatically
+  populated scoring Single defaults from an administrator's existing configuration.
+- The installed metadata contains 283 app DocTypes and 617 DocTypes in total.
+  An audit of 591 app Link/Table fields found one unresolved target:
+  `HP 2.mpp2_link -> MPP 2`. A separate read-only check loaded and validated
+  links for 88 existing app records with zero link or load errors.
+- A real GIS document write stored a 21-byte WKB BLOB with the expected bbox;
+  bounding-box hit and miss queries returned the expected results. The transaction
+  was rolled back after the check. SQLite does not provide the native MariaDB
+  spatial index, and the GIS health check reports that limitation rather than
+  claiming native spatial validation.
+- All 32 unique app scheduler handler imports succeeded. Frappe's
+  `trigger-scheduler-event` executed the GIS scheduled health handler with exit
+  code 0. Its resulting health status is `Error` because QGIS Server, PyQGIS,
+  and native MariaDB spatial indexing are unavailable; this is not a passing
+  QGIS or full scheduled-job validation.
+- Across the second migration, the complete rows in six sampled tables were
+  unchanged: 9 scoring criteria, 5 fatal-flaw rows, 3 asset categories,
+  6 GIS map services, 9 onboarding lessons, and 23 onboarding steps. This is
+  clean-site migration preservation evidence only, not evidence for an
+  Engineering/ERPNext record migration.
+- Onboarding direction tests passed: 30 Python tests and 4 JavaScript tests,
+  including Arabic/RTL direction handling. No browser-based RTL check or
+  release Arabic catalog has been completed.
+
+### Remaining blockers
+
+- `MPP 2` still requires its authoritative parent/child schemas, representative
+  records, custom metadata, and an approved ownership/mapping/rollback plan.
+  No mapping, deletion, rename, or same-named replacement was introduced.
+- The asset build did not complete: the sandbox has Node 22.22.3 while the
+  pinned Frappe source requires Node 24 or newer. The initial bench-root
+  path error was corrected with `FRAPPE_BENCH_ROOT`; the remaining engine
+  incompatibility is environmental. Built assets and browser rendering remain
+  unverified.
+- Native GIS/QGIS validation requires MariaDB and the QGIS/PyQGIS toolchain.
+  SQLite's BLOB/bbox fallback is not a claim of native spatial or QGIS support.
+- Arabic release artifacts (`ar.po`/`ar.mo`), professional translation review,
+  and browser RTL validation remain outstanding. The fuzzy review draft is not
+  a release catalog.
+- Engineering ownership, external record migration, transitive dependency
+  review, and normal-operation testing remain open. The application is still
+  partially decoupled, and PR #2 is not approved for merge or deployment.

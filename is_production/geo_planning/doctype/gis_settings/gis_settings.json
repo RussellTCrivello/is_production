@@ -243,7 +243,6 @@
    "reqd": 1
   },
   {
-   "default": "OpenStreetMap",
    "description": "The basemap the map opens with (GIS Map Service, use: Basemap). Empty: no basemap.",
    "fieldname": "basemap",
    "fieldtype": "Link",

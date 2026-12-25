@@ -80,11 +80,9 @@ class TestScoringDefaults(unittest.TestCase):
         self.settings.update.assert_not_called()
         self.settings.save.assert_not_called()
 
-    def test_preserve_stored_scalar_configuration(self):
+    def test_preserve_custom_scalar_configuration(self):
 
-        self.frappe.db.sql_list.return_value = [
-            "coal_density",
-        ]
+        self.values["coal_density"] = 2.0
 
         self.assertEqual(
             self.module.ensure_scoring_defaults(),
@@ -93,6 +91,29 @@ class TestScoringDefaults(unittest.TestCase):
 
         self.settings.validate.assert_called_once()
         self.settings.save.assert_not_called()
+
+    def test_frappe_default_single_is_initialized(self):
+
+        self.values.update(
+            {
+                "total_weight": 0.0,
+                "coal_density": 1.5,
+                "geological_weight": 50.0,
+                "legal_weight": 50.0,
+            }
+        )
+        self.frappe.db.sql_list.return_value = [
+            "total_weight",
+            "coal_density",
+            "geological_weight",
+            "legal_weight",
+        ]
+
+        self.assertEqual(
+            self.module.ensure_scoring_defaults(),
+            "initialized",
+        )
+        self.settings.save.assert_called_once()
 
     def test_partial_configuration_not_overwritten(self):
 

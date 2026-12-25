@@ -8,12 +8,9 @@ from is_production.production.owned.controllers.bell_measurement_identity import
 
 
 def on_doctype_update():
-    from frappe.database.schema import get_definition
-    column=frappe.db.sql("SHOW COLUMNS FROM `tabBell Equipment Fuel Consumption` LIKE 'fuel_consumed'",as_dict=True)[0]
-    if column.Null=='NO' or column.Default is not None:
-        field=frappe.get_meta('Bell Equipment Fuel Consumption').get_field('fuel_consumed')
-        definition=get_definition(field.fieldtype,precision=field.precision,length=field.length)
-        frappe.db.sql_ddl(f'ALTER TABLE `tabBell Equipment Fuel Consumption` MODIFY COLUMN `fuel_consumed` {definition} NULL DEFAULT NULL')
+    from is_production.production.owned.controllers.schema_utils import ensure_nullable_column
+
+    ensure_nullable_column("Bell Equipment Fuel Consumption", "fuel_consumed")
 
 
 class BellEquipmentFuelConsumption(Document):

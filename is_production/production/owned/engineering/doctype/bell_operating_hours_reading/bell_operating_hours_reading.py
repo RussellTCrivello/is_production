@@ -8,19 +8,9 @@ from is_production.production.owned.controllers.machine_iot_bell import local_da
 def on_doctype_update():
     # Frappe creates all Float columns NOT NULL, even for optional fields.
     # Keep this override on schema sync so failed attempts can retain SQL NULL.
-    from frappe.database.schema import get_definition
+    from is_production.production.owned.controllers.schema_utils import ensure_nullable_column
 
-    column = frappe.db.sql(
-        "SHOW COLUMNS FROM `tabBell Operating Hours Reading` LIKE 'operating_hours'",
-        as_dict=True,
-    )[0]
-    if column.Null == 'NO' or column.Default is not None:
-        field = frappe.get_meta('Bell Operating Hours Reading').get_field('operating_hours')
-        definition = get_definition(field.fieldtype, precision=field.precision, length=field.length)
-        frappe.db.sql_ddl(
-            f'ALTER TABLE `tabBell Operating Hours Reading` '
-            f'MODIFY COLUMN `operating_hours` {definition} NULL DEFAULT NULL'
-        )
+    ensure_nullable_column("Bell Operating Hours Reading", "operating_hours")
 
 
 class BellOperatingHoursReading(Document):
