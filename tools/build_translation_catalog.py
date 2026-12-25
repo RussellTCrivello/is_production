@@ -4,6 +4,10 @@
 The Arabic draft uses exact source matches from the supplied Frappe/ERPNext
 PO-derived maps, but marks every reused translation fuzzy. Empty translations
 are intentional: this command never represents partial localization as done.
+
+The CSV written as ``ar-draft.csv`` uses Frappe's ``msgid,msgstr,msgctxt``
+column order. Review status and source locations are kept separately in
+``ar-review.csv`` so the draft cannot be mistaken for a ready import file.
 """
 
 from __future__ import annotations
@@ -11,12 +15,16 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 from babel.messages.catalog import Catalog
 from babel.messages.pofile import write_po
+
+try:  # Support both ``python -m tools...`` and direct script execution.
+    from .translation_safety import protected_tokens, translation_issues
+except ImportError:  # pragma: no cover - exercised by the command-line workflow
+    from translation_safety import protected_tokens, translation_issues
 
 
 def locations(value):
@@ -40,11 +48,12 @@ def load_json(path):
     return value
 
 
-def protected_tokens(value):
-    """Return placeholders and HTML tags that a translation must preserve."""
-    placeholders = re.findall(r"\{[^{}]*\}|%\d*\$?[a-zA-Z]|%%", value or "")
-    tags = re.findall(r"</?[A-Za-z][^>]*>", value or "")
-    return sorted(placeholders), sorted(tags)
+def _write_po(path: Path, catalog: Catalog):
+    with path.open("wb") as stream:
+        write_po(stream, catalog, include_lineno=True, width=100)
+    # Babel terminates PO files with a blank line. Keep one final newline so
+    # generated catalogs also pass Git's whitespace checks.
+    path.write_bytes(path.read_bytes().rstrip(b"\n") + b"\n")
 
 
 def build(inventory_path, output_dir, frappe_tm=None, erpnext_tm=None):
@@ -52,9 +61,9 @@ def build(inventory_path, output_dir, frappe_tm=None, erpnext_tm=None):
         inventory = json.load(stream)
     if not isinstance(inventory, list):
         raise ValueError("The extraction inventory must be a list")
-    msgids = [item["msgid"] for item in inventory]
-    if len(msgids) != len(set(msgids)):
-        raise ValueError("The extraction inventory contains duplicate msgids")
+    identities = [(item["msgid"], item.get("context")) for item in inventory]
+    if len(identities) != len(set(identities)):
+        raise ValueError("The extraction inventory contains duplicate source/context identities")
 
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -73,20 +82,17 @@ def build(inventory_path, output_dir, frappe_tm=None, erpnext_tm=None):
             "",
             locations=locations(item.get("locations", [])),
             auto_comments=item.get("comments", []),
+            context=item.get("context"),
         )
     pot_path = output / "main.pot"
-    with pot_path.open("wb") as stream:
-        write_po(stream, pot, include_lineno=True, width=100)
-    # Babel terminates PO files with a blank line. Keep one final newline so
-    # generated catalogs also pass Git's whitespace checks.
-    pot_path.write_bytes(pot_path.read_bytes().rstrip(b"\n") + b"\n")
+    _write_po(pot_path, pot)
 
     # The draft is deliberately not a release catalog. Fuzzy matches require
     # review in their actual app context; unmatched strings remain empty.
     memory = load_json(frappe_tm)
     memory.update(load_json(erpnext_tm))
     arabic = Catalog(
-        locale="ar_SA", project="is_production", version="1.0", creation_date=now,
+        locale="ar", project="is_production", version="1.0", creation_date=now,
         revision_date=now, language_team="Arabic", charset="UTF-8", fuzzy=False,
         msgid_bugs_address="developers@isambane.co.za",
     )
@@ -97,33 +103,60 @@ def build(inventory_path, output_dir, frappe_tm=None, erpnext_tm=None):
     for item in inventory:
         source = item["msgid"]
         translation = memory.get(source, "")
-        if translation and protected_tokens(source) != protected_tokens(translation):
+        issues = translation_issues(source, translation) if translation else []
+        if translation and (not isinstance(translation, str) or issues):
             rejected.add(source)
             translation = ""
         status = "fuzzy-review" if translation else "rejected-mismatch" if source in rejected else "untranslated"
-        draft_rows.append((source, translation, status))
+        context = item.get("context") or ""
+        draft_rows.append({
+            "msgid": source,
+            "msgstr": translation,
+            "msgctxt": context,
+            "status": status,
+            "comments": item.get("comments", []),
+            "locations": item.get("locations", []),
+        })
         message = arabic.add(
             source, translation,
             locations=locations(item.get("locations", [])),
             auto_comments=item.get("comments", []),
+            context=item.get("context"),
         )
         if translation:
             exact += 1
+            # Babel's MO writer omits fuzzy messages. Keeping every reused
+            # match fuzzy makes the draft safe to inspect and prevents an
+            # accidental partial release from looking complete.
             message.flags.add("fuzzy")
-    with (output / "ar-draft.po").open("wb") as stream:
-        write_po(stream, arabic, include_lineno=True, width=100)
+    _write_po(output / "ar-draft.po", arabic)
+
+    # This file intentionally follows Frappe's csv_to_po input format. It has
+    # no header because Frappe reads every row; do not add a status column:
+    # Frappe treats the third column as msgctxt. This remains a review artifact,
+    # not an approved import file while any row is fuzzy or empty.
     with (output / "ar-draft.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["msgid", "msgstr", "status"])
-        writer.writerows(draft_rows)
+        for row in draft_rows:
+            writer.writerow([row["msgid"], row["msgstr"], row["msgctxt"]])
+    with (output / "ar-review.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["msgid", "msgstr", "msgctxt", "status", "comments", "locations"])
+        for row in draft_rows:
+            writer.writerow([
+                row["msgid"], row["msgstr"], row["msgctxt"], row["status"],
+                json.dumps(row["comments"], ensure_ascii=False),
+                json.dumps(row["locations"], ensure_ascii=False),
+            ])
     print(json.dumps({
         "msgids": len(inventory),
         "translation_memory_matches": exact,
         "rejected_translation_memory_matches": len(rejected),
         "untranslated": len(inventory) - exact,
-        "pot": str(output / "main.pot"),
+        "pot": str(pot_path),
         "arabic_draft": str(output / "ar-draft.po"),
         "arabic_draft_csv": str(output / "ar-draft.csv"),
+        "arabic_review_csv": str(output / "ar-review.csv"),
     }, indent=2))
 
 

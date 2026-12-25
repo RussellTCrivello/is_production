@@ -1,5 +1,24 @@
 # Engineering progress journal
 
+## 2026-12-25 — fail-closed Arabic review workflow
+
+The localization tooling now separates Frappe-compatible review CSV columns
+from review metadata and checks placeholders, percent signs, HTML, comments,
+and entities. A new release auditor rejects fuzzy, empty, formatting-damaged,
+or source-incomplete catalogs instead of allowing Babel to omit fuzzy entries
+from an MO. The current-source POT has **7,846 msgids**; its regenerated
+temporary draft has **507 fuzzy matches and 7,339 untranslated entries**. It is
+not a release catalog. Regeneration retained all 6,726 previous msgids and added
+1,120 current-source messages. See
+[`docs/localization.md`](localization.md) for commands and review boundaries.
+No model-generated Arabic was applied, and no release Arabic PO/MO/CSV or
+authenticated workstation RTL approval was produced. This localization-only
+update did not rerun a clean installation, migration, asset build, or browser
+validation; the earlier results remain separately recorded below.
+
+The counts in the earlier sections below are historical snapshots from before
+this current-source regeneration; they are not the current POT/draft totals.
+
 ## 2026-12-25 — continuation safety audit (uploaded guarded draft)
 
 The replacement work was uploaded to PR #2 in commit `f0612a7`, followed by

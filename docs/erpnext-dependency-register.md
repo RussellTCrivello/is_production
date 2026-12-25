@@ -138,17 +138,28 @@ decoupled**, not fully standalone.
 
 ## Localization artifacts and verification
 
-- `is_production/locale/main.pot` is generated from the application source and
-  currently contains **6,726 unique msgids**.
+- `is_production/locale/main.pot` is generated from the current application
+  source and contains **7,846 unique msgids**; ignored `dist`, `node_modules`,
+  and `build` directories are excluded from extraction.
 - `tools/extract_translations.py` uses the pinned Frappe v16.68.0 extractors;
   it retains numeric/time options and reports extraction errors separately.
 - `tools/build_translation_catalog.py` creates a POT and an explicitly fuzzy
   Arabic review draft. It rejects translation-memory matches whose checked
-  placeholders or HTML tags differ.
-- Current temporary draft: **449 fuzzy matches, 6,277 untranslated**. It is not
-  a release catalog. Final `locale/ar.po`, `translations/ar.csv`, and MO remain
-  outstanding. A disposable core-page browser RTL check passed, but it does not
-  validate the app's release catalog or authenticated workstation layouts.
+  placeholders, percent signs, HTML, comments, or entities differ. Its CSV
+  export uses `msgid,msgstr,msgctxt`; review status is separate in
+  `ar-review.csv` (the Frappe row export is headerless), and neither draft CSV
+  is import-ready.
+- `tools/validate_translation_catalog.py` is a fail-closed release gate. It
+  rejects fuzzy, empty, formatting-damaged, or source-incomplete catalogs and
+  verifies MO completeness before writing an optional MO. Babel otherwise
+  omits fuzzy entries, so the fuzzy draft must not be compiled as a release.
+- Current regenerated temporary draft: **507 fuzzy matches, 7,339 untranslated,
+  0 formatting mismatches** across 7,846 entries. It is not a release catalog.
+  Final `locale/ar.po`,
+  `translations/ar.csv`, and MO remain outstanding. A disposable core-page
+  browser RTL check passed, but it does not validate the app's release catalog
+  or authenticated workstation layouts. See [`localization.md`](localization.md)
+  for the review workflow and current audit results.
 
 ## Verification commands
 
@@ -171,16 +182,21 @@ print('all Python files compiled')
 PY
 
 # Source-only extraction (requires the pinned Frappe source and Babel)
-FRAPPE_SOURCE=/tmp/frappe_ref TR_OUT=/tmp/tr \
+FRAPPE_SOURCE=/tmp/frappe_ref TR_OUT=/tmp/tr-current \
   python3 tools/extract_translations.py
-python3 tools/build_translation_catalog.py /tmp/tr/msgids.json /tmp/tr/catalog \
+python3 tools/build_translation_catalog.py /tmp/tr-current/msgids.json /tmp/tr-current/catalog \
   --frappe-tm /tmp/tr/frappe_ar.json --erpnext-tm /tmp/tr/erpnext_ar.json
+python3 tools/validate_translation_catalog.py /tmp/tr-current/catalog/ar-draft.po \
+  --inventory /tmp/tr-current/msgids.json
 ```
 
 The register will be updated with the replacement commit, migration patch, and
 test evidence as each item is completed.
 
 ## Final integration review — 2026-12-25
+
+The 6,726-message counts in this review section are a historical snapshot from
+before the current-source POT regeneration described above.
 
 ### Differential and static review
 

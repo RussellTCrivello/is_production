@@ -13,10 +13,22 @@ from pathlib import Path
 from babel.messages.catalog import Catalog
 from babel.messages.extract import DEFAULT_KEYWORDS, extract_from_dir, pathmatch
 
+try:  # Support direct script execution as well as package imports.
+    from .source_paths import directory_filter as source_directory_filter
+except ImportError:  # pragma: no cover - exercised by the command-line workflow
+    from source_paths import directory_filter as source_directory_filter
+
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / 'is_production'
 FRAPPE = Path(os.environ.get('FRAPPE_SOURCE', '/tmp/frappe_ref'))
 OUT = Path(os.environ.get('TR_OUT', str(ROOT / '.translation-work')))
+
+# Generated bundles and installed dependencies are not application source.
+# Frappe's own extractor honors ignored paths; this source-only counterpart
+# must do the same so a local bench build cannot change the POT inventory.
+def directory_filter(dirpath):
+    return source_directory_filter(dirpath, APP)
+
 
 # Load Frappe's source extractors without importing the Frappe application or
 # requiring a site/database. Only the small utilities used by the extractors
@@ -106,6 +118,8 @@ def json_messages(path):
 
 def supplement_json():
     for path in sorted(APP.rglob('*.json')):
+        if not directory_filter(path.parent):
+            continue
         try:
             data = json.loads(path.read_text(encoding='utf-8'))
         except Exception:
@@ -142,8 +156,6 @@ def main():
     keywords.update({'__': None, '_': None, 'N_': None, '_lt': None})
     records = []
     errors = []
-    def directory_filter(dirpath):
-        return not os.path.basename(dirpath).startswith(('.', '_'))
     try:
         for filename, lineno, message, comments, context in extract_from_dir(
             str(APP), method_map, keywords=keywords, directory_filter=directory_filter
