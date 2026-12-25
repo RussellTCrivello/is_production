@@ -2,8 +2,9 @@
 
 ## 2026-12-25 — continuation safety audit (uploaded guarded draft)
 
-The complete current work was uploaded as commit `f0612a7` to PR #2. It is a
-**guarded replacement draft, not a completed standalone application**. The draft
+The replacement work was uploaded to PR #2 in commit `f0612a7`, followed by
+documentation commit `9270974`. It is a **guarded replacement draft, not a
+completed standalone application**. The draft
 removes the Engineering requirement and adds same-named DocTypes, but no
 ownership transfer, data migration, or real-bench validation has been approved.
 A pre-install/pre-migrate metadata guard now stops cross-app DocType module

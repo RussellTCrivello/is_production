@@ -6,8 +6,9 @@
 
 ## Continuation safety audit — uploaded guarded replacement draft
 
-The complete current work is committed as `f0612a7` and pushed to PR #2. The
-owned-replacement files and the removal of `Isambane-Mining/engineering` from
+The replacement work is committed as `f0612a7` and pushed to PR #2, with
+documentation follow-up `9270974`. The owned-replacement files and the removal
+of `Isambane-Mining/engineering` from
 `required_apps` remain a guarded draft, not a completed standalone application
 or an approved migration.
 
