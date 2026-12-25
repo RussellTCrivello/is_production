@@ -74,8 +74,12 @@ def build(inventory_path, output_dir, frappe_tm=None, erpnext_tm=None):
             locations=locations(item.get("locations", [])),
             auto_comments=item.get("comments", []),
         )
-    with (output / "main.pot").open("wb") as stream:
+    pot_path = output / "main.pot"
+    with pot_path.open("wb") as stream:
         write_po(stream, pot, include_lineno=True, width=100)
+    # Babel terminates PO files with a blank line. Keep one final newline so
+    # generated catalogs also pass Git's whitespace checks.
+    pot_path.write_bytes(pot_path.read_bytes().rstrip(b"\n") + b"\n")
 
     # The draft is deliberately not a release catalog. Fuzzy matches require
     # review in their actual app context; unmatched strings remain empty.

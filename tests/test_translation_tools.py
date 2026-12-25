@@ -35,6 +35,8 @@ class TestTranslationCatalogTools(unittest.TestCase):
             memory_path.write_text(json.dumps(memory), encoding="utf-8")
             with redirect_stdout(StringIO()):
                 build(inventory_path, root / "out", memory_path)
+            pot_bytes = (root / "out/main.pot").read_bytes()
+            self.assertFalse(pot_bytes.endswith(b"\n\n"))
             with (root / "out/main.pot").open("rb") as stream:
                 pot = read_po(stream)
             with (root / "out/ar-draft.po").open("rb") as stream:

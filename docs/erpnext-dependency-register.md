@@ -1,8 +1,8 @@
 # ERPNext dependency-removal register
 
-Last verified: 2026-12-25 UTC  
-Branch: `arena/0c16b09c-is-production`  
-Repository: https://github.com/RussellTCrivello/is_production
+- Last verified: 2026-12-25 UTC
+- Branch: `arena/0c16b09c-is-production`
+- Repository: https://github.com/RussellTCrivello/is_production
 
 ## Status summary
 
