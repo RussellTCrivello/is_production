@@ -13,7 +13,7 @@ Repository: https://github.com/RussellTCrivello/is_production
 | `shridarpatil/frappe_whatsapp` | Removed from this working branch's `required_apps`; no executable WhatsApp integration reference was found. | Removed; verify on the next migrate. |
 | `Isambane-Mining/engineering` | Still listed in `required_apps`. Its own `engineering/hooks.py` declares `required_apps = ["frappe/erpnext", "buff0k/ir"]`. Static and dynamic references remain. | **BLOCKER — not standalone yet.** |
 | `buff0k/ir` | Indirect dependency of engineering. | **BLOCKER — included in the engineering migration.** |
-| Non-local DocType relationships | `MPP 2` is a Link target in `HP 2`; engineering child DocTypes are used by production/HOD schedules. No local `MPP 2` DocType was found. | **BLOCKER — ownership/migration required.** |
+| Non-local DocType relationships | `MPP 2` is still a Link target in `HP 2`; engineering child DocTypes are used by production/HOD schedules. No local `MPP 2` DocType or engineering source schema was found in the checked repository branches. | **BLOCKER — a site DocType export and explicit record mapping are required before migration.** |
 | Application-owned master data | `master_data/` contains Company, Location, Asset, Asset Category, Employee, Item, Branch, Customer, and Project DocTypes. | Retained; validate links during clean migration. |
 
 A repository-wide search for `erpnext` alone is not sufficient: an indirect
@@ -66,7 +66,16 @@ The audit found references to, among others:
 - `Plant Technical Specification`, `Support Equipment`, `Support Equipment Assets`
 - `Mechanical Downtime sign-off`, `Mechanical Service Report`
 - `Startup and Fatigue spesification`
-- `MPP 2` (also not owned by the current `is_production` DocType set)
+- `MPP 2` (still referenced by `HP 2`, but not owned by the current
+  `is_production` DocType set and not defined in the checked engineering
+  source branches)
+
+MPP 2 is a site-data blocker, not a reason to invent a schema. The HP 2 form
+shows that it consumes a `mining_areas` table, but that alone does not prove
+that its dates, site, or other fields are equivalent to Monthly Production
+Planning. A safe migration needs the actual DocType JSON, representative
+records (including child rows), and an explicit mapping/rollback plan. No
+MPP 2 record update or destructive migration has been applied.
 
 Each referenced model must be classified as (a) already owned locally, (b)
 replaceable with a Frappe-native model, or (c) requiring an owned replacement

@@ -20,8 +20,10 @@
   Thus its “self-contained” README wording did not prove standalone operation;
   the current branch removes WhatsApp only and still has engineering blockers.
 - Current development branch: `arena/0c16b09c-is-production`.
-- Current HEAD remains the merged commit above; all work described below is
-  uncommitted on the development branch.
+- The recovered working tree was committed locally as `a195537`
+  (`Complete standalone recovery and owned calculation ports`). The merged
+  PR #1 commit remains the base; no push or additional merge followed that
+  recovery commit.
 
 ### Completed in this cycle
 
@@ -53,6 +55,10 @@
 - Added `tools/audit_dependencies.py` for static external imports, required
   apps, and separately labelled textual references. Its current non-strict audit
   reports the engineering blockers; `--strict` is reserved for the final gate.
+- Corrected the audit CLI to emit one JSON document containing
+  `blockers_detected`, rather than two concatenated JSON documents. The output
+  now parses successfully; the audit still reports engineering as required and
+  six static engineering imports. Added a CLI regression test.
 - Generated and parsed `is_production/locale/main.pot`: **6,726 unique msgids**.
   Extraction reports **0 errors and 0 warnings**. An independent check found
   **0 missing messages among 1,319 multiline DocType select-option messages**.
@@ -73,6 +79,8 @@
 | HOD availability-grid tests with lightweight Frappe stubs | **10 passed** (not a real-Frappe integration run) |
 | Source extraction | **6,726 unique msgids; 0 errors; 0 warnings** |
 | Workspace POT parse | **6,726 messages parsed successfully** |
+| Dependency audit CLI JSON parse | **valid single JSON document; blockers detected as expected** |
+| Focused dependency-audit tests | **2 passed** |
 
 The two full-discovery errors are `tests/test_hod_date_override.py` (missing
 `frappe`) and `tests/test_hourly_equipment_downtime.py` (missing
@@ -96,6 +104,13 @@ have **not** been verified here.
 2. Replace or migrate the engineering-backed PBM, A&U, Bell, HOD, and MPP 2
    relationships without deleting or renaming existing data. The new pure
    calculation modules do not replace those data models or report backends.
+   For MPP 2 specifically, HP 2's `mining_areas` consumer is evidence of a
+   relationship, but not enough evidence to infer date/site equivalence with
+   Monthly Production Planning. The local reference and checked engineering
+   branches contain no MPP 2 DocType schema. Obtain the site DocType export,
+   representative parent/child records, and an explicit migration and rollback
+   plan before changing any link. A speculative mapping draft was withdrawn;
+   no MPP 2 records were changed.
 3. Complete the application-owned A&U database/report backend; the new module
    covers only pure summary/rounding operations.
 4. Complete professional Arabic translation and RTL review. The current POT is

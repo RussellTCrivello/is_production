@@ -87,8 +87,8 @@ def main():
     args = parser.parse_args()
     result = audit(args.root)
     blockers = bool(result["required_apps"] or result["pyproject_external_dependencies"] or result["external_imports"])
+    result["blockers_detected"] = blockers
     print(json.dumps(result, indent=2, ensure_ascii=False))
-    print(json.dumps({"blockers_detected": blockers}, indent=2))
     if args.strict and blockers:
         raise SystemExit(1)
 
