@@ -3,12 +3,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: is_production 1.0\n"
 "Report-Msgid-Bugs-To: developers@isambane.co.za\n"
-"POT-Creation-Date: 2026-12-25 18:13+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"POT-Creation-Date: 2026-12-25 20:30+0000\n"
+"PO-Revision-Date: 2026-12-25 20:30+0000\n"
+"Last-Translator: Isambane Mining (Pty) Ltd\n"
+"Language-Team: English\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
@@ -777,9 +777,54 @@ msgid ""
 "configured.</div>"
 msgstr ""
 
+#. Header text in the Master Data Workspace
+#: master_data/workspace/master_data/master_data.json:3
+msgid "<span class=\"h2\"><b>Assets &amp; Items</b></span>"
+msgstr ""
+
 #. Header text in the Production Workspace
 #: production/workspace/production/production.json:3
 msgid "<span class=\"h2\"><b>Capture</b></span>"
+msgstr ""
+
+#. Header text in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:3
+msgid "<span class=\"h2\"><b>Design &amp; Models</b></span>"
+msgstr ""
+
+#. Header text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"h2\"><b>GIS &amp; Projects</b></span>"
+msgstr ""
+
+#. Header text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"h2\"><b>Import &amp; Processing</b></span>"
+msgstr ""
+
+#. Header text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"h2\"><b>Models &amp; Layouts</b></span>"
+msgstr ""
+
+#. Header text in the Master Data Workspace
+#: master_data/workspace/master_data/master_data.json:3
+msgid "<span class=\"h2\"><b>Organization</b></span>"
+msgstr ""
+
+#. Header text in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:3
+msgid "<span class=\"h2\"><b>Processing &amp; Reconciliation</b></span>"
+msgstr ""
+
+#. Header text in the Master Data Workspace
+#: master_data/workspace/master_data/master_data.json:3
+msgid "<span class=\"h2\"><b>Projects &amp; Locations</b></span>"
+msgstr ""
+
+#. Header text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"h2\"><b>Reports &amp; Analysis</b></span>"
 msgstr ""
 
 #. Header text in the Production Workspace
@@ -787,9 +832,24 @@ msgstr ""
 msgid "<span class=\"h2\"><b>Reports &amp; Dashboards</b></span>"
 msgstr ""
 
+#. Header text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"h2\"><b>Scheduling &amp; Simulation</b></span>"
+msgstr ""
+
 #. Header text in the Production Workspace
 #: production/workspace/production/production.json:3
 msgid "<span class=\"h2\"><b>Settings &amp; Retired</b></span>"
+msgstr ""
+
+#. Header text in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:3
+msgid "<span class=\"h2\"><b>Settings</b></span>"
+msgstr ""
+
+#. Header text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"h2\"><b>Setup &amp; Reference</b></span>"
 msgstr ""
 
 #. Header text in the Production Workspace
@@ -817,6 +877,31 @@ msgstr ""
 msgid "<span class=\"h4\"><b>Mining Planning</b></span>"
 msgstr ""
 
+#. Paragraph text in the Master Data Workspace
+#: master_data/workspace/master_data/master_data.json:3
+msgid "<span class=\"text-muted\">Assets, asset categories, and items.</span>"
+msgstr ""
+
+#. Paragraph text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"text-muted\">Batch imports, layout assignments, and GIS processing jobs.</span>"
+msgstr ""
+
+#. Paragraph text in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:3
+msgid "<span class=\"text-muted\">CAD models, geometry, design standards, and publications.</span>"
+msgstr ""
+
+#. Paragraph text in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:3
+msgid "<span class=\"text-muted\">CAD workstation and processing settings.</span>"
+msgstr ""
+
+#. Paragraph text in the Master Data Workspace
+#: master_data/workspace/master_data/master_data.json:3
+msgid "<span class=\"text-muted\">Companies, branches, employees, and customers.</span>"
+msgstr ""
+
 #. Paragraph text in the Production Workspace
 #: production/workspace/production/production.json:3
 msgid "<span class=\"text-muted\">Dashboards first, then the reports, by topic.</span>"
@@ -825,6 +910,47 @@ msgstr ""
 #. Paragraph text in the Production Workspace
 #: production/workspace/production/production.json:3
 msgid "<span class=\"text-muted\">Forms filled in every shift by the control room and clerks.</span>"
+msgstr ""
+
+#. Paragraph text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"text-muted\">Geo model, material, schedule, and equipment reports.</span>"
+msgstr ""
+
+#. Paragraph text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid ""
+"<span class=\"text-muted\">Geological models, pit layouts, blocks, and material "
+"calculations.</span>"
+msgstr ""
+
+#. Paragraph text in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:3
+msgid ""
+"<span class=\"text-muted\">Imports, processing jobs, volumes, optimisation, and "
+"reconciliation.</span>"
+msgstr ""
+
+#. Paragraph text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid ""
+"<span class=\"text-muted\">Lookup lists, GIS services, quality domains, and source "
+"settings.</span>"
+msgstr ""
+
+#. Paragraph text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"text-muted\">Mine schedules, scenarios, block selection, and simulation.</span>"
+msgstr ""
+
+#. Paragraph text in the Master Data Workspace
+#: master_data/workspace/master_data/master_data.json:3
+msgid "<span class=\"text-muted\">Projects and their locations.</span>"
+msgstr ""
+
+#. Paragraph text in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:3
+msgid "<span class=\"text-muted\">Projects, datasets, features, and the GIS workstation.</span>"
 msgstr ""
 
 #. Paragraph text in the Production Workspace
@@ -2669,6 +2795,8 @@ msgid "Assay Method"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #. Label of the asset (Link) field in DocType 'Asset Movement Item'
 #. Label of the asset (Link) field in DocType 'Diesel Tracker Equipment'
 #. Label of the asset_name (Link) field in DocType 'Dozer Production'
@@ -2679,7 +2807,8 @@ msgstr ""
 #. Label of the asset_name (Link) field in DocType 'Support Equipment Assets'
 #. Label of the asset (Link) field in DocType 'WearCheck Results'
 #. Option for the 'Item Type' (Select) field in DocType 'Wearcheck Unmapped'
-#: master_data/doctype/asset/asset.json:181
+#: master_data/doctype/asset/asset.json:181 master_data/sidebar/master_data/master_data.json:137
+#: master_data/workspace/master_data/master_data.json:77
 #: production/doctype/asset_movement_item/asset_movement_item.json:20
 #: production/doctype/diesel_tracker_equipment/diesel_tracker_equipment.json:40
 #: production/doctype/dozer_production/dozer_production.json:26
@@ -2714,6 +2843,8 @@ msgstr ""
 #. Label of the asset_category (Link) field in DocType 'Asset'
 #. Name of a DocType
 #. Label of the asset_category (Link) field in DocType 'Item'
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #. Label of the asset_category (Data) field in DocType 'AU Invalid Shift Exclusion'
 #. Label of the asset_category (Data) field in DocType 'Availability and Utilisation'
 #. Label of the asset_category (Data) field in DocType 'Daily Lost Hours Assets'
@@ -2727,7 +2858,8 @@ msgstr ""
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.js:15
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.py:26
 #: master_data/doctype/asset/asset.json:67 master_data/doctype/asset_category/asset_category.json:40
-#: master_data/doctype/item/item.json:44
+#: master_data/doctype/item/item.json:44 master_data/sidebar/master_data/master_data.json:155
+#: master_data/workspace/master_data/master_data.json:87
 #: production/doctype/au_invalid_shift_exclusion/au_invalid_shift_exclusion.json:66
 #: production/doctype/availability_and_utilisation/availability_and_utilisation.json:198
 #: production/doctype/daily_lost_hours_assets/daily_lost_hours_assets.json:43
@@ -2829,6 +2961,13 @@ msgstr ""
 #: production/doctype/availability_child/availability_child.json:34
 #: production/doctype/utilisation_child/utilisation_child.json:34
 msgid "Assets"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Card Break in the Master Data Workspace
+#: master_data/sidebar/master_data/master_data.json:122
+#: master_data/workspace/master_data/master_data.json:68
+msgid "Assets & Items"
 msgstr ""
 
 #. Label of the assigned_points (Int) field in DocType 'Geo Layout Geology Assignment Batch'
@@ -4658,8 +4797,12 @@ msgstr ""
 #. Name of a DocType
 #. Label of the branch (Data) field in DocType 'Branch'
 #. Label of the branch (Link) field in DocType 'Employee'
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #: cad_engineering/doctype/cad_model/cad_model.json:158 master_data/doctype/branch/branch.json:18
 #: master_data/doctype/branch/branch.json:34 master_data/doctype/employee/employee.json:111
+#: master_data/sidebar/master_data/master_data.json:69
+#: master_data/workspace/master_data/master_data.json:38
 msgid "Branch"
 msgstr ""
 
@@ -4821,7 +4964,7 @@ msgstr ""
 #: production/owned/engineering/report/machine_report/machine_report.py:873
 #: production/owned/engineering/report/machine_report/machine_report.py:886
 #: production/owned/engineering/report/top_risk_machines/top_risk_machines.py:94
-#: production/sidebar/production/production.json:80
+#: production/sidebar/production/production.json:87
 msgid "Breakdowns"
 msgstr ""
 
@@ -5021,7 +5164,11 @@ msgid "C1B1"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_block/cad_block.json:112
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:105
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:58
 msgid "CAD Block"
 msgstr ""
 
@@ -5031,26 +5178,46 @@ msgid "CAD Design"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_design_publication/cad_design_publication.json:255
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:195
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:117
 msgid "CAD Design Publication"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_design_revision/cad_design_revision.json:182
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:159
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:97
 msgid "CAD Design Revision"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_design_standard/cad_design_standard.json:434
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:141
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:78
 msgid "CAD Design Standard"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_design_validation/cad_design_validation.json:139
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:177
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:107
 msgid "CAD Design Validation"
 msgstr ""
 
+#. Title of a Sidebar
+#. Name of a Workspace
 #. Label of a Card Break in the Mining Planning Workspace
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:381
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:14
 #: production/workspace/mining_planning/mining_planning.json:147
 msgid "CAD Engineering"
 msgstr ""
@@ -5066,18 +5233,26 @@ msgstr ""
 #. Name of a DocType
 #. Label of the cad_entity_id (Data) field in DocType 'CAD Reconciliation Block'
 #. Label of the cad_entity (Link) field in DocType 'CAD Surface'
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #. Label of the cad_entity_id (Data) field in DocType 'Mining Block'
 #. Label of a Link in the Mining Planning Workspace
 #: cad_engineering/doctype/cad_entity/cad_entity.json:261
 #: cad_engineering/doctype/cad_reconciliation_block/cad_reconciliation_block.json:23
 #: cad_engineering/doctype/cad_surface/cad_surface.json:48
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:87
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:48
 #: geo_planning/doctype/mining_block/mining_block.json:167
 #: production/workspace/mining_planning/mining_planning.json:186
 msgid "CAD Entity"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_geology_model/cad_geology_model.json:3
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:213
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:127
 msgid "CAD Geology Model"
 msgstr ""
 
@@ -5087,14 +5262,22 @@ msgid "CAD Geology Seam"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_import_export/cad_import_export.json:183
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:262
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:146
 msgid "CAD Import Export"
 msgstr ""
 
 #. Label of the cad_layer (Link) field in DocType 'CAD Entity'
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_entity/cad_entity.json:73
 #: cad_engineering/doctype/cad_layer/cad_layer.json:128
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:69
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:38
 msgid "CAD Layer"
 msgstr ""
 
@@ -5112,6 +5295,8 @@ msgstr ""
 #. Label of the cad_model (Link) field in DocType 'CAD Surface'
 #. Label of the cad_model (Link) field in DocType 'CAD Survey Reconciliation'
 #. Label of the cad_model (Link) field in DocType 'CAD Volume Calculation'
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #. Label of the cad_model (Link) field in DocType 'Mining Block'
 #. Label of a Link in the Mining Planning Workspace
 #: cad_engineering/doctype/cad_block/cad_block.json:10
@@ -5128,6 +5313,8 @@ msgstr ""
 #: cad_engineering/doctype/cad_surface/cad_surface.json:17
 #: cad_engineering/doctype/cad_survey_reconciliation/cad_survey_reconciliation.json:10
 #: cad_engineering/doctype/cad_volume_calculation/cad_volume_calculation.json:17
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:51
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:28
 #: geo_planning/doctype/mining_block/mining_block.json:145
 #: production/workspace/mining_planning/mining_planning.json:156
 msgid "CAD Model"
@@ -5143,12 +5330,20 @@ msgid "CAD Models"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_pit_optimisation/cad_pit_optimisation.json:3
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:316
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:176
 msgid "CAD Pit Optimisation"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_processing_job/cad_processing_job.json:175
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:280
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:156
 msgid "CAD Processing Job"
 msgstr ""
 
@@ -5175,24 +5370,40 @@ msgid "CAD Sequence"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #. Label of a Link in the Mining Planning Workspace
 #: cad_engineering/doctype/cad_settings/cad_settings.json:315
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:366
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:205
 #: production/workspace/mining_planning/mining_planning.json:266 public/js/cad_workstation/App.vue:598
 msgid "CAD Settings"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_surface/cad_surface.json:165
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:123
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:68
 msgid "CAD Surface"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_survey_reconciliation/cad_survey_reconciliation.json:249
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:334
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:186
 msgid "CAD Survey Reconciliation"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the CAD Engineering Workspace
 #: cad_engineering/doctype/cad_volume_calculation/cad_volume_calculation.json:209
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:298
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:166
 msgid "CAD Volume Calculation"
 msgstr ""
 
@@ -5216,7 +5427,11 @@ msgstr ""
 msgid "CAD Worker Python must be an absolute path."
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the CAD Engineering Workspace
 #. Label of a shortcut in the Mining Planning Workspace
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:231
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:228
 #: production/workspace/mining_planning/mining_planning.json:349 templates/pages/portal_cad.html:6
 msgid "CAD Workstation"
 msgstr ""
@@ -6769,6 +6984,8 @@ msgstr ""
 #. Name of a DocType
 #. Option for the 'Customer Type' (Select) field in DocType 'Customer'
 #. Label of the company (Link) field in DocType 'Employee'
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #. Label of the company (Link) field in DocType 'Asset Movement'
 #. Label of the company (Link) field in DocType 'Asset Movement Item'
 #. Label of the company (Link) field in DocType 'AU Invalid Shift Exclusion'
@@ -6778,7 +6995,8 @@ msgstr ""
 #: cad_engineering/doctype/cad_design_standard/cad_design_standard.json:63
 #: cad_engineering/doctype/cad_model/cad_model.json:147 master_data/doctype/asset/asset.json:82
 #: master_data/doctype/company/company.json:69 master_data/doctype/customer/customer.json:38
-#: master_data/doctype/employee/employee.json:105
+#: master_data/doctype/employee/employee.json:105 master_data/sidebar/master_data/master_data.json:51
+#: master_data/workspace/master_data/master_data.json:28
 #: production/doctype/asset_movement/asset_movement.json:31
 #: production/doctype/asset_movement_item/asset_movement_item.json:58
 #: production/doctype/au_invalid_shift_exclusion/au_invalid_shift_exclusion.json:72
@@ -7749,7 +7967,11 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of the customer (Link) field in DocType 'Project'
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #: master_data/doctype/customer/customer.json:66 master_data/doctype/project/project.json:47
+#: master_data/sidebar/master_data/master_data.json:105
+#: master_data/workspace/master_data/master_data.json:58
 msgid "Customer"
 msgstr ""
 
@@ -8005,7 +8227,7 @@ msgstr ""
 #. Name of a DocType
 #. Label of a Sidebar Item
 #: production/doctype/daily_diesel_sheet/daily_diesel_sheet.json:135
-#: production/sidebar/production/production.json:155
+#: production/sidebar/production/production.json:172
 msgid "Daily Diesel Sheet"
 msgstr ""
 
@@ -8193,7 +8415,7 @@ msgid "Dashboard Inputs (Capture)"
 msgstr ""
 
 #. Label of a Sidebar Item
-#: production/sidebar/production/production.json:246
+#: production/sidebar/production/production.json:275
 msgid "Dashboard Setup"
 msgstr ""
 
@@ -8806,9 +9028,13 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of the geo_feature_type (Data) field in DocType 'Define Geo Feature Type'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/define_geo_feature_type/define_geo_feature_type.json:15
 #: geo_planning/doctype/define_geo_feature_type/define_geo_feature_type.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1163
+#: geo_planning/workspace/geo_planning/geo_planning.json:579
 #: production/workspace/survey_data/survey_data.json:466
 msgid "Define Geo Feature Type"
 msgstr ""
@@ -9152,6 +9378,21 @@ msgstr ""
 msgid "Deselect Features from All Layers"
 msgstr ""
 
+#. Label of a Sidebar Item
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:36
+msgid "Design & Models"
+msgstr ""
+
+#. Label of a Card Break in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:19
+msgid "Design & Models 1"
+msgstr ""
+
+#. Label of a Card Break in the CAD Engineering Workspace
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:88
+msgid "Design & Models 2"
+msgstr ""
+
 #. Label of the sb_design (Section Break) field in DocType 'CAD Design Publication'
 #: cad_engineering/doctype/cad_design_publication/cad_design_publication.json:75
 msgid "Design Basis"
@@ -9490,7 +9731,7 @@ msgstr ""
 #. Name of a DocType
 #. Label of a Sidebar Item
 #: production/doctype/diesel_receipt/diesel_receipt.json:137
-#: production/sidebar/production/production.json:185
+#: production/sidebar/production/production.json:206
 msgid "Diesel Receipt"
 msgstr ""
 
@@ -10038,7 +10279,7 @@ msgid "Downtime Status"
 msgstr ""
 
 #. Label of a Sidebar Item
-#: production/sidebar/production/production.json:125
+#: production/sidebar/production/production.json:138
 msgid "Downtime Verification"
 msgstr ""
 
@@ -10516,9 +10757,13 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of the drillhole_type (Link) field in DocType 'Geo Drillhole'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/drillhole_type/drillhole_type.json:24
 #: geo_planning/doctype/geo_drillhole/geo_drillhole.json:72
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1181
+#: geo_planning/workspace/geo_planning/geo_planning.json:589
 #: production/workspace/survey_data/survey_data.json:367
 msgid "Drillhole Type"
 msgstr ""
@@ -11079,7 +11324,10 @@ msgid "Emergency Phone Number"
 msgstr ""
 
 #. Name of a DocType
-#: master_data/doctype/employee/employee.json:144
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
+#: master_data/doctype/employee/employee.json:144 master_data/sidebar/master_data/master_data.json:87
+#: master_data/workspace/master_data/master_data.json:48
 msgid "Employee"
 msgstr ""
 
@@ -13245,8 +13493,12 @@ msgid "File"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/file_format/file_format.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1199
+#: geo_planning/workspace/geo_planning/geo_planning.json:599
 #: production/workspace/survey_data/survey_data.json:456
 msgid "File Format"
 msgstr ""
@@ -14161,27 +14413,54 @@ msgstr ""
 msgid "GIS"
 msgstr ""
 
+#. Label of a Sidebar Item
+#: geo_planning/sidebar/geo_planning/geo_planning.json:36
+msgid "GIS & Projects"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:19
+msgid "GIS & Projects 1"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:88
+msgid "GIS & Projects 2"
+msgstr ""
+
 #. Name of a DocType
 #: geo_planning/doctype/gis_attribute_definition/gis_attribute_definition.json:92
 msgid "GIS Attribute Definition"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Mining Planning Workspace
 #: geo_planning/doctype/gis_dataset/gis_dataset.json:346
+#: geo_planning/sidebar/geo_planning/geo_planning.json:87
+#: geo_planning/workspace/geo_planning/geo_planning.json:48
 #: production/workspace/mining_planning/mining_planning.json:57
 msgid "GIS Dataset"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Mining Planning Workspace
 #: geo_planning/doctype/gis_feature/gis_feature.json:203
+#: geo_planning/sidebar/geo_planning/geo_planning.json:105
+#: geo_planning/workspace/geo_planning/geo_planning.json:58
 #: production/workspace/mining_planning/mining_planning.json:67
 msgid "GIS Feature"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/gis_import_export_job/gis_import_export_job.json:197
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1077
+#: geo_planning/workspace/geo_planning/geo_planning.json:530
 msgid "GIS Import Export Job"
 msgstr ""
 
@@ -14191,12 +14470,20 @@ msgid "GIS Import Export Layer"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/gis_map_service/gis_map_service.json:279
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1289
+#: geo_planning/workspace/geo_planning/geo_planning.json:658
 msgid "GIS Map Service"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/gis_plugin/gis_plugin.json:299
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1307
+#: geo_planning/workspace/geo_planning/geo_planning.json:668
 msgid "GIS Plugin"
 msgstr ""
 
@@ -14206,13 +14493,21 @@ msgid "GIS Plugin Dependency"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/gis_plugin_settings/gis_plugin_settings.json:172
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1325
+#: geo_planning/workspace/geo_planning/geo_planning.json:678
 #: public/js/gis_workstation/PluginManager.vue:12
 msgid "GIS Plugin Settings"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/gis_processing_job/gis_processing_job.json:150
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1095
+#: geo_planning/workspace/geo_planning/geo_planning.json:540
 msgid "GIS Processing Job"
 msgstr ""
 
@@ -14223,8 +14518,12 @@ msgstr ""
 
 #. Label of the gis_project (Link) field in DocType 'GIS Import Export Job'
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/gis_import_export_job/gis_import_export_job.json:152
 #: geo_planning/doctype/gis_project/gis_project.json:104
+#: geo_planning/sidebar/geo_planning/geo_planning.json:69
+#: geo_planning/workspace/geo_planning/geo_planning.json:38
 msgid "GIS Project"
 msgstr ""
 
@@ -14239,8 +14538,12 @@ msgid "GIS Projects"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Mining Planning Workspace
 #: geo_planning/doctype/gis_settings/gis_settings.json:325
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1343
+#: geo_planning/workspace/geo_planning/geo_planning.json:688
 #: production/workspace/mining_planning/mining_planning.json:107
 msgid "GIS Settings"
 msgstr ""
@@ -14250,8 +14553,12 @@ msgid "GIS Settings…"
 msgstr ""
 
 #. Label of the section_workstation (Section Break) field in DocType 'GIS Settings'
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Label of a shortcut in the Mining Planning Workspace
 #: geo_planning/doctype/gis_settings/gis_settings.json:235
+#: geo_planning/sidebar/geo_planning/geo_planning.json:267
+#: geo_planning/workspace/geo_planning/geo_planning.json:804
 #: production/workspace/mining_planning/mining_planning.json:342 public/js/cad_workstation/App.vue:580
 #: public/js/gis_workstation/MenuBar.vue:3 templates/pages/portal_gis.html:6
 msgid "GIS Workstation"
@@ -14496,14 +14803,22 @@ msgstr ""
 msgid "Geo Batch"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Name of a Page
 #: geo_planning/page/geo_batch_contour_vi/geo_batch_contour_vi.json:22
+#: geo_planning/sidebar/geo_planning/geo_planning.json:586
+#: geo_planning/workspace/geo_planning/geo_planning.json:811
 msgid "Geo Batch Contour Viewer"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_calculated_points/geo_calculated_points.json:154
+#: geo_planning/sidebar/geo_planning/geo_planning.json:298
+#: geo_planning/workspace/geo_planning/geo_planning.json:146
 #: production/workspace/survey_data/survey_data.json:534
 msgid "Geo Calculated Points"
 msgstr ""
@@ -14517,6 +14832,8 @@ msgstr ""
 #. Label of the geo_calculation_batch (Link) field in DocType 'Geo Pit Layout Geology Run'
 #. Option for the 'Source Type' (Select) field in DocType 'Mining Block Material Value'
 #. Label of the geo_calculation_batch (Link) field in DocType 'Mining Block Material Value'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_calculation_batch/geo_calculation_batch.json:317
 #: geo_planning/doctype/geo_layout_geology_assignment_batch/geo_layout_geology_assignment_batch.json:88
@@ -14527,17 +14844,27 @@ msgstr ""
 #: geo_planning/doctype/geo_pit_layout_geology_run/geo_pit_layout_geology_run.json:71
 #: geo_planning/doctype/mining_block_material_value/mining_block_material_value.json:72
 #: geo_planning/doctype/mining_block_material_value/mining_block_material_value.json:83
+#: geo_planning/sidebar/geo_planning/geo_planning.json:316
+#: geo_planning/workspace/geo_planning/geo_planning.json:156
 #: production/workspace/survey_data/survey_data.json:524
 msgid "Geo Calculation Batch"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/geo_drillhole/geo_drillhole.json:150
+#: geo_planning/sidebar/geo_planning/geo_planning.json:141
+#: geo_planning/workspace/geo_planning/geo_planning.json:78
 msgid "Geo Drillhole"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/geo_feature/geo_feature.json:71
+#: geo_planning/sidebar/geo_planning/geo_planning.json:123
+#: geo_planning/workspace/geo_planning/geo_planning.json:68
 msgid "Geo Feature"
 msgstr ""
 
@@ -14554,6 +14881,8 @@ msgstr ""
 #. Label of the geo_import_batch (Link) field in DocType 'Mining Block Material Value'
 #. Label of the geo_import_batch (Link) field in DocType 'Mining Work Area Surface Batch'
 #. Label of the geo_import_batch (Link) field in DocType 'Pit Outline Points'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_feature/geo_feature.json:45
 #: geo_planning/doctype/geo_import_batch/geo_import_batch.json:224
@@ -14569,6 +14898,8 @@ msgstr ""
 #: geo_planning/doctype/mining_work_area_surface_batch/mining_work_area_surface_batch.json:30
 #: geo_planning/doctype/pit_outline_points/pit_outline_points.json:49
 #: geo_planning/page/mining_block_selecto/mining_block_selecto.js:330
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1059
+#: geo_planning/workspace/geo_planning/geo_planning.json:520
 #: production/workspace/survey_data/survey_data.json:28
 msgid "Geo Import Batch"
 msgstr ""
@@ -14579,21 +14910,33 @@ msgid "Geo Import Batch is required."
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_layout_generation_batch/geo_layout_generation_batch.json:229
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1113
+#: geo_planning/workspace/geo_planning/geo_planning.json:550
 #: production/workspace/survey_data/survey_data.json:222
 msgid "Geo Layout Generation Batch"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_layout_geology_assignment_batch/geo_layout_geology_assignment_batch.json:270
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1131
+#: geo_planning/workspace/geo_planning/geo_planning.json:560
 #: production/workspace/survey_data/survey_data.json:232
 msgid "Geo Layout Geology Assignment Batch"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/geo_lithology_interval/geo_lithology_interval.json:22
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1217
+#: geo_planning/workspace/geo_planning/geo_planning.json:609
 msgid "Geo Lithology Interval"
 msgstr ""
 
@@ -14610,12 +14953,16 @@ msgstr ""
 #. Name of a DocType
 #. Label of the geo_model_output (Link) field in DocType 'Geo Model Points'
 #. Label of the geo_model_output (Link) field in DocType 'Pit Outline Points'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_calculated_points/geo_calculated_points.json:41
 #: geo_planning/doctype/geo_calculation_batch/geo_calculation_batch.json:79
 #: geo_planning/doctype/geo_model_output/geo_model_output.json:137
 #: geo_planning/doctype/geo_model_points/geo_model_points.json:34
 #: geo_planning/doctype/pit_outline_points/pit_outline_points.json:42
+#: geo_planning/sidebar/geo_planning/geo_planning.json:334
+#: geo_planning/workspace/geo_planning/geo_planning.json:166
 #: production/workspace/survey_data/survey_data.json:38
 msgid "Geo Model Output"
 msgstr ""
@@ -14623,28 +14970,44 @@ msgstr ""
 #. Label of the geo_model_output_type (Link) field in DocType 'Geo Model Output'
 #. Name of a DocType
 #. Label of the geo_model_output_type (Data) field in DocType 'Geo Model Output Type'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_model_output/geo_model_output.json:71
 #: geo_planning/doctype/geo_model_output_type/geo_model_output_type.json:15
 #: geo_planning/doctype/geo_model_output_type/geo_model_output_type.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:352
+#: geo_planning/workspace/geo_planning/geo_planning.json:176
 #: production/workspace/survey_data/survey_data.json:446
 msgid "Geo Model Output Type"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/geo_model_point/geo_model_point.json:23
+#: geo_planning/sidebar/geo_planning/geo_planning.json:370
+#: geo_planning/workspace/geo_planning/geo_planning.json:186
 msgid "Geo Model Point"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_model_points/geo_model_points.json:102
+#: geo_planning/sidebar/geo_planning/geo_planning.json:388
+#: geo_planning/workspace/geo_planning/geo_planning.json:196
 #: production/workspace/survey_data/survey_data.json:57
 msgid "Geo Model Points"
 msgstr ""
 
 #. Name of a report
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/report/geo_model_points_viewer/geo_model_points_viewer.json:20
+#: geo_planning/sidebar/geo_planning/geo_planning.json:973
+#: geo_planning/workspace/geo_planning/geo_planning.json:471
 msgid "Geo Model Points Viewer"
 msgstr ""
 
@@ -14664,6 +15027,8 @@ msgstr ""
 #. Label of the geo_pit_layout (Link) field in DocType 'Mining Work Area'
 #. Label of the geo_pit_layout (Link) field in DocType 'Mining Work Area Cut Fill Run'
 #. Label of the geo_pit_layout (Link) field in DocType 'Mining Workspace Polygon'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: cad_engineering/doctype/cad_design_publication/cad_design_publication.json:123
 #: geo_planning/doctype/geo_layout_generation_batch/geo_layout_generation_batch.json:58
@@ -14684,31 +15049,49 @@ msgstr ""
 #: geo_planning/page/mining_block_selecto/mining_block_selecto.js:235
 #: geo_planning/report/mining_schedule_scenario_comparison/mining_schedule_scenario_comparison.js:26
 #: geo_planning/report/mining_schedule_scenario_comparison/mining_schedule_scenario_comparison.py:96
+#: geo_planning/sidebar/geo_planning/geo_planning.json:406
+#: geo_planning/workspace/geo_planning/geo_planning.json:215
 #: production/workspace/survey_data/survey_data.json:202
 msgid "Geo Pit Layout"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/geo_pit_layout_block/geo_pit_layout_block.json:140
+#: geo_planning/sidebar/geo_planning/geo_planning.json:424
+#: geo_planning/workspace/geo_planning/geo_planning.json:225
 msgid "Geo Pit Layout Block"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_pit_layout_geology_result/geo_pit_layout_geology_result.json:128
+#: geo_planning/sidebar/geo_planning/geo_planning.json:442
+#: geo_planning/workspace/geo_planning/geo_planning.json:235
 #: production/workspace/survey_data/survey_data.json:105
 msgid "Geo Pit Layout Geology Result"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_pit_layout_geology_run/geo_pit_layout_geology_run.json:199
+#: geo_planning/sidebar/geo_planning/geo_planning.json:460
+#: geo_planning/workspace/geo_planning/geo_planning.json:245
 #: production/workspace/survey_data/survey_data.json:95
 msgid "Geo Pit Layout Geology Run"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/geo_pit_layout_material_stack/geo_pit_layout_material_stack.json:144
+#: geo_planning/sidebar/geo_planning/geo_planning.json:478
+#: geo_planning/workspace/geo_planning/geo_planning.json:255
 msgid "Geo Pit Layout Material Stack"
 msgstr ""
 
@@ -14726,13 +15109,21 @@ msgid "Geo Pit Layout is required."
 msgstr ""
 
 #. Label of the sb_planning (Section Break) field in DocType 'CAD Design Publication'
+#. Title of a Sidebar
+#. Name of a Workspace
 #: cad_engineering/doctype/cad_design_publication/cad_design_publication.json:110
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1484
+#: geo_planning/workspace/geo_planning/geo_planning.json:14
 msgid "Geo Planning"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #. Name of a Page
 #: geo_planning/page/geo_planning_viewer/geo_planning_viewer.json:22
+#: geo_planning/sidebar/geo_planning/geo_planning.json:231
+#: geo_planning/workspace/geo_planning/geo_planning.json:790
 #: production/workspace/survey_data/survey_data.json:251
 msgid "Geo Planning Viewer"
 msgstr ""
@@ -14772,6 +15163,8 @@ msgstr ""
 #. Label of the geo_project (Link) field in DocType 'Mining Work Area Cut Fill Run'
 #. Label of the geo_project (Link) field in DocType 'Mining Workspace Polygon'
 #. Label of the geo_project (Link) field in DocType 'Pit Outline Points'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: cad_engineering/doctype/cad_design_publication/cad_design_publication.json:115
 #: cad_engineering/doctype/cad_geology_model/cad_geology_model.json:36
@@ -14813,6 +15206,8 @@ msgstr ""
 #: geo_planning/report/mining_schedule_scenario_comparison/mining_schedule_scenario_comparison.js:20
 #: geo_planning/report/mining_schedule_scenario_comparison/mining_schedule_scenario_comparison.py:89
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.js:12
+#: geo_planning/sidebar/geo_planning/geo_planning.json:51
+#: geo_planning/workspace/geo_planning/geo_planning.json:28
 #: production/workspace/survey_data/survey_data.json:553 public/js/cad_workstation/ModelPanel.vue:4
 #: public/js/cad_workstation/ModelPanel.vue:31 public/js/cad_workstation/PropertiesPanel.vue:265
 #: public/js/cad_workstation/mining_commands.js:450 public/js/cad_workstation/planning_commands.js:60
@@ -14843,6 +15238,13 @@ msgstr ""
 #. Label of the geo_ref_description (Data) field in DocType 'Geo_mat_layer'
 #: production/doctype/geo_mat_layer/geo_mat_layer.json:26
 msgid "Geo Ref & Description"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
+#: geo_planning/sidebar/geo_planning/geo_planning.json:604
+#: geo_planning/workspace/geo_planning/geo_planning.json:818
+msgid "Geo Seam 3D Viewer"
 msgstr ""
 
 #. Name of a DocType
@@ -14968,8 +15370,12 @@ msgstr ""
 msgid "Geology Scenario"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Name of a Page
 #: geo_planning/page/geology_viewer/geology_viewer.json:22
+#: geo_planning/sidebar/geo_planning/geo_planning.json:249
+#: geo_planning/workspace/geo_planning/geo_planning.json:797
 msgid "Geology Viewer"
 msgstr ""
 
@@ -15909,7 +16315,11 @@ msgid "Hole Id"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/hole_satus/hole_satus.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1235
+#: geo_planning/workspace/geo_planning/geo_planning.json:619
 msgid "Hole Satus"
 msgstr ""
 
@@ -15968,7 +16378,9 @@ msgid "Holiday"
 msgstr ""
 
 #. Label of a Sidebar Item
-#: production/sidebar/production/production.json:18
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:19
+#: geo_planning/sidebar/geo_planning/geo_planning.json:19
+#: master_data/sidebar/master_data/master_data.json:19 production/sidebar/production/production.json:19
 msgid "Home"
 msgstr ""
 
@@ -16151,7 +16563,7 @@ msgstr ""
 #: production/doctype/hourly_production/hourly_production.json:510
 #: production/doctype/production_efficiency/production_efficiency.json:54
 #: production/print_format/hourly_production/hourly_production.json:24
-#: production/sidebar/production/production.json:95
+#: production/sidebar/production/production.json:104
 msgid "Hourly Production"
 msgstr ""
 
@@ -16476,6 +16888,13 @@ msgstr ""
 #: geo_planning/doctype/gis_import_export_job/gis_import_export_job.json:38
 #: public/js/cad_workstation/ImportDialog.vue:117 public/js/gis_workstation/ImportDialog.vue:97
 msgid "Import"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1044
+#: geo_planning/workspace/geo_planning/geo_planning.json:511
+msgid "Import & Processing"
 msgstr ""
 
 #: public/js/cad_workstation/App.vue:382
@@ -17181,10 +17600,14 @@ msgstr ""
 #. Label of the interval_type (Link) field in DocType 'Geo Material Interval'
 #. Name of a DocType
 #. Label of the interval_type (Data) field in DocType 'Interval Type'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_material_interval/geo_material_interval.json:61
 #: geo_planning/doctype/interval_type/interval_type.json:21
 #: geo_planning/doctype/interval_type/interval_type.json:30
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1253
+#: geo_planning/workspace/geo_planning/geo_planning.json:629
 #: production/workspace/survey_data/survey_data.json:377
 msgid "Interval Type"
 msgstr ""
@@ -17534,6 +17957,8 @@ msgstr ""
 #. Label of the item (Link) field in DocType 'Mining Simulation Equipment'
 #. Label of the item_code (Link) field in DocType 'Asset'
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #. Label of the item_name (Data) field in DocType 'Jorrie Child Table'
 #: geo_planning/doctype/geo_pit_layout_material_stack/geo_pit_layout_material_stack.json:62
 #: geo_planning/doctype/mining_simulation_equipment/mining_simulation_equipment.json:60
@@ -17541,6 +17966,8 @@ msgstr ""
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.js:22
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.py:27
 #: master_data/doctype/asset/asset.json:53 master_data/doctype/item/item.json:68
+#: master_data/sidebar/master_data/master_data.json:173
+#: master_data/workspace/master_data/master_data.json:97
 #: production/doctype/jorrie_child_table/jorrie_child_table.json:18
 msgid "Item"
 msgstr ""
@@ -19044,6 +19471,8 @@ msgstr ""
 #. Label of the location (Link) field in DocType 'CAD Model'
 #. Label of the location (Link) field in DocType 'Asset'
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #. Label of the location (Data) field in DocType 'Breakdown History'
 #. Label of the location (Data) field in DocType 'Daily General Lost Hours'
 #. Label of the location (Link) field in DocType 'Diesel Tracker Site'
@@ -19053,7 +19482,8 @@ msgstr ""
 #. Label of the location (Link) field in DocType 'Weather Planning Site'
 #. HTML of Print Format Daily Lost Hours Recon - Detailed
 #: cad_engineering/doctype/cad_model/cad_model.json:169 master_data/doctype/asset/asset.json:74
-#: master_data/doctype/location/location.json:83
+#: master_data/doctype/location/location.json:83 master_data/sidebar/master_data/master_data.json:223
+#: master_data/workspace/master_data/master_data.json:126
 #: production/doctype/breakdown_history/breakdown_history.json:45
 #: production/doctype/daily_general_lost_hours/daily_general_lost_hours.json:72
 #: production/doctype/diesel_tracker_site/diesel_tracker_site.json:30
@@ -19728,6 +20158,13 @@ msgstr ""
 msgid "Market Score"
 msgstr ""
 
+#. Title of a Sidebar
+#. Name of a Workspace
+#: master_data/sidebar/master_data/master_data.json:238
+#: master_data/workspace/master_data/master_data.json:14
+msgid "Master Data"
+msgstr ""
+
 #. Description of the 'Enable Guided Learning' (Check) field in DocType 'Onboarding Settings'
 #: production/doctype/onboarding_settings/onboarding_settings.json:21
 msgid "Master switch for walkthroughs and first-time guidance."
@@ -19911,6 +20348,8 @@ msgstr ""
 
 #. Label of the material_type (Link) field in DocType 'Geo Material Interval'
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of the custom_material_type (Select) field in DocType 'Geo_mat_layer'
 #. Label of the mat_type (Select) field in DocType 'Monthly Production Tub Factor'
 #. Label of the mat_type (Select) field in DocType 'Surveyed Values'
@@ -19919,6 +20358,8 @@ msgstr ""
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_material_interval/geo_material_interval.json:69
 #: geo_planning/doctype/material_type/material_type.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1271
+#: geo_planning/workspace/geo_planning/geo_planning.json:648
 #: production/doctype/geo_mat_layer/geo_mat_layer.json:33
 #: production/doctype/monthly_production_tub_factor/monthly_production_tub_factor.json:39
 #: production/doctype/surveyed_values/surveyed_values.json:22
@@ -20522,24 +20963,40 @@ msgid "Mine Plan"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/mine_schedule_block/mine_schedule_block.json:148
+#: geo_planning/sidebar/geo_planning/geo_planning.json:636
+#: geo_planning/workspace/geo_planning/geo_planning.json:333
 msgid "Mine Schedule Block"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/mine_schedule_period/mine_schedule_period.json:97
+#: geo_planning/sidebar/geo_planning/geo_planning.json:654
+#: geo_planning/workspace/geo_planning/geo_planning.json:343
 msgid "Mine Schedule Period"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/mine_schedule_scenario/mine_schedule_scenario.json:177
+#: geo_planning/sidebar/geo_planning/geo_planning.json:672
+#: geo_planning/workspace/geo_planning/geo_planning.json:353
 msgid "Mine Schedule Scenario"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Name of a Page
 #: geo_planning/page/mine_schedule_worksp/mine_schedule_worksp.js:7
 #: geo_planning/page/mine_schedule_worksp/mine_schedule_worksp.js:42
 #: geo_planning/page/mine_schedule_worksp/mine_schedule_worksp.json:18
+#: geo_planning/sidebar/geo_planning/geo_planning.json:852
+#: geo_planning/workspace/geo_planning/geo_planning.json:825
 msgid "Mine Schedule Workspace"
 msgstr ""
 
@@ -20736,6 +21193,8 @@ msgstr ""
 #. Label of the mining_block (Link) field in DocType 'Mining Schedule Selection Material'
 #. Label of the mining_block (Link) field in DocType 'Mining Schedule Task'
 #. Label of the mining_block (Link) field in DocType 'Mining Work Area Block'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: cad_engineering/doctype/cad_reconciliation_block/cad_reconciliation_block.json:17
 #: geo_planning/doctype/mine_schedule_block/mine_schedule_block.json:47
@@ -20750,6 +21209,8 @@ msgstr ""
 #: geo_planning/doctype/mining_schedule_task/mining_schedule_task.json:51
 #: geo_planning/doctype/mining_work_area_block/mining_work_area_block.json:38
 #: geo_planning/report/mining_block_material_report/mining_block_material_report.py:70
+#: geo_planning/sidebar/geo_planning/geo_planning.json:496
+#: geo_planning/workspace/geo_planning/geo_planning.json:265
 #: production/workspace/survey_data/survey_data.json:124
 msgid "Mining Block"
 msgstr ""
@@ -20776,43 +21237,67 @@ msgid "Mining Block Code"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_block_generation_batch/mining_block_generation_batch.json:191
+#: geo_planning/sidebar/geo_planning/geo_planning.json:514
+#: geo_planning/workspace/geo_planning/geo_planning.json:284
 #: production/workspace/survey_data/survey_data.json:154
 msgid "Mining Block Generation Batch"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_block_material_calculation_batch/mining_block_material_calculation_batch.json:261
+#: geo_planning/sidebar/geo_planning/geo_planning.json:532
+#: geo_planning/workspace/geo_planning/geo_planning.json:294
 #: production/workspace/survey_data/survey_data.json:164
 msgid "Mining Block Material Calculation Batch"
 msgstr ""
 
 #. Name of a report
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/report/mining_block_material_report/mining_block_material_report.json:20
+#: geo_planning/sidebar/geo_planning/geo_planning.json:991
+#: geo_planning/workspace/geo_planning/geo_planning.json:481
 msgid "Mining Block Material Report"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_block_material_summary/mining_block_material_summary.json:139
+#: geo_planning/sidebar/geo_planning/geo_planning.json:550
+#: geo_planning/workspace/geo_planning/geo_planning.json:304
 #: production/workspace/survey_data/survey_data.json:144
 msgid "Mining Block Material Summary"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_block_material_value/mining_block_material_value.json:177
+#: geo_planning/sidebar/geo_planning/geo_planning.json:568
+#: geo_planning/workspace/geo_planning/geo_planning.json:314
 #: production/workspace/survey_data/survey_data.json:134
 msgid "Mining Block Material Value"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #. Name of a Page
 #: geo_planning/page/mining_block_selecto/mining_block_selecto.js:4
 #: geo_planning/page/mining_block_selecto/mining_block_selecto.js:954
 #: geo_planning/page/mining_block_selecto/mining_block_selecto.json:22
+#: geo_planning/sidebar/geo_planning/geo_planning.json:924
+#: geo_planning/workspace/geo_planning/geo_planning.json:853
 #: production/workspace/survey_data/survey_data.json:270
 msgid "Mining Block Selector"
 msgstr ""
@@ -20883,7 +21368,7 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Name of a Workspace
-#: production/sidebar/production/production.json:50
+#: production/sidebar/production/production.json:55
 #: production/workspace/mining_planning/mining_planning.json:13
 msgid "Mining Planning"
 msgstr ""
@@ -20984,8 +21469,12 @@ msgid "Mining Rules JSON"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_allocation/mining_schedule_allocation.json:129
+#: geo_planning/sidebar/geo_planning/geo_planning.json:690
+#: geo_planning/workspace/geo_planning/geo_planning.json:363
 #: production/workspace/survey_data/survey_data.json:642
 msgid "Mining Schedule Allocation"
 msgstr ""
@@ -20996,29 +21485,45 @@ msgid "Mining Schedule Block"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_calendar_day/mining_schedule_calendar_day.json:145
+#: geo_planning/sidebar/geo_planning/geo_planning.json:708
+#: geo_planning/workspace/geo_planning/geo_planning.json:373
 #: production/workspace/survey_data/survey_data.json:612
 msgid "Mining Schedule Calendar Day"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_engine_run/mining_schedule_engine_run.json:131
+#: geo_planning/sidebar/geo_planning/geo_planning.json:726
+#: geo_planning/workspace/geo_planning/geo_planning.json:383
 #: production/workspace/survey_data/survey_data.json:632
 msgid "Mining Schedule Engine Run"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_fleet_resource/mining_schedule_fleet_resource.json:100
+#: geo_planning/sidebar/geo_planning/geo_planning.json:744
+#: geo_planning/workspace/geo_planning/geo_planning.json:402
 #: production/workspace/survey_data/survey_data.json:602
 msgid "Mining Schedule Fleet Resource"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Name of a Page
 #: geo_planning/page/mining_schedule_gant/mining_schedule_gant.js:4
 #: geo_planning/page/mining_schedule_gant/mining_schedule_gant.json:22
+#: geo_planning/sidebar/geo_planning/geo_planning.json:888
+#: geo_planning/workspace/geo_planning/geo_planning.json:839
 msgid "Mining Schedule Gantt"
 msgstr ""
 
@@ -21033,24 +21538,36 @@ msgid "Mining Schedule Period Material"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_rule_set/mining_schedule_rule_set.json:85
+#: geo_planning/sidebar/geo_planning/geo_planning.json:762
+#: geo_planning/workspace/geo_planning/geo_planning.json:412
 #: production/workspace/survey_data/survey_data.json:592
 msgid "Mining Schedule Rule Set"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_scenario/mining_schedule_scenario.json:313
 #: geo_planning/page/mining_schedule_gant/mining_schedule_gant.js:109
 #: geo_planning/page/mining_schedule_view/mining_schedule_view.js:138
+#: geo_planning/sidebar/geo_planning/geo_planning.json:780
+#: geo_planning/workspace/geo_planning/geo_planning.json:422
 #: production/workspace/survey_data/survey_data.json:582
 msgid "Mining Schedule Scenario"
 msgstr ""
 
 #. Name of a report
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/report/mining_schedule_scenario_comparison/mining_schedule_scenario_comparison.json:21
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1009
+#: geo_planning/workspace/geo_planning/geo_planning.json:491
 #: production/workspace/survey_data/survey_data.json:661
 msgid "Mining Schedule Scenario Comparison"
 msgstr ""
@@ -21066,8 +21583,12 @@ msgid "Mining Schedule Scenario must have a Source Selection."
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_selection/mining_schedule_selection.json:211
+#: geo_planning/sidebar/geo_planning/geo_planning.json:798
+#: geo_planning/workspace/geo_planning/geo_planning.json:432
 #: production/workspace/survey_data/survey_data.json:572
 msgid "Mining Schedule Selection"
 msgstr ""
@@ -21086,21 +21607,33 @@ msgstr ""
 msgid "Mining Schedule Selection is required."
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Name of a Page
 #: geo_planning/page/mining_schedule_simu/mining_schedule_simu.json:25
+#: geo_planning/sidebar/geo_planning/geo_planning.json:906
+#: geo_planning/workspace/geo_planning/geo_planning.json:846
 msgid "Mining Schedule Simulator"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_schedule_task/mining_schedule_task.json:134
+#: geo_planning/sidebar/geo_planning/geo_planning.json:816
+#: geo_planning/workspace/geo_planning/geo_planning.json:442
 #: production/workspace/survey_data/survey_data.json:622
 msgid "Mining Schedule Task"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/page/mining_schedule_view/mining_schedule_view.js:4
 #: geo_planning/page/mining_schedule_view/mining_schedule_view.js:484
+#: geo_planning/sidebar/geo_planning/geo_planning.json:870
+#: geo_planning/workspace/geo_planning/geo_planning.json:832
 #: production/workspace/survey_data/survey_data.json:289
 msgid "Mining Schedule Viewer"
 msgstr ""
@@ -21119,8 +21652,12 @@ msgstr ""
 msgid "Mining Sequence No"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Geo Planning Workspace
 #. Label of a Card Break in the Mining Planning Workspace
 #. Label of a shortcut in the Mining Planning Workspace
+#: geo_planning/sidebar/geo_planning/geo_planning.json:942
+#: geo_planning/workspace/geo_planning/geo_planning.json:860
 #: production/workspace/mining_planning/mining_planning.json:19
 msgid "Mining Simulation"
 msgstr ""
@@ -21156,7 +21693,11 @@ msgid "Mining Simulation Equipment"
 msgstr ""
 
 #. Name of a report
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.json:20
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1027
+#: geo_planning/workspace/geo_planning/geo_planning.json:501
 msgid "Mining Simulation Equipment Plan"
 msgstr ""
 
@@ -21191,9 +21732,13 @@ msgid "Mining Simulation Pit"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Mining Planning Workspace
 #: geo_planning/doctype/mining_simulation_project/mining_simulation_project.json:1058
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.js:8
+#: geo_planning/sidebar/geo_planning/geo_planning.json:834
+#: geo_planning/workspace/geo_planning/geo_planning.json:452
 #: production/workspace/mining_planning/mining_planning.json:38
 msgid "Mining Simulation Project"
 msgstr ""
@@ -21235,9 +21780,13 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of the mining_work_area (Link) field in DocType 'Mining Work Area Cut Fill Run'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_work_area/mining_work_area.json:159
 #: geo_planning/doctype/mining_work_area_cut_fill_run/mining_work_area_cut_fill_run.json:39
+#: geo_planning/sidebar/geo_planning/geo_planning.json:159
+#: geo_planning/workspace/geo_planning/geo_planning.json:97
 #: production/workspace/survey_data/survey_data.json:690
 msgid "Mining Work Area"
 msgstr ""
@@ -21248,7 +21797,11 @@ msgid "Mining Work Area Block"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #: geo_planning/doctype/mining_work_area_cut_fill_run/mining_work_area_cut_fill_run.json:116
+#: geo_planning/sidebar/geo_planning/geo_planning.json:177
+#: geo_planning/workspace/geo_planning/geo_planning.json:107
 msgid "Mining Work Area Cut Fill Run"
 msgstr ""
 
@@ -21258,8 +21811,12 @@ msgid "Mining Work Area Surface Batch"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/mining_workspace_polygon/mining_workspace_polygon.json:126
+#: geo_planning/sidebar/geo_planning/geo_planning.json:195
+#: geo_planning/workspace/geo_planning/geo_planning.json:117
 #: production/workspace/survey_data/survey_data.json:680
 msgid "Mining Workspace Polygon"
 msgstr ""
@@ -21543,6 +22100,26 @@ msgstr ""
 msgid "Models"
 msgstr ""
 
+#. Label of a Sidebar Item
+#: geo_planning/sidebar/geo_planning/geo_planning.json:283
+msgid "Models & Layouts"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:137
+msgid "Models & Layouts 1"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:206
+msgid "Models & Layouts 2"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:275
+msgid "Models & Layouts 3"
+msgstr ""
+
 #. Label of the models_site (HTML) field in DocType 'Plant Technical Specification'
 #: production/doctype/plant_technical_specification/plant_technical_specification.json:78
 msgid "Models per Site"
@@ -21746,7 +22323,7 @@ msgid "Monthly Plan Not Found"
 msgstr ""
 
 #. Label of a Sidebar Item
-#: production/sidebar/production/production.json:230
+#: production/sidebar/production/production.json:257
 msgid "Monthly Planning"
 msgstr ""
 
@@ -21979,7 +22556,7 @@ msgid "Morning Shift Hours"
 msgstr ""
 
 #. Label of a Sidebar Item
-#: production/sidebar/production/production.json:66
+#: production/sidebar/production/production.json:73
 msgid "Most Used"
 msgstr ""
 
@@ -23151,7 +23728,7 @@ msgid "No. Saturday Shifts"
 msgstr ""
 
 #. Label of a Sidebar Item
-#: production/sidebar/production/production.json:170
+#: production/sidebar/production/production.json:189
 msgid "Non-Prod Hours"
 msgstr ""
 
@@ -24715,6 +25292,13 @@ msgstr ""
 msgid "Organisation"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a Card Break in the Master Data Workspace
+#: master_data/sidebar/master_data/master_data.json:36
+#: master_data/workspace/master_data/master_data.json:19
+msgid "Organization"
+msgstr ""
+
 #. Label of the grid_x0 (Float) field in DocType 'Mining Simulation Project'
 #: geo_planning/doctype/mining_simulation_project/mining_simulation_project.json:681
 msgid "Origin X"
@@ -24848,7 +25432,7 @@ msgid "Other EPSG code…"
 msgstr ""
 
 #. Label of a Sidebar Item
-#: production/sidebar/production/production.json:140
+#: production/sidebar/production/production.json:155
 msgid "Other Lost Hours"
 msgstr ""
 
@@ -25770,8 +26354,12 @@ msgid "Pit Outline Mode"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/pit_outline_points/pit_outline_points.json:154
+#: geo_planning/sidebar/geo_planning/geo_planning.json:213
+#: geo_planning/workspace/geo_planning/geo_planning.json:127
 #: production/workspace/survey_data/survey_data.json:76
 msgid "Pit Outline Points"
 msgstr ""
@@ -26779,7 +27367,7 @@ msgstr ""
 #. Name of a DocType
 #. Label of a Sidebar Item
 #: production/doctype/pre_use_hours/pre_use_hours.json:122
-#: production/sidebar/production/production.json:110
+#: production/sidebar/production/production.json:121
 msgid "Pre-Use Hours"
 msgstr ""
 
@@ -26807,7 +27395,7 @@ msgstr ""
 #. Label of a Sidebar Item
 #. Label of a Link in the Production Workspace
 #: production/report/pre_use_report/pre_use_report.json:50
-#: production/sidebar/production/production.json:200
+#: production/sidebar/production/production.json:223
 #: production/workspace/production/production.json:370
 msgid "Pre-Use Report"
 msgstr ""
@@ -27076,6 +27664,13 @@ msgstr ""
 msgid "Processing"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a Card Break in the CAD Engineering Workspace
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:247
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:137
+msgid "Processing & Reconciliation"
+msgstr ""
+
 #: public/js/gis_workstation/App.vue:250
 msgid "Processing / Plugins Toolbar"
 msgstr ""
@@ -27204,7 +27799,7 @@ msgstr ""
 #: production/doctype/hod_presentation_settings/hod_presentation_settings.json:80
 #: production/doctype/plant_breakdown_or_maintenance/plant_breakdown_or_maintenance.json:161
 #: production/report/availability_and_utilisation_engine_(24)/availability_and_utilisation_engine_(24).js:794
-#: production/sidebar/production/production.json:260 production/workspace/production/production.json:14
+#: production/sidebar/production/production.json:290 production/workspace/production/production.json:14
 #: templates/pages/portal_diesel_tracker.html:21
 msgid "Production"
 msgstr ""
@@ -27946,9 +28541,12 @@ msgid "Proj4 Definition"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Master Data Workspace
 #. Label of the project (Link) field in DocType 'Key Contract Terms'
 #: geo_planning/report/mining_simulation_equipment_plan/mining_simulation_equipment_plan.py:19
-#: master_data/doctype/project/project.json:80
+#: master_data/doctype/project/project.json:80 master_data/sidebar/master_data/master_data.json:205
+#: master_data/workspace/master_data/master_data.json:116
 #: production/doctype/key_contract_terms/key_contract_terms.json:95
 #: public/js/gis_workstation/App.vue:361 public/js/gis_workstation/App.vue:439
 msgid "Project"
@@ -27987,8 +28585,12 @@ msgid "Project Status"
 msgstr ""
 
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/project_status_setup/project_status_setup.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1361
+#: geo_planning/workspace/geo_planning/geo_planning.json:698
 #: production/workspace/survey_data/survey_data.json:337
 msgid "Project Status Setup"
 msgstr ""
@@ -28017,6 +28619,13 @@ msgstr ""
 #: public/js/gis_workstation/App.vue:1012
 #, python-brace-format
 msgid "Project {0} saved."
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Card Break in the Master Data Workspace
+#: master_data/sidebar/master_data/master_data.json:190
+#: master_data/workspace/master_data/master_data.json:107
+msgid "Projects & Locations"
 msgstr ""
 
 #: public/js/cad_workstation/App.vue:142 public/js/cad_workstation/App.vue:944
@@ -28517,10 +29126,14 @@ msgstr ""
 #. Label of the quality_domain (Link) field in DocType 'Geo Quality Interval'
 #. Name of a DocType
 #. Label of the quality_domain (Data) field in DocType 'Quality Domain'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_quality_interval/geo_quality_interval.json:86
 #: geo_planning/doctype/quality_domain/quality_domain.json:22
 #: geo_planning/doctype/quality_domain/quality_domain.json:31
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1379
+#: geo_planning/workspace/geo_planning/geo_planning.json:717
 #: production/workspace/survey_data/survey_data.json:436
 msgid "Quality Domain"
 msgstr ""
@@ -28537,9 +29150,13 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of the quality_variable_code (Data) field in DocType 'Quality Variable Code'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/quality_variable_code/quality_variable_code.json:22
 #: geo_planning/doctype/quality_variable_code/quality_variable_code.json:31
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1397
+#: geo_planning/workspace/geo_planning/geo_planning.json:727
 #: production/workspace/survey_data/survey_data.json:416
 msgid "Quality Variable Code"
 msgstr ""
@@ -28548,20 +29165,28 @@ msgstr ""
 #. Label of the quality_variable_name (Link) field in DocType 'Quality Variable Code'
 #. Name of a DocType
 #. Label of the quality_variable_name (Data) field in DocType 'Quality Variable Name'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/quality_domain/quality_domain.json:16
 #: geo_planning/doctype/quality_variable_code/quality_variable_code.json:16
 #: geo_planning/doctype/quality_variable_name/quality_variable_name.json:15
 #: geo_planning/doctype/quality_variable_name/quality_variable_name.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1415
+#: geo_planning/workspace/geo_planning/geo_planning.json:737
 #: production/workspace/survey_data/survey_data.json:397
 msgid "Quality Variable Name"
 msgstr ""
 
 #. Label of the quality_variable_unit (Link) field in DocType 'Geo Quality Interval'
 #. Name of a DocType
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/geo_quality_interval/geo_quality_interval.json:79
 #: geo_planning/doctype/quality_variable_unit/quality_variable_unit.json:31
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1433
+#: geo_planning/workspace/geo_planning/geo_planning.json:747
 #: production/workspace/survey_data/survey_data.json:426
 msgid "Quality Variable Unit"
 msgstr ""
@@ -29860,6 +30485,13 @@ msgstr ""
 #: production/doctype/hourly_production_summary/hourly_production_summary.json:67
 #: production/doctype/shift_production_summary/shift_production_summary.json:67
 msgid "Reporting Period"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/sidebar/geo_planning/geo_planning.json:958
+#: geo_planning/workspace/geo_planning/geo_planning.json:462
+msgid "Reports & Analysis"
 msgstr ""
 
 #. Label of the reports_to (Link) field in DocType 'Employee'
@@ -31726,6 +32358,21 @@ msgstr ""
 msgid "Scheduling"
 msgstr ""
 
+#. Label of a Sidebar Item
+#: geo_planning/sidebar/geo_planning/geo_planning.json:621
+msgid "Scheduling & Simulation"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:324
+msgid "Scheduling & Simulation 1"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:393
+msgid "Scheduling & Simulation 2"
+msgstr ""
+
 #. Label of a Card Break in the Survey Data Workspace
 #: production/workspace/survey_data/survey_data.json:652
 msgid "Scheduling Comparisons"
@@ -32674,7 +33321,11 @@ msgstr ""
 msgid "Sets default text and dimension sizes."
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a Card Break in the CAD Engineering Workspace
 #. Label of the tab_settings (Tab Break) field in DocType 'Mining Simulation Project'
+#: cad_engineering/sidebar/cad_engineering/cad_engineering.json:351
+#: cad_engineering/workspace/cad_engineering/cad_engineering.json:196
 #: geo_planning/doctype/mining_simulation_project/mining_simulation_project.json:265
 #: public/js/cad_workstation/App.vue:584 public/js/gis_workstation/App.vue:519
 msgid "Settings"
@@ -32717,6 +33368,26 @@ msgstr ""
 #: production/owned/engineering/report/top_risk_machines/top_risk_machines.py:770
 #, python-brace-format
 msgid "Settled {0} by {1}"
+msgstr ""
+
+#. Label of a Sidebar Item
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1148
+msgid "Setup & Reference"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:570
+msgid "Setup & Reference 1"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:639
+msgid "Setup & Reference 2"
+msgstr ""
+
+#. Label of a Card Break in the Geo Planning Workspace
+#: geo_planning/workspace/geo_planning/geo_planning.json:708
+msgid "Setup & Reference 3"
 msgstr ""
 
 #: public/js/floating_onboarding.js:186
@@ -34201,9 +34872,13 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of the source_system_setup (Data) field in DocType 'Source System Setup'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/source_system_setup/source_system_setup.json:15
 #: geo_planning/doctype/source_system_setup/source_system_setup.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1451
+#: geo_planning/workspace/geo_planning/geo_planning.json:757
 #: production/workspace/survey_data/survey_data.json:347
 msgid "Source System Setup"
 msgstr ""
@@ -34227,9 +34902,13 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of the source_type_setup (Data) field in DocType 'Source Type Setup'
+#. Label of a Sidebar Item
+#. Label of a Link in the Geo Planning Workspace
 #. Label of a Link in the Survey Data Workspace
 #: geo_planning/doctype/source_type_setup/source_type_setup.json:15
 #: geo_planning/doctype/source_type_setup/source_type_setup.json:24
+#: geo_planning/sidebar/geo_planning/geo_planning.json:1469
+#: geo_planning/workspace/geo_planning/geo_planning.json:767
 #: production/workspace/survey_data/survey_data.json:357
 msgid "Source Type Setup"
 msgstr ""
@@ -35433,7 +36112,7 @@ msgstr ""
 #. Name of a DocType
 #. Label of a Sidebar Item
 #: production/doctype/support_equipment/support_equipment.json:130
-#: production/sidebar/production/production.json:215
+#: production/sidebar/production/production.json:240
 msgid "Support Equipment"
 msgstr ""
 
@@ -35674,7 +36353,7 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Name of a Workspace
-#: production/sidebar/production/production.json:34
+#: production/sidebar/production/production.json:37
 #: production/workspace/survey_data/survey_data.json:14
 msgid "Survey Data"
 msgstr ""

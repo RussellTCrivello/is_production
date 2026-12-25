@@ -153,58 +153,52 @@ fail-closed release behavior, not translation quality. The floating-onboarding
 test covers the panel lifecycle; it does not replace an authenticated browser
 test on the target workstation.
 
-## Arabic machine-assisted draft
+## Arabic interface activation
 
-The uploaded files under `is_production/locale/review/`, including
+The historical files under `is_production/locale/review/`, including
 `ar-machine-draft.po`, `ar-machine-draft.csv`, and `ar-machine-review.csv`, are
-a complete **review draft**, not an approved Arabic release. Every PO entry is
-fuzzy. The CSV is a headerless `msgid,msgstr,msgctxt` review export; the review
-CSV additionally contains provenance, issues, comments, and source locations.
+still an untouched **fuzzy review draft** for the older 7,888-entry inventory.
+They are not the activation catalog and must not be compiled as a release.
+Frappe 16.68.0 discovers direct `locale/*.po` files, so the draft remains in
+`locale/review/`; the separate activation PO is `locale/ar.po`.
 
-Frappe 16.68.0 discovers direct `locale/*.po` files only. The review artifacts
-therefore live in `locale/review/`, while `main.pot` remains in `locale/`.
-This prevents `bench build` from treating the fuzzy draft as a locale and
-compiling a partial MO. Do not move the draft back into the locale root.
-
-To regenerate the source inventory against a local Frappe checkout and audit
-the PO without compiling it:
+The current activation contains the refreshed 7,937-entry inventory and
+explicit Arabic values for all 303 audited Workspace/Sidebar/Dock labels. Its
+source fallbacks and unchanged technical values are intentional structural
+fallbacks, not professional linguistic approval. Rebuild it with:
 
 ```bash
 cd ~/frappe-bench/apps/is_production
 FRAPPE_SOURCE="$PWD/../frappe" TR_OUT=/tmp/tr-current \
   "$BENCH_PYTHON" tools/extract_translations.py
+"$BENCH_PYTHON" tools/build_arabic_interface.py \
+  --inventory /tmp/tr-current/msgids.json \
+  --review-csv is_production/locale/review/ar-machine-review.csv \
+  --overrides is_production/locale/review/ar-interface-overrides.json \
+  --output-dir is_production/locale \
+  --csv-output is_production/translations/ar.csv \
+  --mo-output /tmp/tr-current/is_production.mo
 "$BENCH_PYTHON" tools/validate_translation_catalog.py \
-  is_production/locale/review/ar-machine-draft.po \
+  is_production/locale/ar.po \
   --inventory /tmp/tr-current/msgids.json \
-  --report /tmp/ar-machine-audit.json
+  --compile /tmp/tr-current/validated-is_production.mo
 ```
 
-The audit is expected to exit nonzero while fuzzy entries remain. That is
-intentional. Do **not** copy the machine draft into `translations/ar.csv`, do
-not clear its fuzzy flags automatically, and do not compile it as a release.
-
-After a human translator has reviewed every entry and corrected any source
-fallbacks or unchanged technical values, create a separate reviewed
-`is_production/locale/ar.po`, clear fuzzy flags only for reviewed entries, and
-run the release gate:
-
-```bash
-"$BENCH_PYTHON" tools/validate_translation_catalog.py is_production/locale/ar.po \
-  --inventory /tmp/tr-current/msgids.json \
-  --compile /tmp/is_production-ar-review.mo
-```
-
-Only a passing gate may be followed by Frappe's normal compilation and restart:
+After deploying the files to the configured bench, compile and restart using
+Frappe's normal workflow:
 
 ```bash
 cd ~/frappe-bench
 bench compile-po-to-mo --app is_production --locale ar
 bench build --app is_production --force --production
-bench --site site1.local migrate
 bench restart
 ```
 
-Release approval also requires Arabic/RTL checks on the actual authenticated
-application workstations. The machine-generated draft and disposable core-page
-RTL checks do not establish that approval. Structural validation is not
-linguistic or RTL approval, and an unreviewed fuzzy draft is not release-ready.
+These bench commands were not run against `site1.local` in this workspace; the
+user separately performed that site's migration. Do not repeat the migration
+just to validate translations. Frappe caches merged translations; if old values
+remain after restart, an optional cache clear (not a migration) is
+`bench --site site1.local clear-cache`, followed by `bench restart`. Arabic/RTL
+checks on the actual authenticated application workstations and linguistic
+review are still required before claiming professional approval. Structural
+validation is not linguistic or RTL approval.
