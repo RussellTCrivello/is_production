@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "autoname": "hash",
+ "creation": "2026-12-25 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sequence",
+  "title_en",
+  "title_ar",
+  "body_en",
+  "body_ar",
+  "target_selector",
+  "action_label_en",
+  "action_label_ar",
+  "action_route",
+  "example_en",
+  "example_ar"
+ ],
+ "fields": [
+  {
+   "fieldname": "sequence",
+   "label": "Sequence",
+   "fieldtype": "Int",
+   "default": "10",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_en",
+   "label": "English Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "label": "Arabic Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "body_en",
+   "label": "English Instructions",
+   "fieldtype": "Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "body_ar",
+   "label": "Arabic Instructions",
+   "fieldtype": "Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_selector",
+   "label": "Highlight CSS Selector",
+   "fieldtype": "Data",
+   "description": "Optional selector for an existing element; content is never inserted as HTML."
+  },
+  {
+   "fieldname": "action_label_en",
+   "label": "English Action Label",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "action_label_ar",
+   "label": "Arabic Action Label",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "action_route",
+   "label": "Action Desk Route",
+   "fieldtype": "Data",
+   "description": "Optional internal route opened by the walkthrough action."
+  },
+  {
+   "fieldname": "example_en",
+   "label": "English Practical Example",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "example_ar",
+   "label": "Arabic Practical Example",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Onboarding Lesson Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "istable": 1
+}

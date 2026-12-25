@@ -32,6 +32,7 @@ after_install = [
     "is_production.production.doctype.mining_prospect_scoring_settings.mining_prospect_scoring_settings.ensure_scoring_defaults",
     "is_production.setup.asset_categories.ensure_asset_categories",
     "is_production.geo_planning.services.gis_storage_service.ensure_geometry_schema",
+    "is_production.production.onboarding.service.ensure_default_content",
 ]
 after_migrate = [
     "is_production.production.controllers.weather_scheduler.register_lab_jobs",
@@ -43,6 +44,9 @@ after_migrate = [
     "is_production.geo_planning.services.gis_map_service.ensure_default_map_services",
     "is_production.geo_planning.services.gis_plugin_service.ensure_single_defaults",
     "is_production.cad_engineering.services.cad_health_service.ensure_settings_defaults",
+    # Initialize bilingual learning content once; the settings flag prevents
+    # migrations from overwriting administrator edits or recreating deletions.
+    "is_production.production.onboarding.service.ensure_default_content",
 ]
 
 # CAD records follow their CAD Model's record permissions (Company / Branch / Location restrictions).
@@ -93,7 +97,8 @@ override_whitelisted_methods = {
 # production_dependencies.bundle.js (three.js, SortableJS) is loaded with frappe.require by the
 # pages and forms that use it, not on every desk page
 app_include_js = [
-    "/assets/is_production/js/hourly_production_ui.js"
+    "/assets/is_production/js/hourly_production_ui.js",
+    "/assets/is_production/js/onboarding.js",
 ]
 
 # ------------------------------------------------------------------------
@@ -105,7 +110,8 @@ doctype_js = {
 }
 
 app_include_css = [
-    "/assets/is_production/css/dashboards.css"
+    "/assets/is_production/css/dashboards.css",
+    "/assets/is_production/css/onboarding.css",
 ]
 
 page_js = {

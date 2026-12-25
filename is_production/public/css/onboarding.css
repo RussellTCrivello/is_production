@@ -1,0 +1,329 @@
+/* Onboarding and RTL-aware Desk enhancements. */
+.is-production-onboarding {
+    --onboarding-accent: var(--primary, #2563eb);
+    --onboarding-surface: var(--card-bg, #fff);
+    --onboarding-border: var(--border-color, #e5e7eb);
+    color: var(--text-color, #1f2937);
+    direction: inherit;
+    padding: 1rem;
+}
+
+.is-production-onboarding *,
+.is-production-onboarding *::before,
+.is-production-onboarding *::after {
+    box-sizing: border-box;
+}
+
+.is-production-onboarding-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-block-end: 1rem;
+}
+
+.is-production-onboarding-heading h1 {
+    font-size: 1.5rem;
+    margin-block-end: .25rem;
+}
+
+.is-production-onboarding-heading p {
+    margin: 0;
+}
+
+.is-production-onboarding-language,
+.is-production-onboarding-preferences,
+.is-production-onboarding-toolbar,
+.is-production-onboarding-detail-actions,
+.is-production-onboarding-tooltip-actions,
+.is-production-onboarding-welcome-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.is-production-onboarding-preferences {
+    background: var(--onboarding-surface);
+    border: 1px solid var(--onboarding-border);
+    border-radius: .5rem;
+    margin-block-end: 1rem;
+    padding: .75rem;
+}
+
+.is-production-onboarding-preference {
+    align-items: center;
+    display: inline-flex;
+    gap: .35rem;
+    margin: 0;
+}
+
+.is-production-onboarding-toolbar {
+    margin-block-end: .75rem;
+}
+
+.is-production-onboarding-toolbar .form-control[type="search"] {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+.is-production-onboarding-toolbar select {
+    flex: 0 1 12rem;
+}
+
+.is-production-onboarding-status:empty {
+    display: none;
+}
+
+.is-production-onboarding-overview {
+    font-weight: 600;
+    margin-block-end: .75rem;
+}
+
+.is-production-onboarding-layout {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+}
+
+.is-production-onboarding-list {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.is-production-onboarding-lesson-card {
+    background: var(--onboarding-surface);
+    border: 1px solid var(--onboarding-border);
+    border-radius: .5rem;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: .75rem;
+    text-align: start;
+    width: 100%;
+}
+
+.is-production-onboarding-lesson-card:hover,
+.is-production-onboarding-lesson-card:focus-visible {
+    border-color: var(--onboarding-accent);
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--onboarding-accent) 25%, transparent);
+}
+
+.is-production-onboarding-lesson-title {
+    font-weight: 600;
+}
+
+.is-production-onboarding-lesson-meta,
+.is-production-onboarding-content-type,
+.is-production-onboarding-step-count {
+    color: var(--text-muted, #6b7280);
+    font-size: .85rem;
+}
+
+.is-production-onboarding-detail {
+    background: var(--onboarding-surface);
+    border: 1px solid var(--onboarding-border);
+    border-radius: .5rem;
+    min-width: 0;
+    padding: 1rem;
+}
+
+.is-production-onboarding-detail h2 {
+    font-size: 1.25rem;
+}
+
+.is-production-onboarding-detail-actions {
+    margin-block: .75rem 1rem;
+}
+
+.is-production-onboarding-progress {
+    margin-block: .75rem;
+}
+
+.is-production-onboarding-progress-label {
+    margin-block-end: .35rem;
+}
+
+.is-production-onboarding-progress-track {
+    background: var(--border-color, #e5e7eb);
+    border-radius: 1rem;
+    height: .5rem;
+    overflow: hidden;
+}
+
+.is-production-onboarding-progress-fill {
+    background: var(--onboarding-accent);
+    block-size: 100%;
+    transition: width .2s ease;
+}
+
+[dir="rtl"] .is-production-onboarding-progress-fill {
+    margin-inline-start: auto;
+}
+
+.is-production-onboarding-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.is-production-onboarding-step {
+    align-items: flex-start;
+    border-block-start: 1px solid var(--onboarding-border);
+    display: flex;
+    gap: .75rem;
+    padding-block: 1rem;
+}
+
+.is-production-onboarding-step-number {
+    align-items: center;
+    background: var(--onboarding-accent);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    flex: 0 0 1.75rem;
+    height: 1.75rem;
+    justify-content: center;
+}
+
+.is-production-onboarding-step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.is-production-onboarding-step-content h3 {
+    font-size: 1rem;
+    margin-block-end: .35rem;
+}
+
+.is-production-onboarding-step-content p {
+    white-space: pre-line;
+}
+
+.is-production-onboarding-example {
+    background: var(--bg-light-gray, #f3f4f6);
+    border-inline-start: 3px solid var(--onboarding-accent);
+    padding: .5rem .65rem;
+}
+
+.is-production-onboarding-highlight {
+    outline: 3px solid var(--onboarding-accent, #2563eb) !important;
+    outline-offset: 4px !important;
+    position: relative;
+    z-index: 1100;
+}
+
+.is-production-onboarding-walkthrough,
+.is-production-onboarding-backdrop {
+    inset: 0;
+    position: fixed;
+}
+
+.is-production-onboarding-walkthrough {
+    pointer-events: none;
+    z-index: 1050;
+}
+
+.is-production-onboarding-backdrop {
+    background: rgb(15 23 42 / 35%);
+}
+
+.is-production-onboarding-tooltip {
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: .65rem;
+    box-shadow: 0 1rem 3rem rgb(15 23 42 / 25%);
+    color: var(--text-color, #1f2937);
+    max-block-size: calc(100vh - 2rem);
+    overflow: auto;
+    padding: 1rem;
+    pointer-events: auto;
+    position: fixed;
+    z-index: 1060;
+}
+
+.is-production-onboarding-tooltip h3 {
+    font-size: 1.1rem;
+    margin-block: .35rem;
+}
+
+.is-production-onboarding-tooltip p {
+    white-space: pre-line;
+}
+
+.is-production-onboarding-tooltip-actions {
+    margin-block-start: .75rem;
+}
+
+.is-production-onboarding-context-item {
+    border-block-end: 1px solid var(--border-color, #e5e7eb);
+    padding-block: .75rem;
+}
+
+.is-production-context-help-button {
+    margin-inline-start: .5rem;
+}
+
+/* Keep Desk's native RTL layout intact.  Only our own components need
+ * direction overrides; global float/alignment rules would alter existing
+ * production screens and their user customizations. */
+.is-production-onboarding[dir="rtl"],
+.is-production-onboarding-tooltip[dir="rtl"] {
+    direction: rtl;
+}
+
+.is-production-onboarding[dir="rtl"] .text-left,
+.is-production-onboarding-tooltip[dir="rtl"] .text-left {
+    text-align: right;
+}
+
+.is-production-onboarding[dir="rtl"] .text-right,
+.is-production-onboarding-tooltip[dir="rtl"] .text-right {
+    text-align: left;
+}
+
+@media (max-width: 767px) {
+    .is-production-onboarding {
+        padding: .65rem;
+    }
+
+    .is-production-onboarding-header,
+    .is-production-onboarding-step {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .is-production-onboarding-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .is-production-onboarding-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    }
+
+    .is-production-onboarding-tooltip {
+        inset-inline: 1rem !important;
+        inset-block-start: auto !important;
+        inset-block-end: 1rem !important;
+        max-block-size: 70vh;
+        width: auto !important;
+    }
+
+    .is-production-onboarding-highlight {
+        outline-offset: 2px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-production-onboarding *,
+    .is-production-onboarding *::before,
+    .is-production-onboarding *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

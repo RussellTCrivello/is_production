@@ -87,10 +87,7 @@ function setupOfflineStatusEvents(frm) {
 
 //Complete table is working and no ui
 // apps/is_production/public/js/hourly_production.js
-// 
-// ——————————————————————
-// Guard the onboarding tour stub
-// ——————————————————————
+//
 //utility
 frappe.provide('is_production.ui');
 console.log('HourlyProduction namespace initialized');
@@ -174,21 +171,6 @@ function normalize_asset_links_in_child_tables(frm) {
     });
 }
 
-
-
-if (frappe.ui && frappe.ui.init_onboarding_tour) {
-    const _origOnboarding = frappe.ui.init_onboarding_tour;
-    frappe.ui.init_onboarding_tour = function() {
-        const container = document.querySelector('.onboarding-tour-container');
-        if (container) {
-            try {
-                _origOnboarding.apply(this, arguments);
-            } catch (e) {
-                console.warn('Onboarding tour init skipped:', e);
-            }
-        }
-    };
-}
 
 // UI Initialization Helpers
 // UI Initialization Helpers
