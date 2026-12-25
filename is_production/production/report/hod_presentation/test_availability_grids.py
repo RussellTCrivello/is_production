@@ -2,7 +2,7 @@ import unittest
 from html.parser import HTMLParser
 from datetime import date
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from copy import deepcopy
 
 from . import hod_presentation as grids
@@ -229,10 +229,6 @@ class TestAvailabilityGrids(unittest.TestCase):
         self.assertIn('class="hod-au-spare">0%</span>', html)
 
     def test_averages_use_engine_hours_combine_spares_and_exclude_invalid_rows(self):
-        from engineering.engineering.report.availability_and_utilisation_engine import (
-            availability_and_utilisation_engine as engine,
-        )
-
         rows = [
             {'indent': 3, 'asset_name': 'P', 'asset_category': 'ADT',
              'required_hours': 10, 'availability_available_hours': 8,
@@ -251,9 +247,10 @@ class TestAvailabilityGrids(unittest.TestCase):
                      'required_hours': 100, 'availability_available_hours': 0,
                      'utilisation_available_hours': 100, 'work_hours': 0})
         # Substitute the database boundary and already-tested machine series;
-        # the averages exercise the real Engine with unequal shift hours.
+        # the averages exercise the application-owned A&U calculations with
+        # unequal shift hours.
         module = SimpleNamespace(
-            fetch_grouped_data=Mock(return_value=rows), au_engine=engine,
+            fetch_grouped_data=Mock(return_value=rows),
             build_scope_averages_from_source_rows=lambda source: (
                 {
                     'ADT': {'avail': 95, 'util': 50},
@@ -274,11 +271,12 @@ class TestAvailabilityGrids(unittest.TestCase):
                 'Loader': [{'machine': 'L', 'avail': 0, 'util': 0}],
             },
         )
-        data = grids.build_grid_data(
-            module, site='Test site', start_date=date(2026, 8, 1), end_date=date(2026, 8, 7),
-            machine_scope='Production + Swing/Spare Machines', au_target_filter='100% A & U',
-            asset_ownership='All Assets',
-        )
+        with patch.object(grids, '_hod_gauge_excluded_machine_keys', return_value=set()):
+            data = grids.build_grid_data(
+                module, site='Test site', start_date=date(2026, 8, 1), end_date=date(2026, 8, 7),
+                machine_scope='Production + Swing/Spare Machines', au_target_filter='100% A & U',
+                asset_ownership='All Assets',
+            )
         module.fetch_grouped_data.assert_called_once_with(
             'Test site', '2026-08-01', '2026-08-07', 'Production + Swing/Spare Machines',
             '100% A & U', 'All Assets',

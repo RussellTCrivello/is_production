@@ -1,8 +1,9 @@
 # HOD Presentation scheduler
 
-Automatic HOD delivery is paused: its only cron entry is commented out in
-hooks.py. Other applications' existing schedules are unchanged. New HOD
-schedule records also default to disabled.
+Automatic HOD delivery is opt-in: the cron dispatcher is active, but it does
+nothing unless **HOD Presentation Settings → Enable Weekly HOD Dispatch** is
+enabled on an allowed LIVE site. Other applications' existing schedules are
+unchanged. The setting and new HOD schedule records default to disabled.
 
 Configure recipients, sites, Run As user and delivery time in HOD Presentation
 Schedule. Recipients reuse Production Notification Recipient (select Users);
@@ -26,7 +27,8 @@ Migrate the target site and restart its web and worker processes.
 No LAB data-conversion patch is included in this release.
 LAB selections were already converted and verified.
 No new recipient or location child DocTypes are added.
-Migration synchronizes jobs; the HOD hook remains commented out.
+Migration synchronizes jobs; automatic delivery remains disabled until the
+singleton switch is explicitly enabled.
 
 Use an enabled System User with HOD permissions. Delivery Frappe Site
 must match the target site exactly. Verify its default outgoing Email
@@ -37,9 +39,9 @@ Create the LIVE schedule disabled. Generate a preview with:
 
 After checking the preview, send one test using send=1.
 Each manual send=1 invocation requests a separate email.
-Verify receipt before enabling daily delivery. Automatic delivery additionally
-requires uncommenting the single HOD cron entry and migrating the site to sync
-jobs. Leave it commented for now. Do not create another Scheduled Job Type.
+Verify receipt before enabling delivery. Keep the single HOD cron dispatcher
+active and enable the singleton switch only after the site and recipients are
+verified. Do not create another Scheduled Job Type.
 
 There is one due-schedule dispatcher and one long-queue send worker, not two
 schedulers. There is no reconciliation/recovery loop or automatic resend.

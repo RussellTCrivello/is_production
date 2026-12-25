@@ -57,7 +57,7 @@ def get_day_columns_from_date_range(from_date, to_date):
     for month_key in month_order:
         columns.append({
             "key": f"month_total_{month_key}",
-            "label": _(f"{month_key.split('_')[0]} Total")
+            "label": _("{0} Total").format(month_key.split('_')[0])
         })
     return columns
 
@@ -78,7 +78,7 @@ def get_week_columns_from_date_range(from_date, to_date):
     for month_key in month_order:
         columns.append({
             "key": f"month_total_{month_key}",
-            "label": _(f"{month_key.split('_')[0]} Total")
+            "label": _("{0} Total").format(month_key.split('_')[0])
         })
     return columns
 

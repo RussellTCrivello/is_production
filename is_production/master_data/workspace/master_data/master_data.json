@@ -1,0 +1,149 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"mas001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Organization</b></span>\", \"col\": 12}}, {\"id\": \"mas002\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Companies, branches, employees, and customers.</span>\", \"col\": 12}}, {\"id\": \"mas003\", \"type\": \"card\", \"data\": {\"card_name\": \"Organization\", \"col\": 4}}, {\"id\": \"mas004\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Assets &amp; Items</b></span>\", \"col\": 12}}, {\"id\": \"mas005\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Assets, asset categories, and items.</span>\", \"col\": 12}}, {\"id\": \"mas006\", \"type\": \"card\", \"data\": {\"card_name\": \"Assets & Items\", \"col\": 4}}, {\"id\": \"mas007\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Projects &amp; Locations</b></span>\", \"col\": 12}}, {\"id\": \"mas008\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Projects and their locations.</span>\", \"col\": 12}}, {\"id\": \"mas009\", \"type\": \"card\", \"data\": {\"card_name\": \"Projects & Locations\", \"col\": 4}}]",
+ "creation": "2026-12-25 19:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "database",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Master Data",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Organization",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Company",
+   "link_count": 0,
+   "link_to": "Company",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Branch",
+   "link_count": 0,
+   "link_to": "Branch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee",
+   "link_count": 0,
+   "link_to": "Employee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Assets & Items",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Asset",
+   "link_count": 0,
+   "link_to": "Asset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Asset Category",
+   "link_count": 0,
+   "link_to": "Asset Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Projects & Locations",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Project",
+   "link_count": 0,
+   "link_to": "Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Location",
+   "link_count": 0,
+   "link_to": "Location",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-25 19:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Master Data",
+ "name": "Master Data",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 62,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Master Data",
+ "type": "Workspace"
+}

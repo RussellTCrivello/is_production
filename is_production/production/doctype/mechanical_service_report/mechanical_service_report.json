@@ -1,0 +1,406 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{site}-{service_date}-{asset}-{####}",
+ "creation": "2025-11-19 06:21:29.576772",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "print_button",
+  "section_break_seyr",
+  "general_information_column",
+  "site",
+  "is_this_a_new_job",
+  "job_card_number",
+  "service_date",
+  "attach",
+  "plant_manager_forman_code",
+  "plant_man_forman_name",
+  "artisan_employee_code",
+  "artisan_fullname",
+  "machine_information_column",
+  "asset",
+  "model",
+  "asset_category",
+  "last_smr_preuse",
+  "current_hours",
+  "fault_code",
+  "priority",
+  "breakdown_and_work_section",
+  "time_tracking_column",
+  "start_time",
+  "end_time",
+  "total_time",
+  "status",
+  "service_breakdown",
+  "service_interval",
+  "outsourced",
+  "outsourced_supplier",
+  "breakdown_and_work_column",
+  "breakdown_reason",
+  "description_of_breakdown",
+  "spares_required_and_comments",
+  "description_of_work_done",
+  "amended_from",
+  "comment_section_section",
+  "artisan",
+  "column_break_pocy",
+  "plant_manager_forman1",
+  "section_break_tuqg",
+  "artisan1",
+  "column_break_oqby",
+  "plant_manager_forman",
+  "comment_history_section",
+  "comment_history"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_information_column",
+   "fieldtype": "Column Break",
+   "label": "General Information"
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "machine_information_column",
+   "fieldtype": "Column Break",
+   "label": "Machine Information"
+  },
+  {
+   "fetch_from": "asset.item_name",
+   "fieldname": "model",
+   "fieldtype": "Read Only",
+   "label": "Model",
+   "options": "Item"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "label": "Start Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "spares_required_and_comments",
+   "fieldtype": "Small Text",
+   "label": "Spares Required and Comments"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "label": "End Time"
+  },
+  {
+   "fieldname": "breakdown_and_work_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "breakdown_and_work_column",
+   "fieldtype": "Column Break",
+   "label": "Breakdown and Work"
+  },
+  {
+   "fieldname": "time_tracking_column",
+   "fieldtype": "Column Break",
+   "label": "Time Tracking"
+  },
+  {
+   "fieldname": "attach",
+   "fieldtype": "Attach",
+   "label": "Attach Mechanical Service Report"
+  },
+  {
+   "fieldname": "description_of_breakdown",
+   "fieldtype": "Small Text",
+   "label": "Description of Breakdown/Maintenance",
+   "depends_on": "eval:doc.breakdown_reason === \"Other\" || (doc.description_of_breakdown && doc.description_of_breakdown !== doc.breakdown_reason)",
+   "description": "Choose Other under Breakdown / Maintenance to type a description."
+  },
+  {
+   "fieldname": "description_of_work_done",
+   "fieldtype": "Small Text",
+   "label": "Description of Work Done"
+  },
+  {
+   "fieldname": "section_break_seyr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Fleet Number",
+   "options": "Asset",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "asset.asset_category",
+   "fieldname": "asset_category",
+   "fieldtype": "Read Only",
+   "label": "Asset Category"
+  },
+  {
+   "fieldname": "service_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "MSR date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "service_breakdown",
+   "fieldtype": "Select",
+   "label": "What work was done?",
+   "options": "\nService\nBreakdown\nPlanned Maintenance\nInspection\nUnplanned Maintenance",
+   "reqd": 1
+  },
+  {
+   "fieldname": "artisan_employee_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Artisan Employee Code",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "artisan_employee_code.employee_name",
+   "fieldname": "artisan_fullname",
+   "fieldtype": "Read Only",
+   "label": "Artisan Full Name"
+  },
+  {
+   "fieldname": "service_interval",
+   "fieldtype": "Link",
+   "label": "Service Interval",
+   "options": "Service Interval"
+  },
+  {
+   "fieldname": "last_smr_preuse",
+   "fieldtype": "Read Only",
+   "label": "Last Service"
+  },
+  {
+   "fieldname": "current_hours",
+   "fieldtype": "Float",
+   "label": "Current Hours",
+   "precision": "0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_time",
+   "fieldtype": "Duration",
+   "label": "Total Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mechanical Service Report",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_tuqg",
+   "fieldtype": "Section Break",
+   "label": "Signature Section"
+  },
+  {
+   "fieldname": "job_card_number",
+   "fieldtype": "Data",
+   "label": "Job Card Number"
+  },
+  {
+   "fieldname": "is_this_a_new_job",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Is this a new Job?",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "column_break_oqby",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "comment_section_section",
+   "fieldtype": "Section Break",
+   "label": "Comment Section"
+  },
+  {
+   "fieldname": "column_break_pocy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "comment_history",
+   "fieldtype": "Table",
+   "label": "Comment History",
+   "options": "Mechanical Service Report Comment"
+  },
+  {
+   "fieldname": "comment_history_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "plant_manager_forman_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plant Manager/Forman Employee Code",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "plant_manager_forman_code.employee_name",
+   "fieldname": "plant_man_forman_name",
+   "fieldtype": "Read Only",
+   "label": "Plant Manager/Forman Name"
+  },
+  {
+   "fieldname": "plant_manager_forman",
+   "fieldtype": "Signature",
+   "label": "Plant Manager/Forman"
+  },
+  {
+   "fieldname": "artisan",
+   "fieldtype": "Text",
+   "label": "Artisan"
+  },
+  {
+   "fieldname": "plant_manager_forman1",
+   "fieldtype": "Text",
+   "label": "Plant Manager/Forman"
+  },
+  {
+   "fieldname": "artisan1",
+   "fieldtype": "Signature",
+   "label": "Artisan"
+  },
+  {
+   "fieldname": "outsourced",
+   "fieldtype": "Select",
+   "label": "Is this outsourced mechanical work?",
+   "options": "\nNo\nYes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "outsourced_supplier",
+   "fieldtype": "Link",
+   "label": "Who is the outsourced supplier?",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nClosed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "print_button",
+   "fieldtype": "HTML",
+   "label": "Print"
+  },
+  {
+   "description": "Filled in when the MSR is opened from a fault card in Top Risk Machines or the Machine Report.",
+   "fieldname": "fault_code",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Fault Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "\nLow\nMedium\nHigh\nCritical"
+  },
+  {
+   "fieldname": "breakdown_reason",
+   "fieldtype": "Select",
+   "label": "Breakdown / Maintenance",
+   "options": "\nInspection\nStart Up Inspection\nPre-Use Inspection\nService\nOil Leak\nHydraulic Oil Leak\nNot Starting\nPark Brake Not Working\nLights Not Working\nAircon Not Working\nOil Sample Feedback\nBrakes\nCooling System\nEngine Oil\nTransmission\nHydraulics\nElectrical\nOperator Behaviour\nOther"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-21 18:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Mechanical Service Report",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Mechanic",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

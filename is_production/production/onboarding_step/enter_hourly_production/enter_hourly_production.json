@@ -1,0 +1,22 @@
+{
+ "action": "Create Entry",
+ "action_label": "Enter Hourly Production",
+ "creation": "2026-12-25 00:00:00.000000",
+ "description": "Select an existing site and shift, review the derived hour slot, then enter the truck and dozer quantities. Save the record to complete this step.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "form_tour": "Hourly Production Form Tour",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Enter Hourly Production",
+ "owner": "Administrator",
+ "reference_document": "Hourly Production",
+ "show_form_tour": 1,
+ "show_full_form": 1,
+ "title": "Enter Hourly Production",
+ "validate_action": 0
+}

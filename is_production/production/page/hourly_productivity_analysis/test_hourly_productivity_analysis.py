@@ -945,7 +945,7 @@ class TestHourlyProductivityAnalysis(TestCase):
         ), patch.object(
             report, "load_mpp_adt_assets", return_value=self.f.assets
         ), patch(
-            "engineering.controllers.pbm.get_pbm_records", return_value=[]
+            "is_production.production.owned.controllers.pbm.get_pbm_records", return_value=[]
         ), patch.object(
             report, "now_datetime", return_value=datetime(2026, 10, 14)
         ), patch.object(
@@ -1319,7 +1319,7 @@ class TestHourlyProductivityAnalysis(TestCase):
         assets = [{"name": "IS535", "asset_name": "IS535"}]
 
         with patch(
-            "engineering.controllers.pbm.get_pbm_records",
+            "is_production.production.owned.controllers.pbm.get_pbm_records",
             return_value=[record],
         ) as shared:
             result = report.summary.load_pbm_records(

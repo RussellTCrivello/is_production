@@ -1,0 +1,494 @@
+{
+ "actions": [],
+ "creation": "2026-11-25 12:52:11.617731",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "api_configuration_tab",
+  "enabled",
+  "token_url",
+  "fleet_url",
+  "client_id",
+  "username",
+  "password",
+  "client_secret",
+  "scope",
+  "timeout",
+  "test_connection",
+  "fetch_fleet",
+  "sync_now",
+  "sync_status_section",
+  "last_sync_timestamp",
+  "last_fleet_request_at",
+  "last_sync_status",
+  "last_successful_sync",
+  "last_sync_message",
+  "machine_mapping_tab",
+  "machine_mappings",
+  "additional_telemetry_tab",
+  "fault_codes_section",
+  "fault_codes_enabled",
+  "fault_codes_interval_seconds",
+  "last_fault_codes_scheduled_at",
+  "fault_codes_lookback_days",
+  "pull_fault_codes",
+  "view_fault_code_records",
+  "last_fault_codes_sync",
+  "last_fault_codes_status",
+  "last_fault_codes_message",
+  "fuel_consumption_tab",
+  "fuel_consumption_section",
+  "fuel_consumption_enabled",
+  "fuel_consumption_pull_time",
+  "last_fuel_consumption_scheduled_date",
+  "fuel_consumption_lookback_days",
+  "pull_fuel_consumption",
+  "view_fuel_consumption_records",
+  "last_fuel_consumption_sync",
+  "last_fuel_consumption_status",
+  "fuel_consumption_status_indicator",
+  "last_fuel_consumption_message",
+  "active_regeneration_tab",
+  "active_regeneration_notice",
+  "active_regeneration_section",
+  "active_regeneration_enabled",
+  "active_regeneration_pull_time",
+  "last_active_regeneration_sync",
+  "last_active_regeneration_status",
+  "last_active_regeneration_message",
+  "view_active_regeneration_records",
+  "operating_hours_schedule_tab",
+  "operating_hours_schedule_section",
+  "operating_hours_schedule_enabled",
+  "pull_operating_hours_now",
+  "operating_hours_schedule",
+  "last_operating_hours_sync",
+  "last_operating_hours_status",
+  "last_operating_hours_message",
+  "operating_hours_status_indicator"
+ ],
+ "fields": [
+  {
+   "fieldname": "api_configuration_tab",
+   "fieldtype": "Tab Break",
+   "label": "API Configuration"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "https://sso.bellequipment.com/connect/token",
+   "fieldname": "token_url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "OAuth Token URL",
+   "reqd": 1
+  },
+  {
+   "default": "https://b-fleet03.bellequipment.com:8080/Fleet",
+   "fieldname": "fleet_url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fleet API URL",
+   "reqd": 1
+  },
+  {
+   "default": "ISO_Export_Service",
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "OAuth Client ID",
+   "reqd": 1
+  },
+  {
+   "default": "jorriej-fleetauth@bell.co.za",
+   "fieldname": "username",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "API Username",
+   "reqd": 1
+  },
+  {
+   "fieldname": "password",
+   "fieldtype": "Password",
+   "label": "API Account Password",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client_secret",
+   "fieldtype": "Password",
+   "label": "OAuth Client Secret",
+   "reqd": 1
+  },
+  {
+   "default": "ISO_Exports",
+   "fieldname": "scope",
+   "fieldtype": "Data",
+   "label": "OAuth Scope",
+   "reqd": 1
+  },
+  {
+   "default": "30",
+   "fieldname": "timeout",
+   "fieldtype": "Int",
+   "label": "Connection Timeout (seconds)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "test_connection",
+   "fieldtype": "Button",
+   "label": "Test Connection"
+  },
+  {
+   "fieldname": "fetch_fleet",
+   "fieldtype": "Button",
+   "label": "Fetch Fleet"
+  },
+  {
+   "fieldname": "sync_now",
+   "fieldtype": "Button",
+   "label": "Sync Now"
+  },
+  {
+   "fieldname": "sync_status_section",
+   "fieldtype": "Section Break",
+   "label": "Synchronization Status"
+  },
+  {
+   "fieldname": "last_sync_timestamp",
+   "fieldtype": "Datetime",
+   "label": "Last Sync Timestamp",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_sync_status",
+   "fieldtype": "Select",
+   "label": "Last Sync Status",
+   "options": "\nSuccess\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_successful_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Sync",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_sync_message",
+   "fieldtype": "Small Text",
+   "label": "Last Sync Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "machine_mapping_tab",
+   "fieldtype": "Tab Break",
+   "label": "Machine Mapping"
+  },
+  {
+   "description": "Use Fetch Fleet to discover machines. Select an existing ERPNext Asset for each machine after verifying its PIN or serial number.",
+   "fieldname": "machine_mappings",
+   "fieldtype": "Table",
+   "label": "Bell Machines to ERPNext Assets",
+   "options": "Bell Machine Mapping"
+  },
+  {
+   "fieldname": "additional_telemetry_tab",
+   "fieldtype": "Tab Break",
+   "label": "Fault Codes"
+  },
+  {
+   "fieldname": "fault_codes_section",
+   "fieldtype": "Section Break",
+   "label": "Fault Codes"
+  },
+  {
+   "default": "1",
+   "fieldname": "fault_codes_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Fault Code Retrieval"
+  },
+  {
+   "default": "30",
+   "fieldname": "fault_codes_lookback_days",
+   "fieldtype": "Int",
+   "label": "Initial Fault History (Days)"
+  },
+  {
+   "fieldname": "pull_fault_codes",
+   "fieldtype": "Button",
+   "label": "Pull Fault Codes"
+  },
+  {
+   "fieldname": "last_fault_codes_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Fault Retrieval",
+   "read_only": 1
+  },
+  {
+   "default": "Never Run",
+   "fieldname": "last_fault_codes_status",
+   "fieldtype": "Select",
+   "label": "Fault Retrieval Status",
+   "options": "\nNever Run\nSuccess\nPartial\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_fault_codes_message",
+   "fieldtype": "Small Text",
+   "label": "Fault Retrieval Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_consumption_section",
+   "fieldtype": "Section Break",
+   "label": "Fuel Consumption"
+  },
+  {
+   "default": "1",
+   "fieldname": "fuel_consumption_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Fuel Retrieval"
+  },
+  {
+   "default": "30",
+   "fieldname": "fuel_consumption_lookback_days",
+   "fieldtype": "Int",
+   "label": "Initial Fuel History (Days)"
+  },
+  {
+   "fieldname": "pull_fuel_consumption",
+   "fieldtype": "Button",
+   "hidden": 1,
+   "label": "Pull Fuel Consumption"
+  },
+  {
+   "fieldname": "last_fuel_consumption_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Fuel Retrieval",
+   "read_only": 1
+  },
+  {
+   "default": "Never Run",
+   "fieldname": "last_fuel_consumption_status",
+   "fieldtype": "Select",
+   "label": "Fuel Retrieval Status",
+   "options": "\nNever Run\nQueued\nSuccess\nPartial\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_fuel_consumption_message",
+   "fieldtype": "Small Text",
+   "label": "Fuel Retrieval Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_regeneration_section",
+   "fieldtype": "Section Break",
+   "label": "Active Regeneration"
+  },
+  {
+   "default": "0",
+   "fieldname": "active_regeneration_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Active Regeneration Retrieval",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_regeneration_pull_time",
+   "fieldtype": "Time",
+   "label": "Daily Retrieval Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_active_regeneration_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Retrieval",
+   "read_only": 1
+  },
+  {
+   "default": "Never Run",
+   "fieldname": "last_active_regeneration_status",
+   "fieldtype": "Select",
+   "label": "Regeneration Retrieval Status",
+   "options": "\nNever Run\nSuccess\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_active_regeneration_message",
+   "fieldtype": "Small Text",
+   "label": "Regeneration Retrieval Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_consumption_tab",
+   "fieldtype": "Tab Break",
+   "label": "Fuel Consumption"
+  },
+  {
+   "fieldname": "active_regeneration_tab",
+   "fieldtype": "Tab Break",
+   "label": "Active Regeneration"
+  },
+  {
+   "fieldname": "view_fault_code_records",
+   "fieldtype": "Button",
+   "label": "View Fault Code Records"
+  },
+  {
+   "fieldname": "view_fuel_consumption_records",
+   "fieldtype": "Button",
+   "label": "View Fuel Consumption Records"
+  },
+  {
+   "fieldname": "view_active_regeneration_records",
+   "fieldtype": "Button",
+   "label": "View Bell Results"
+  },
+  {
+   "fieldname": "last_fleet_request_at",
+   "fieldtype": "Datetime",
+   "label": "Last Bell Fleet API Request",
+   "read_only": 1
+  },
+  {
+   "default": "320",
+   "fieldname": "fault_codes_interval_seconds",
+   "fieldtype": "Int",
+   "label": "Minimum Fault Retrieval Interval (Seconds)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_fault_codes_scheduled_at",
+   "fieldtype": "Datetime",
+   "label": "Last Scheduled Fault Retrieval",
+   "read_only": 1
+  },
+  {
+   "default": "18:00:00",
+   "fieldname": "fuel_consumption_pull_time",
+   "fieldtype": "Time",
+   "hidden": 1,
+   "label": "Daily Fuel Retrieval Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_fuel_consumption_scheduled_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Last Scheduled Fuel Retrieval",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_regeneration_notice",
+   "fieldtype": "HTML",
+   "label": "Availability Notice",
+   "options": "<div class=\"alert alert-info\"><b>Future update - not yet available.</b><br>Awaiting Bell confirmation of the Active Regeneration Hours API endpoint. No retrieval is currently configured.</div>"
+  },
+  {
+   "fieldname": "operating_hours_schedule_tab",
+   "fieldtype": "Tab Break",
+   "label": "Fuel & Operating Hours Schedule"
+  },
+  {
+   "fieldname": "operating_hours_schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Shared Fuel & Operating Hours Retrieval Schedule"
+  },
+  {
+   "default": "0",
+   "fieldname": "operating_hours_schedule_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Automatic Fuel & Operating Hours Retrieval"
+  },
+  {
+   "description": "Both Fuel Consumption and Operating Hours use these site and shift pull times.",
+   "fieldname": "operating_hours_schedule",
+   "fieldtype": "Table",
+   "label": "Shared Site and Shift Schedules",
+   "options": "Bell Operating Hours Schedule"
+  },
+  {
+   "fieldname": "pull_operating_hours_now",
+   "fieldtype": "Button",
+   "label": "Pull Fuel & Operating Hours Now"
+  },
+  {
+   "fieldname": "fuel_consumption_status_indicator",
+   "fieldtype": "HTML",
+   "label": "Fuel Retrieval Indicator"
+  },
+  {
+   "fieldname": "last_operating_hours_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Operating Hours Retrieval",
+   "read_only": 1
+  },
+  {
+   "default": "Never Run",
+   "fieldname": "last_operating_hours_status",
+   "fieldtype": "Select",
+   "label": "Operating Hours Retrieval Status",
+   "options": "\nNever Run\nQueued\nSuccess\nPartial\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_operating_hours_message",
+   "fieldtype": "Small Text",
+   "label": "Operating Hours Retrieval Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "operating_hours_status_indicator",
+   "fieldtype": "HTML",
+   "label": "Operating Hours Retrieval Indicator"
+  }
+ ],
+ "grid_page_length": 50,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-01 07:36:21.061340",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "API Bell Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Engineering Area Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Engineering Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Information Officer",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

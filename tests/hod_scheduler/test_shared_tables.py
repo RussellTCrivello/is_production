@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from contextlib import ExitStack
@@ -12,6 +13,21 @@ from production.controllers import hod_presentation_scheduler as scheduler
 from production.controllers import hod_schedule_policy as policy
 
 
+class Row(dict):
+    __getattr__ = dict.__getitem__
+
+    def __setattr__(self, key, value):
+        self[key] = value
+
+
+def recipient_document(rows, sites=('Koppie',)):
+    """Build the current explicit schedule/recipient selection contract."""
+    return {
+        'sites': [{'location': site} for site in sites],
+        'recipients': [dict(row, hod_sites=json.dumps(list(sites))) for row in rows],
+    }
+
+
 class SharedTableTests(unittest.TestCase):
     def test_sites_read_location_from_wearcheck_rows(self):
         self.assertEqual(policy.sites({'sites': [
@@ -24,41 +40,64 @@ class SharedTableTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             policy.sites({'sites': [{'location': 'Koppie'}, {'location': ''}]})
 
+    def test_recipient_locations_are_derived_from_explicit_selections(self):
+        rows = [
+            {'user': 'runner', 'hod_sites': '["Koppie", "Uitgevallen"]'},
+            {'user': 'other', 'hod_sites': '["Uitgevallen", "Gwab"]'},
+        ]
+        self.assertEqual(policy.recipient_locations(rows), ['Koppie', 'Uitgevallen', 'Gwab'])
+
+    def test_recipient_locations_reject_missing_or_invalid_selections(self):
+        for rows in (
+            [{'user': 'runner', 'hod_sites': '[]'}],
+            [{'user': 'runner', 'hod_sites': 'not-json'}],
+            [{'user': 'runner', 'hod_sites': '[null]'}],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                policy.recipient_locations(rows)
+
     def test_recipients_resolve_user_email_instead_of_cached_email(self):
-        doc = {'recipients': [{'user': 'juan', 'user_email': 'old@example.com'}]}
+        doc = recipient_document([{'user': 'juan', 'user_email': 'old@example.com'}])
         lookup = lambda user: {'email': 'juan@example.com', 'enabled': 1}
         self.assertEqual(policy.recipients(doc, lookup, sending=True), ['juan@example.com'])
 
     def test_disabled_recipient_rows_and_disabled_users_do_not_receive_email(self):
-        doc = {'recipients': [
+        doc = recipient_document([
             {'user': 'row-disabled', 'enabled': 0},
             {'user': 'user-disabled', 'enabled': 1},
             {'user': 'active', 'enabled': 1},
             {'user': 'active', 'enabled': 1},
-        ]}
+        ])
         accounts = {'user-disabled': {'email': 'off@example.com', 'enabled': 0},
                     'active': {'email': 'active@example.com', 'enabled': 1}}
         self.assertEqual(policy.recipients(doc, accounts.get, sending=True), ['active@example.com'])
 
     def test_preview_allows_disabled_lab_recipient_without_sending(self):
         lookup = lambda user: {'email': 'juan@example.com', 'enabled': 0}
-        self.assertEqual(policy.recipients({'recipients': [{'user': 'juan'}]}, lookup),
-                         ['juan@example.com'])
+        doc = recipient_document([{'user': 'juan'}])
+        self.assertEqual(policy.recipients(doc, lookup), ['juan@example.com'])
 
     def test_all_disabled_recipients_prevent_send(self):
         lookup = lambda user: {'email': 'off@example.com', 'enabled': 0}
+        doc = recipient_document([{'user': 'off'}])
         with self.assertRaises(ValueError):
-            policy.recipients({'recipients': [{'user': 'off'}]}, lookup, sending=True)
+            policy.recipients(doc, lookup, sending=True)
 
 
 class DeliveryGuardTests(unittest.TestCase):
     def setup_delivery(self, stack, *, slot='2026-10-27T06:00', trigger='Scheduled'):
         entry = SimpleNamespace(schedule='Daily HOD', trigger_type=trigger, scheduled_slot=slot)
-        self.doc = SimpleNamespace(name='Daily HOD', enabled=1, modified='original')
+        self.doc = Row(name='Daily HOD', enabled=1, modified='original', frequency='Weekly',
+                       weekday='Monday', send_time='06:00:00', delivery_site='isambane.co.za')
         db = Mock()
         db.sql.return_value = [('Queued',)]
-        self.fake = SimpleNamespace(db=db, get_doc=Mock(return_value=entry), sendmail=Mock(),
-                                    as_json=str, get_traceback=lambda: 'test error', log_error=Mock())
+        db.exists.return_value = True
+        self.fake = SimpleNamespace(
+            db=db, local=SimpleNamespace(site='isambane.co.za'),
+            get_single=Mock(return_value=SimpleNamespace(enable_weekly_dispatch=1)),
+            get_doc=Mock(return_value=entry), sendmail=Mock(), as_json=str,
+            get_traceback=lambda: 'test error', log_error=Mock(),
+        )
         stack.enter_context(patch.object(scheduler, 'frappe', self.fake))
         stack.enter_context(patch.object(scheduler, '_now', return_value=datetime(2026, 10, 27, 6, 5)))
         self.get_schedule = stack.enter_context(patch.object(scheduler, '_schedule', return_value=self.doc))
@@ -66,7 +105,7 @@ class DeliveryGuardTests(unittest.TestCase):
         stack.enter_context(patch.object(scheduler, '_email_ready'))
         self.generate = stack.enter_context(patch.object(scheduler, '_generate', return_value=(
             b'PK', 'preview.pptx', {'site': ['Koppie'], 'end_date': '2026-10-25'})))
-        stack.enter_context(patch.object(scheduler.policy, 'recipients', return_value=['juan@example.com']))
+        stack.enter_context(patch.object(scheduler, '_groups', return_value={('Koppie',): ['juan@example.com']}))
         stack.enter_context(patch.object(scheduler, '_save_presentation', return_value=SimpleNamespace(
             name='FILE-1', file_url='/private/files/preview.pptx')))
 
@@ -81,10 +120,14 @@ class DeliveryGuardTests(unittest.TestCase):
     def test_current_locking_read_detects_disable_during_capture(self):
         with ExitStack() as stack:
             self.setup_delivery(stack)
-            changed = SimpleNamespace(name='Daily HOD', enabled=0, modified='changed')
+            # Use a Monday slot so the scheduled-delivery guard reaches generation.
+            self.fake.get_doc.return_value.scheduled_slot = '2026-10-26T06:00'
+            changed = Row(name='Daily HOD', enabled=0, modified='changed-during-generation', frequency='Weekly',
+                          weekday='Monday', send_time='06:00:00', delivery_site='isambane.co.za')
             self.get_schedule.side_effect = lambda name, for_update=False: changed if for_update else self.doc
-            with self.assertRaisesRegex(ValueError, 'Schedule changed'):
-                scheduler.deliver('delivery-key')
+            with patch.object(scheduler, '_now', return_value=datetime(2026, 10, 26, 6, 5)):
+                with self.assertRaisesRegex(ValueError, 'Schedule or recipients changed'):
+                    scheduler.deliver('delivery-key')
             self.fake.sendmail.assert_not_called()
 
     def test_manual_send_is_not_subject_to_scheduled_cutoff(self):

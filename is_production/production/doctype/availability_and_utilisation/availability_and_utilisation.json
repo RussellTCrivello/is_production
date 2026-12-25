@@ -1,0 +1,345 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "autoincrement",
+ "creation": "2024-11-09 14:34:10.437877",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_tshf",
+  "avail_util_engine",
+  "base_details_section",
+  "location",
+  "shift_date",
+  "shift",
+  "asset_name",
+  "item_name",
+  "column_break_ehgi",
+  "pre_use_lookup",
+  "pre_use_link",
+  "shift_system",
+  "day_number",
+  "asset_category",
+  "pre_use_avail_status",
+  "hour_analysis_section",
+  "shift_required_hours",
+  "shift_start_hours",
+  "shift_end_hours",
+  "shift_working_hours",
+  "column_break_nlfm",
+  "shift_breakdown_hours",
+  "shift_available_hours",
+  "shift_other_lost_hours",
+  "plant_shift_availability",
+  "plant_shift_utilisation",
+  "section_break_jurr",
+  "above_100_percent_availability_column",
+  "shift_available_hours_above_100",
+  "plant_shift_availability_above_100",
+  "invalid_pre_use_hours",
+  "above_100_percent_utilisation_column",
+  "available_hours_above_100_capped",
+  "plant_shift_utilisation_above_100"
+ ],
+ "fields": [
+  {
+   "fieldname": "shift_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Shift Date"
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Shift",
+   "options": "Day\nMorning\nAfternoon\nNight"
+  },
+  {
+   "fieldname": "asset_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plant No."
+  },
+  {
+   "fieldname": "pre_use_link",
+   "fieldtype": "Link",
+   "label": "Pre-Use Link",
+   "options": "Pre-Use Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_tshf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "base_details_section",
+   "fieldtype": "Section Break",
+   "label": "Base Details"
+  },
+  {
+   "fieldname": "avail_util_engine",
+   "fieldtype": "Button",
+   "label": "Run Availabiity & Utilisation Engine"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Production Site"
+  },
+  {
+   "fieldname": "pre_use_lookup",
+   "fieldtype": "Data",
+   "label": "Pre Use Lookup",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ehgi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hour_analysis_section",
+   "fieldtype": "Section Break",
+   "label": "Plant Hour Analysis"
+  },
+  {
+   "fieldname": "shift_required_hours",
+   "fieldtype": "Float",
+   "label": "Shift Required Hours",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_nlfm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shift_start_hours",
+   "fieldtype": "Float",
+   "label": "Shift Start Hours",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shift_end_hours",
+   "fieldtype": "Float",
+   "label": "Shift End Hours",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shift_working_hours",
+   "fieldtype": "Float",
+   "label": "Shift Working Hours",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shift_breakdown_hours",
+   "fieldtype": "Float",
+   "label": "Shift Breakdown Hours",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "description": "This Available hours is capped on 7 hours saturday and 9 hours weekdays",
+   "fieldname": "shift_available_hours",
+   "fieldtype": "Float",
+   "label": "Shift Available Hours",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plant_shift_availability",
+   "fieldtype": "Percent",
+   "label": "Plant Shift Availability",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plant_shift_utilisation",
+   "fieldtype": "Percent",
+   "label": "Plant Shift Utilisation",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Read Only",
+   "label": "Model"
+  },
+  {
+   "fieldname": "shift_system",
+   "fieldtype": "Data",
+   "label": "Shift System",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shift_other_lost_hours",
+   "fieldtype": "Float",
+   "label": "Shift other lost hours",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "day_number",
+   "fieldtype": "Int",
+   "label": "Day Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "asset_category",
+   "fieldtype": "Data",
+   "label": "Asset Category",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pre_use_avail_status",
+   "fieldtype": "Data",
+   "label": "Pre-Use Availability Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_jurr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Available hours is not capped.\nShift Breakdown Hours is not yet subtracted",
+   "fieldname": "shift_available_hours_above_100",
+   "fieldtype": "Float",
+   "label": "Available Hours Above 100",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plant_shift_availability_above_100",
+   "fieldtype": "Percent",
+   "label": "Plant Shift Availability Above 100",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "invalid_pre_use_hours",
+   "fieldtype": "Check",
+   "label": "Invalid Pre-Use Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "above_100_percent_utilisation_column",
+   "fieldtype": "Column Break",
+   "label": "Above 100 percent utilisation"
+  },
+  {
+   "description": "Field not needed",
+   "fieldname": "plant_shift_utilisation_above_100",
+   "fieldtype": "Percent",
+   "label": "Plant Shift Utilisation Above 100",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "description": "Field not needed",
+   "fieldname": "available_hours_above_100_capped",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Available Hours Above 100 Capped",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "above_100_percent_availability_column",
+   "fieldtype": "Column Break",
+   "label": "Above 100 percent availability"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-05 08:54:02.533399",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Availability and Utilisation",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Area Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

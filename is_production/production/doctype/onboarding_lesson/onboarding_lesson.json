@@ -1,0 +1,167 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "field:title_en",
+ "creation": "2026-12-25 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title_section",
+  "title_en",
+  "title_ar",
+  "content_type",
+  "route",
+  "context_doctype",
+  "sequence",
+  "active",
+  "first_time",
+  "admin_only",
+  "keywords",
+  "roles_section",
+  "roles",
+  "steps"
+ ],
+ "fields": [
+  {
+   "fieldname": "title_section",
+   "label": "Content",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "title_en",
+   "label": "English Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "label": "Arabic Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "content_type",
+   "label": "Content Type",
+   "fieldtype": "Select",
+   "options": "\nLesson\nGuide\nFAQ\nTroubleshooting",
+   "default": "Lesson",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "route",
+   "label": "Internal Desk Route",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "description": "Internal /desk/ or /app/ route used by the guided walkthrough."
+  },
+  {
+   "fieldname": "context_doctype",
+   "label": "Context DocType",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "description": "Optional parent DocType used for contextual help."
+  },
+  {
+   "fieldname": "sequence",
+   "label": "Sequence",
+   "fieldtype": "Int",
+   "default": "10",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "first_time",
+   "label": "First-time Lesson",
+   "fieldtype": "Check",
+   "default": "0",
+   "description": "Eligible for the one-time new-user introduction."
+  },
+  {
+   "fieldname": "admin_only",
+   "label": "Administrator Only",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "keywords",
+   "label": "Search Keywords",
+   "fieldtype": "Small Text",
+   "description": "Additional English or Arabic search terms."
+  },
+  {
+   "fieldname": "roles_section",
+   "label": "Audience and Steps",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "roles",
+   "label": "Roles",
+   "fieldtype": "Table",
+   "options": "Onboarding Lesson Role",
+   "description": "Leave empty for a general lesson. Role assignments filter the learning path."
+  },
+  {
+   "fieldname": "steps",
+   "label": "Steps",
+   "fieldtype": "Table",
+   "options": "Onboarding Lesson Step",
+   "reqd": 1,
+   "description": "Plain-text bilingual instructions. Step keys are retained in user progress."
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Onboarding Lesson",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "allow_rename": 0
+}

@@ -7,7 +7,7 @@
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
- "icon": "table_2",
+ "icon": "table-2",
  "idx": 0,
  "indicator_color": "green",
  "is_hidden": 0,
@@ -695,7 +695,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-10-08 12:47:50.972982",
+ "modified": "2026-12-25 19:30:00.000000",
  "modified_by": "Administrator",
  "module": "Production",
  "name": "Survey Data",

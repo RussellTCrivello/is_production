@@ -14,6 +14,8 @@ The column has an expression default (an empty geometry collection) because a
 SPATIAL index needs NOT NULL and Frappe's INSERT does not list ``geom``.
 
 MariaDB geometries are 2D only; Z values live only in the GeoJSON copy.
+SQLite uses a WKB BLOB and the persisted bbox fields; it does not claim a
+native spatial index, and its health status reports that limitation.
 """
 
 import json
@@ -43,12 +45,46 @@ FALSE_VALUES = {"0", "false", "no", "n", "f"}
 # ---------------------------------------------------------------------------
 
 
-def ensure_geometry_schema():
-	"""Add the native geometry column and its spatial index to tabGIS Feature."""
-	if not frappe.db.table_exists("GIS Feature"):
-		return
+def _geometry_column():
+	"""Return the native geometry column description, if present."""
+	for column in frappe.db.get_table_columns_description(FEATURE_TABLE):
+		if str(column.get("name", "")).lower() == GEOMETRY_COLUMN:
+			return column
+	return None
 
-	if not frappe.db.sql(f"SHOW COLUMNS FROM `{FEATURE_TABLE}` LIKE %s", GEOMETRY_COLUMN):
+
+def ensure_geometry_schema():
+	"""Prepare geometry storage without hiding database capabilities.
+
+	MariaDB gets its native GEOMETRY column and SPATIAL index.  SQLite gets a
+	BLOB column for WKB and bbox queries use the existing bbox fields; it does
+	not get a fictitious spatial index.  The status API reports that distinction
+	to health checks and callers.
+	"""
+	if not frappe.db.table_exists("GIS Feature"):
+		return {"ok": False, "message": "Table tabGIS Feature does not exist."}
+
+	if frappe.db.db_type == "sqlite":
+		if _geometry_column() is None:
+			frappe.db.sql_ddl(
+				f"ALTER TABLE `{FEATURE_TABLE}` ADD COLUMN `{GEOMETRY_COLUMN}` BLOB"
+			)
+		return {
+			"ok": False,
+			"geometry_column": True,
+			"spatial_index": False,
+			"message": "SQLite stores WKB as a BLOB; native spatial indexing requires MariaDB.",
+		}
+
+	if frappe.db.db_type != "mariadb":
+		return {
+			"ok": False,
+			"geometry_column": False,
+			"spatial_index": False,
+			"message": "Native GIS geometry storage is currently supported on MariaDB and SQLite only.",
+		}
+
+	if _geometry_column() is None:
 		frappe.db.sql_ddl(
 			f"ALTER TABLE `{FEATURE_TABLE}` ADD COLUMN `{GEOMETRY_COLUMN}` GEOMETRY NOT NULL "
 			f"DEFAULT ({EMPTY_GEOMETRY_SQL})"
@@ -58,6 +94,7 @@ def ensure_geometry_schema():
 		frappe.db.sql_ddl(
 			f"ALTER TABLE `{FEATURE_TABLE}` ADD SPATIAL INDEX `{SPATIAL_INDEX}` (`{GEOMETRY_COLUMN}`)"
 		)
+	return {"ok": True, "geometry_column": True, "spatial_index": True}
 
 
 def get_geometry_schema_status():
@@ -65,9 +102,17 @@ def get_geometry_schema_status():
 	if not frappe.db.table_exists("GIS Feature"):
 		return {"ok": False, "message": "Table tabGIS Feature does not exist."}
 
-	column = frappe.db.sql(f"SHOW COLUMNS FROM `{FEATURE_TABLE}` LIKE %s", GEOMETRY_COLUMN, as_dict=True)
-	has_column = bool(column) and column[0].Type.lower() == "geometry"
-	has_index = _spatial_index_exists()
+	if frappe.db.db_type == "sqlite":
+		return {
+			"ok": False,
+			"geometry_column": _geometry_column() is not None,
+			"spatial_index": False,
+			"message": "SQLite stores WKB as a BLOB; native spatial indexing requires MariaDB.",
+		}
+
+	column = _geometry_column()
+	has_column = bool(column) and str(column.get("type", "")).lower() == "geometry"
+	has_index = _spatial_index_exists() if frappe.db.db_type == "mariadb" else False
 	return {
 		"ok": has_column and has_index,
 		"geometry_column": has_column,
@@ -88,17 +133,25 @@ def _spatial_index_exists():
 
 
 def write_feature_geometry(feature_name, wkb_hex, srid):
-	"""Store a feature's 2D WKB (hex) in the native column (None = empty geometry).
+	"""Store a feature's 2D WKB (hex), using the database's geometry representation."""
+	if frappe.db.db_type == "sqlite":
+		value = bytes.fromhex(wkb_hex) if wkb_hex else None
+		frappe.db.sql(
+			f"UPDATE `{FEATURE_TABLE}` SET `{GEOMETRY_COLUMN}` = %s WHERE name = %s",
+			(value, feature_name),
+		)
+		return
+	if frappe.db.db_type != "mariadb":
+		raise RuntimeError("Native GIS geometry writes require MariaDB or SQLite.")
 
-	Hex + UNHEX because MySQLdb sends bytes as a string literal, which
-	MariaDB refuses as a ST_GeomFromWKB argument.
-	"""
 	if wkb_hex is None:
 		frappe.db.sql(
 			f"UPDATE `{FEATURE_TABLE}` SET `{GEOMETRY_COLUMN}` = {EMPTY_GEOMETRY_SQL} WHERE name = %s",
 			feature_name,
 		)
 	else:
+		# Hex + UNHEX because MySQLdb sends bytes as a string literal, which
+		# MariaDB refuses as a ST_GeomFromWKB argument.
 		frappe.db.sql(
 			f"UPDATE `{FEATURE_TABLE}` SET `{GEOMETRY_COLUMN}` = ST_GeomFromWKB(UNHEX(%s), %s) WHERE name = %s",
 			(wkb_hex, cint(srid), feature_name),
@@ -331,8 +384,9 @@ def refresh_dataset_statistics(dataset):
 def features_in_bbox(dataset, min_x, min_y, max_x, max_y, limit=1000, start=0):
 	"""Features of a dataset whose bounding box intersects the given box (dataset CRS).
 
-	Uses the native spatial index. Read permission on the dataset is checked,
-	which includes User Permissions on GIS Dataset.
+	MariaDB uses the native spatial index; SQLite uses the persisted bbox
+	columns. Read permission on the dataset is checked, which includes User
+	Permissions on GIS Dataset.
 	"""
 	frappe.has_permission("GIS Dataset", "read", dataset, throw=True)
 	frappe.has_permission("GIS Feature", "read", throw=True)
@@ -346,16 +400,39 @@ def features_in_bbox(dataset, min_x, min_y, max_x, max_y, limit=1000, start=0):
 	limit = min(max(cint(limit), 1), 20000)
 	start = max(cint(start), 0)
 
-	rows = frappe.db.sql(
-		f"""SELECT name, feature_label, geometry_type, revision, validation_status, geometry, attributes
-		FROM `{FEATURE_TABLE}`
-		WHERE dataset = %(dataset)s
-			AND MBRIntersects(`{GEOMETRY_COLUMN}`, ST_GeomFromText(%(box)s, %(srid)s))
-		ORDER BY name
-		LIMIT %(limit)s OFFSET %(start)s""",
-		{"dataset": dataset, "box": box, "srid": cint(srid), "limit": limit, "start": start},
-		as_dict=True,
-	)
+	if frappe.db.db_type == "sqlite":
+		# MBRIntersects is a bounding-box test.  Use the persisted bbox fields
+		# on SQLite rather than calling unavailable MariaDB spatial functions.
+		rows = frappe.db.sql(
+			f"""SELECT name, feature_label, geometry_type, revision, validation_status, geometry, attributes
+			FROM `{FEATURE_TABLE}`
+			WHERE dataset = %(dataset)s
+				AND bbox_min_x <= %(max_x)s AND bbox_max_x >= %(min_x)s
+				AND bbox_min_y <= %(max_y)s AND bbox_max_y >= %(min_y)s
+			ORDER BY name
+			LIMIT %(limit)s OFFSET %(start)s""",
+			{
+				"dataset": dataset,
+				"min_x": min_x,
+				"min_y": min_y,
+				"max_x": max_x,
+				"max_y": max_y,
+				"limit": limit,
+				"start": start,
+			},
+			as_dict=True,
+		)
+	else:
+		rows = frappe.db.sql(
+			f"""SELECT name, feature_label, geometry_type, revision, validation_status, geometry, attributes
+			FROM `{FEATURE_TABLE}`
+			WHERE dataset = %(dataset)s
+				AND MBRIntersects(`{GEOMETRY_COLUMN}`, ST_GeomFromText(%(box)s, %(srid)s))
+			ORDER BY name
+			LIMIT %(limit)s OFFSET %(start)s""",
+			{"dataset": dataset, "box": box, "srid": cint(srid), "limit": limit, "start": start},
+			as_dict=True,
+		)
 	for row in rows:
 		row["geometry"] = json.loads(row["geometry"]) if row["geometry"] else None
 		row["attributes"] = json.loads(row["attributes"]) if row["attributes"] else {}

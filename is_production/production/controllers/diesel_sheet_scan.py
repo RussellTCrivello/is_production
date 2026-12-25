@@ -123,7 +123,7 @@ def pdfium_error():
 		import pypdfium2 as pdfium
 
 		return pdfium.PdfiumError
-	except ImportError, AttributeError:
+	except (ImportError, AttributeError):
 		return OSError
 
 

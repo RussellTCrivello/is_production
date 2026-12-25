@@ -37,7 +37,7 @@ class HourlyDrillingReport(Document):
               * drilling_meters_forecast = mtd * (plan_days / days_elapsed)
 
         Notes:
-          - Uses SQL joins (child table is NOT a standalone table; it is tabHourly Entries,
+          - Uses SQL joins (child table is NOT a standalone table; it is tabDrills Hourly Entries,
             which is why attempting to query a fake table name breaks).
           - Uses meta checks so it won't crash if a field doesn't exist.
         """
@@ -65,7 +65,7 @@ class HourlyDrillingReport(Document):
                 f"""
                 SELECT SUM(COALESCE(he.meters, 0))
                 FROM `tabHourly Drilling Report` hdr
-                JOIN `tabHourly Entries` he
+                JOIN `tabDrills Hourly Entries` he
                   ON he.parent = hdr.name
                  AND he.parenttype = 'Hourly Drilling Report'
                  AND he.parentfield = 'hourly_entries'
@@ -84,7 +84,7 @@ class HourlyDrillingReport(Document):
                 f"""
                 SELECT DISTINCT hdr.name AS report_name, he.hourly_slot
                 FROM `tabHourly Drilling Report` hdr
-                JOIN `tabHourly Entries` he
+                JOIN `tabDrills Hourly Entries` he
                   ON he.parent = hdr.name
                  AND he.parenttype = 'Hourly Drilling Report'
                  AND he.parentfield = 'hourly_entries'
@@ -113,7 +113,7 @@ class HourlyDrillingReport(Document):
                     """
                     SELECT SUM(COALESCE(he.meters, 0))
                     FROM `tabHourly Drilling Report` hdr
-                    JOIN `tabHourly Entries` he
+                    JOIN `tabDrills Hourly Entries` he
                       ON he.parent = hdr.name
                      AND he.parenttype = 'Hourly Drilling Report'
                      AND he.parentfield = 'hourly_entries'
@@ -128,7 +128,7 @@ class HourlyDrillingReport(Document):
                     """
                     SELECT DISTINCT he.hourly_slot
                     FROM `tabHourly Drilling Report` hdr
-                    JOIN `tabHourly Entries` he
+                    JOIN `tabDrills Hourly Entries` he
                       ON he.parent = hdr.name
                      AND he.parenttype = 'Hourly Drilling Report'
                      AND he.parentfield = 'hourly_entries'

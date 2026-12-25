@@ -107,6 +107,22 @@ def ensure_default_map_services():
 			frappe.get_doc({"doctype": DOCTYPE, **service}).insert(ignore_permissions=True)
 
 
+def initialize_map_services():
+	"""Create services and apply the initial basemap after Frappe init_singles.
+
+	Frappe initializes Singles before app after_install hooks run.  The JSON
+	default is therefore blank during that earlier step; this function restores
+	the intended initial value only once the linked service exists.  Subsequent
+	migrations do not call this function, so an administrator's blank choice is
+	not overwritten.
+	"""
+	ensure_default_map_services()
+	if frappe.db.exists("DocType", "GIS Settings") and not frappe.db.get_single_value(
+		"GIS Settings", "basemap"
+	):
+		frappe.db.set_single_value("GIS Settings", "basemap", "OpenStreetMap")
+
+
 # ---------------------------------------------------------------------------
 # validation
 # ---------------------------------------------------------------------------

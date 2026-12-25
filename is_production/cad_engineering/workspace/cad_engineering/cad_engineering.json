@@ -1,0 +1,236 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"cad001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Design &amp; Models</b></span>\", \"col\": 12}}, {\"id\": \"cad002\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">CAD models, geometry, design standards, and publications.</span>\", \"col\": 12}}, {\"id\": \"cad003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CAD Workstation\", \"col\": 4}}, {\"id\": \"cad004\", \"type\": \"card\", \"data\": {\"card_name\": \"Design & Models 1\", \"col\": 4}}, {\"id\": \"cad005\", \"type\": \"card\", \"data\": {\"card_name\": \"Design & Models 2\", \"col\": 4}}, {\"id\": \"cad006\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Processing &amp; Reconciliation</b></span>\", \"col\": 12}}, {\"id\": \"cad007\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Imports, processing jobs, volumes, optimisation, and reconciliation.</span>\", \"col\": 12}}, {\"id\": \"cad008\", \"type\": \"card\", \"data\": {\"card_name\": \"Processing & Reconciliation\", \"col\": 4}}, {\"id\": \"cad009\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Settings</b></span>\", \"col\": 12}}, {\"id\": \"cad010\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">CAD workstation and processing settings.</span>\", \"col\": 12}}, {\"id\": \"cad011\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}]",
+ "creation": "2026-12-25 19:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "component",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "CAD Engineering",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Design & Models 1",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Model",
+   "link_count": 0,
+   "link_to": "CAD Model",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Layer",
+   "link_count": 0,
+   "link_to": "CAD Layer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Entity",
+   "link_count": 0,
+   "link_to": "CAD Entity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Block",
+   "link_count": 0,
+   "link_to": "CAD Block",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Surface",
+   "link_count": 0,
+   "link_to": "CAD Surface",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Design Standard",
+   "link_count": 0,
+   "link_to": "CAD Design Standard",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Design & Models 2",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Design Revision",
+   "link_count": 0,
+   "link_to": "CAD Design Revision",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Design Validation",
+   "link_count": 0,
+   "link_to": "CAD Design Validation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Design Publication",
+   "link_count": 0,
+   "link_to": "CAD Design Publication",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Geology Model",
+   "link_count": 0,
+   "link_to": "CAD Geology Model",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Processing & Reconciliation",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Import Export",
+   "link_count": 0,
+   "link_to": "CAD Import Export",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Processing Job",
+   "link_count": 0,
+   "link_to": "CAD Processing Job",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Volume Calculation",
+   "link_count": 0,
+   "link_to": "CAD Volume Calculation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Pit Optimisation",
+   "link_count": 0,
+   "link_to": "CAD Pit Optimisation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Survey Reconciliation",
+   "link_count": 0,
+   "link_to": "CAD Survey Reconciliation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAD Settings",
+   "link_count": 0,
+   "link_to": "CAD Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-25 19:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "CAD Engineering",
+ "name": "CAD Engineering",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 61,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "CAD Workstation",
+   "type": "URL",
+   "url": "/portal_cad"
+  }
+ ],
+ "standard": 1,
+ "title": "CAD Engineering",
+ "type": "Workspace"
+}

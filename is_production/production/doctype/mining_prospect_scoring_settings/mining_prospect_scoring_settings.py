@@ -195,15 +195,35 @@ def ensure_scoring_defaults():
 
     settings = frappe.get_single(DOCTYPE)
 
-    stored_fields = set(frappe.db.sql_list(
-        "SELECT field FROM `tabSingles` WHERE doctype = %s",
-        (DOCTYPE,),
-    ))
+    configuration = json.loads(
+        Path(__file__).with_name(
+            "default_scoring_configuration.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    # Frappe's init_singles() creates a row with field defaults before
+    # after_install runs.  The mere presence of those scalar rows does not
+    # mean an administrator configured this Single.  Compare their values to
+    # the shipped defaults; total_weight is derived from criteria and is not
+    # independent configuration.
+    has_custom_scalar_configuration = False
+    for field in CONFIGURATION_FIELDS - {"total_weight"}:
+        value = settings.get(field)
+        if value is None or value == "":
+            continue
+        default = configuration.get(field)
+        try:
+            if Decimal(str(value)) == Decimal(str(default)):
+                continue
+        except (ArithmeticError, ValueError):
+            pass
+        has_custom_scalar_configuration = True
+        break
 
     has_existing_configuration = bool(
         settings.get("criteria")
         or settings.get("fatal_flaws")
-        or stored_fields.intersection(CONFIGURATION_FIELDS)
+        or has_custom_scalar_configuration
     )
 
     if has_existing_configuration:
@@ -211,12 +231,6 @@ def ensure_scoring_defaults():
         # Do not save or overwrite existing configuration.
         settings.validate()
         return "preserved"
-
-    configuration = json.loads(
-        Path(__file__).with_name(
-            "default_scoring_configuration.json"
-        ).read_text(encoding="utf-8")
-    )
 
     settings.update(configuration)
 

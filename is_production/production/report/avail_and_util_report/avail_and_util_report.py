@@ -1096,7 +1096,7 @@ def attach_pbm_popup_times(data, filters):
         return data
 
     try:
-        from engineering.engineering.report.availability_and_utilisation_month_end_report import (
+        from is_production.production.report.availability_and_utilisation_month_end_report import (
             availability_and_utilisation_month_end_report as month_end,
         )
     except Exception:

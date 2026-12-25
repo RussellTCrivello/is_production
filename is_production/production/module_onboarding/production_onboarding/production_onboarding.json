@@ -1,0 +1,47 @@
+{
+ "allow_roles": [
+  {
+   "role": "Production Manager"
+  },
+  {
+   "role": "Production User"
+  }
+ ],
+ "creation": "2026-12-25 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-25 17:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Production Onboarding",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "is_optional": 0,
+   "step": "Configure Hourly Site Control"
+  },
+  {
+   "is_optional": 0,
+   "step": "Enter Hourly Production"
+  },
+  {
+   "is_optional": 0,
+   "step": "Review Daily Reporting"
+  },
+  {
+   "is_optional": 1,
+   "step": "Configure Hourly Productivity Settings"
+  },
+  {
+   "is_optional": 1,
+   "step": "Open Hourly Dashboard"
+  },
+  {
+   "is_optional": 1,
+   "step": "Open Onboarding & Knowledge Center"
+  }
+ ],
+ "title": "Set up Production"
+}

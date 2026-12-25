@@ -15,8 +15,9 @@ WORKSPACE_DIR = MODULE_DIR / "workspace"
 WORKSPACES = ["production", "mining_planning", "survey_data"]
 # v16 imports the module sidebar from here; the app-level workspace_sidebar/ folder is ignored
 SIDEBAR_FILE = MODULE_DIR / "sidebar" / "production" / "production.json"
-# pages of the engineering app that the Production sidebar links to
-ENGINEERING_PAGES = {"daily-availability-and-utilization-dashboard", "adt-hourly-productivity"}
+# The separate Engineering app supplies this Page; the other Production pages
+# have fixtures in this repository.
+ENGINEERING_PAGES = {"adt-hourly-productivity"}
 
 # forms where users enter data; their links end in " (Capture)"
 CAPTURE = {
@@ -63,15 +64,22 @@ def content(doc):
 def sections(doc, size="h2"):
 	"""Return {title: [blocks under it]} in page order: h2 for the sections, h3 for the topics in them."""
 	out = {}
+	current = None
 	for b in content(doc):
 		text = b["data"].get("text", "")
-		if b["type"] == "header" and f'class="{size}"' in text:
-			out[html.unescape(re.sub(r"<[^>]+>", "", text))] = []
-		elif b["type"] == "header" and 'class="h2"' in text:
-			out[None] = []
-		elif out:
-			out[list(out)[-1]].append(b)
-	out.pop(None, None)
+		level = next((level for level in ("h2", "h3") if b["type"] == "header" and f'class="{level}"' in text), None)
+		if level == size:
+			current = html.unescape(re.sub(r"<[^>]+>", "", text))
+			out[current] = []
+			continue
+		if level == "h2" and size == "h3":
+			# A new top-level section ends the preceding topic.  Do not append its
+			# blocks to the last h3 merely because that key is still in the dict.
+			current = None
+			continue
+		if current is not None:
+			out[current].append(b)
+
 	return out
 
 
@@ -164,9 +172,13 @@ class TestWorkspaceLinks(unittest.TestCase):
 
 	def test_production_targets_linked_once(self):
 		doc = load("production")
-		targets = [(e["link_type"], e["link_to"]) for e in doc["links"] if e["type"] == "Link"]
-		targets += [(s["type"], s["link_to"]) for s in doc["shortcuts"]]
-		self.assertEqual(len(targets), len(set(targets)))
+		card_targets = [(e["link_type"], e["link_to"]) for e in doc["links"] if e["type"] == "Link"]
+		shortcut_targets = [(s["type"], s["link_to"]) for s in doc["shortcuts"]]
+		self.assertEqual(len(card_targets), len(set(card_targets)))
+		self.assertEqual(len(shortcut_targets), len(set(shortcut_targets)))
+		# The native Onboarding page is intentionally available as both a card
+		# and a tile; no other destination may be duplicated across the two.
+		self.assertEqual(set(card_targets) & set(shortcut_targets), {("Page", "onboarding")})
 
 	def test_production_tiles_come_before_the_cards_of_their_topic(self):
 		for name, blocks in sections(load("production"), "h3").items():
@@ -203,10 +215,11 @@ class TestWorkspaceLinks(unittest.TestCase):
 		self.assertEqual(reports & shown, set())
 
 	def test_production_links_are_not_pages(self):
-		# pages are dashboard tiles; the cards hold forms and reports
+		# Dashboard/report cards hold forms and reports.  The single Page card is
+		# the explicitly integrated native Onboarding & Knowledge Center page.
 		for e in load("production")["links"]:
-			if e["type"] == "Link":
-				self.assertNotEqual(e["link_type"], "Page", e["label"])
+			if e["type"] == "Link" and e["link_type"] == "Page":
+				self.assertEqual((e["label"], e["link_to"]), ("Onboarding & Knowledge Center", "onboarding"))
 
 
 class TestSidebar(unittest.TestCase):
@@ -220,20 +233,20 @@ class TestSidebar(unittest.TestCase):
 			if p.parent.name == p.stem
 		}
 		for item in self.items:
-			if item["link_type"] == "Page":
+			if item.get("item_type") == "Page":
 				with self.subTest(item=item["label"]):
 					self.assertIn(item["link_to"], pages | ENGINEERING_PAGES)
 
 	def test_workspace_items_point_at_workspaces(self):
 		titles = {load(name)["name"] for name in WORKSPACES}
 		for item in self.items:
-			if item["link_type"] == "Workspace":
+			if item.get("item_type") == "Workspace":
 				with self.subTest(item=item["label"]):
 					self.assertIn(item["link_to"], titles)
 
 	def test_workspaces_come_first_then_most_used(self):
 		types = [(i["type"], i["label"]) for i in self.items]
-		first = [i for i in self.items if i["link_type"] == "Workspace"]
+		first = [i for i in self.items if i.get("item_type") == "Workspace"]
 		self.assertEqual(self.items[: len(first)], first)
 		self.assertEqual(types[len(first)], ("Section Break", "Most Used"))
 
@@ -247,12 +260,12 @@ class TestSidebar(unittest.TestCase):
 		self.assertTrue(children)
 		for i in children:
 			with self.subTest(item=i["label"]):
-				self.assertIn(i["link_type"], ("DocType", "Report"))
+				self.assertIn(i.get("item_type"), ("DocType", "Report"))
 
 	def test_dashboard_pages_are_tiles_not_sidebar_items(self):
 		tiles = {s["link_to"] for s in load("production")["shortcuts"] if s["type"] == "Page"}
 		for i in self.items:
-			if i["link_type"] == "Page":
+			if i.get("item_type") == "Page":
 				self.assertNotIn(i["link_to"], tiles)
 
 

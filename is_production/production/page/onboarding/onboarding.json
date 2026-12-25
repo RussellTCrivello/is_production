@@ -1,0 +1,29 @@
+{
+ "actions": [],
+ "creation": "2026-12-25 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "onboarding",
+ "owner": "Administrator",
+ "page_name": "onboarding",
+ "roles": [
+  {"role": "All"},
+  {"role": "Administrator"},
+  {"role": "System Manager"},
+  {"role": "Production Manager"},
+  {"role": "Production User"},
+  {"role": "Production Supervisor"},
+  {"role": "Production Foreman"},
+  {"role": "Control Clerk"},
+  {"role": "Engineering Supervisor"}
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Onboarding & Knowledge Center"
+}

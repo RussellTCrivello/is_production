@@ -3,7 +3,7 @@ from datetime import datetime, time, timedelta
 
 from frappe.utils import get_datetime, getdate
 
-from engineering.engineering.page.adt_hourly_productivity import adt_hourly_productivity as adt
+from . import adt_hourly_productivity as adt
 
 
 def shift_windows(plan, date, shift, site, fatigue, warnings):

@@ -18,11 +18,12 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(policy.previous_sunday(date(2027, 1, 1)), date(2026, 12, 27))
         self.assertEqual(policy.previous_sunday(date(2026, 11, 1)), date(2026, 10, 25))
 
-    def test_filters_retain_plan_start_and_all_assets(self):
+    def test_filters_retain_current_defaults(self):
         filters = policy.report_filters({'sites':[{'location':'Koppie'},{'location':'Uitgevallen'}]}, date(2026,10,26))
         self.assertEqual(filters, {'site':['Koppie','Uitgevallen'], 'end_date':'2026-10-25',
             'summary_type':'Average Per Machine', 'machine_scope':'Include Swing/Spare',
-            'asset_ownership':'All Assets', 'au_target_filter':'85% A & U'})
+            'asset_ownership':'All Assets', 'au_target_filter':'Industry Formula',
+            'presentation_type':'All'})
         self.assertNotIn('start_date', filters)
 
     def test_each_run_resolves_dynamic_cutoff(self):
@@ -50,7 +51,8 @@ class PolicyTests(unittest.TestCase):
         self.assertIsNotNone(policy.due_slot(doc,datetime(2026,10,26,6)))
 
     def test_recipients_and_sites_deduplicate(self):
-        doc={'recipients':[{'user':'juan'}, {'user':'juan'}],
+        doc={'recipients':[{'user':'juan', 'hod_sites':'["Koppie"]'},
+                           {'user':'juan', 'hod_sites':'["Koppie"]'}],
              'sites':[{'location':' Koppie '},{'location':'Koppie'}]}
         lookup=lambda user: {'email':'Juan@example.com', 'enabled':1}
         self.assertEqual(policy.recipients(doc,lookup),['Juan@example.com'])

@@ -75007,17 +75007,16 @@ def _productivity_v119j_recalculate_group_summaries(
             ] = benchmark
 
 
+            performance_pct = (
+                average_productivity
+                / benchmark
+                * 100
+                if benchmark > 0
+                else 0
+            )
             row[
                 "performance_pct"
-            ] = (
-                f"{(
-                    average_productivity
-                    / benchmark
-                    * 100
-                    if benchmark > 0
-                    else 0
-                ):.3f}%"
-            )
+            ] = f"{performance_pct:.3f}%"
 
 
             row[
@@ -75071,17 +75070,16 @@ def _productivity_v119j_recalculate_group_summaries(
             ] = benchmark
 
 
+            performance_pct = (
+                weighted_productivity
+                / benchmark
+                * 100
+                if benchmark > 0
+                else 0
+            )
             row[
                 "performance_pct"
-            ] = (
-                f"{(
-                    weighted_productivity
-                    / benchmark
-                    * 100
-                    if benchmark > 0
-                    else 0
-                ):.3f}%"
-            )
+            ] = f"{performance_pct:.3f}%"
 
 
             row[

@@ -4,10 +4,20 @@ app_publisher = "Isambane Mining (Pty) Ltd"
 app_description = "Isambane Mining Frappe App for Production Records"
 app_email = "eben@isambane.co.za"
 app_license = "gpl-3.0"
-# Fully decoupled from ERPNext: this app is self-contained on the Frappe
-# framework (v16.68.0) and ships its own master-data DocTypes (Company,
-# Location, Asset, Employee, ...) under the Master Data module.
-required_apps = ["shridarpatil/frappe_whatsapp", "Isambane-Mining/engineering"]
+# Draft only: local Python/browser replacements do not prove standalone
+# operation. External DocType ownership and migration remain review blockers;
+# see docs/erpnext-dependency-register.md before installing or migrating.
+required_apps = []
+
+# The owned DocTypes are a replacement draft.  Do not let Frappe synchronize
+# them over an existing schema owned by another module before a plan is approved.
+before_install = [
+    "is_production.production.controllers.ownership_guard.guard_doctype_ownership",
+]
+before_migrate = [
+    "is_production.production.controllers.ownership_guard.guard_doctype_ownership",
+]
+
 source_link = "http://github.com/buff0k/is_production"
 app_logo_url = "/assets/is_production/images/is-logo.png"
 app_home = "/desk/production"
@@ -30,7 +40,9 @@ fixtures = [
 after_install = [
     "is_production.production.doctype.mining_prospect_scoring_settings.mining_prospect_scoring_settings.ensure_scoring_defaults",
     "is_production.setup.asset_categories.ensure_asset_categories",
+    "is_production.geo_planning.services.gis_map_service.initialize_map_services",
     "is_production.geo_planning.services.gis_storage_service.ensure_geometry_schema",
+    "is_production.production.onboarding.service.ensure_default_content",
 ]
 after_migrate = [
     "is_production.production.controllers.weather_scheduler.register_lab_jobs",
@@ -42,6 +54,9 @@ after_migrate = [
     "is_production.geo_planning.services.gis_map_service.ensure_default_map_services",
     "is_production.geo_planning.services.gis_plugin_service.ensure_single_defaults",
     "is_production.cad_engineering.services.cad_health_service.ensure_settings_defaults",
+    # Initialize bilingual learning content once; the settings flag prevents
+    # migrations from overwriting administrator edits or recreating deletions.
+    "is_production.production.onboarding.service.ensure_default_content",
 ]
 
 # CAD records follow their CAD Model's record permissions (Company / Branch / Location restrictions).
@@ -92,7 +107,9 @@ override_whitelisted_methods = {
 # production_dependencies.bundle.js (three.js, SortableJS) is loaded with frappe.require by the
 # pages and forms that use it, not on every desk page
 app_include_js = [
-    "/assets/is_production/js/hourly_production_ui.js"
+    "/assets/is_production/js/hourly_production_ui.js",
+    "/assets/is_production/js/onboarding.js",
+    "/assets/is_production/js/floating_onboarding.js",
 ]
 
 # ------------------------------------------------------------------------
@@ -104,7 +121,10 @@ doctype_js = {
 }
 
 app_include_css = [
-    "/assets/is_production/css/dashboards.css"
+    "/assets/is_production/css/dashboards.css",
+    "/assets/is_production/css/onboarding.css",
+    "/assets/is_production/css/floating_onboarding.css",
+    "/assets/is_production/css/engineering.css",
 ]
 
 page_js = {
@@ -188,6 +208,59 @@ scheduler_events = {
             "is_production.production.controllers.notifications.send_production_efficiency_weekly_emails",
         ],
     }
+}
+
+# Draft local replacements for Engineering workflows. Keep the existing
+# production jobs above and add only targets that have a local backend.
+scheduler_events["hourly"].extend([
+    "is_production.production.owned.controllers.notifications.send_open_breakdowns_digest_hourly_gate",
+    "is_production.production.owned.engineering.doctype.availability_and_utilisation.availability_and_utilisation.run_hourly_gate",
+    "is_production.production.owned.controllers.importer.run_scheduled_wearcheck_sync",
+])
+
+_owned_cron_handlers = {
+    "45 * * * *": [
+        "is_production.production.owned.controllers.bell_additional.run_scheduled_fault_codes",
+    ],
+    "15 * * * *": [
+        "is_production.production.owned.engineering.doctype.hourly_downtime_summary.hourly_downtime_summary.create_all_hourly_downtime_summaries",
+    ],
+    "0 6 * * *": [
+        "is_production.production.owned.api.deviation_email.send_open_deviation_emails",
+        "is_production.production.owned.engineering.report.down_time.down_time.send_daily_downtime_night_shift",
+        "is_production.production.owned.engineering.report.down_time.down_time.send_full_daily_downtime_summary",
+    ],
+    "0 18 * * *": [
+        "is_production.production.owned.engineering.report.down_time.down_time.send_daily_downtime_day_shift",
+    ],
+    "0 6,18 * * 1-5": [
+        "is_production.production.owned.controllers.notifications.send_open_breakdowns_digest",
+    ],
+    "0 6,15 * * 0,6": [
+        "is_production.production.owned.controllers.notifications.send_open_breakdowns_digest",
+    ],
+    "5 0 * * *": [
+        "is_production.production.owned.engineering.doctype.availability_and_utilisation.availability_and_utilisation.run_daily",
+        "is_production.production.doctype.monthly_production_planning.monthly_production_planning.queue_daily_mpp_machine_refresh",
+    ],
+    "0 2 * * *": [
+        "is_production.production.owned.controllers.engine_24_nightly.prepare_engine_24_reports",
+    ],
+    "5 * * * *": [
+        "is_production.production.owned.controllers.fault_tickets.send_shift_fault_lists",
+    ],
+}
+for _cron, _handlers in _owned_cron_handlers.items():
+    scheduler_events["cron"].setdefault(_cron, []).extend(_handlers)
+
+# The Bell shift jobs were previously registered by Engineering after migrate.
+after_migrate.append(
+    "is_production.production.owned.controllers.bell_shift_schedule.sync_shift_jobs"
+)
+
+# Breakdown History's list view is also application-owned now.
+doctype_list_js = {
+    "Breakdown History": "public/js/breakdown_history_list.js",
 }
 
 standard_portal_menu_items = [
@@ -282,3 +355,13 @@ for _prospect_doctype in (
     doc_events.setdefault(_prospect_doctype, {})[
         "validate_share"
     ] = "is_production.production.controllers.mining_prospect_permissions.validate_prospect_share"
+
+# Fault-ticket workflow events previously supplied by Engineering. The native
+# Asset Movement controller owns its own submit/cancel location updates; no
+# Vehicle Licence or Kobelco hook is registered without an owned implementation.
+doc_events.setdefault("Mechanical Service Report", {})["on_update"] = (
+    "is_production.production.owned.controllers.fault_tickets.record_ticket_closer"
+)
+doc_events.setdefault("Bell Equipment Fault Codes", {})["after_insert"] = (
+    "is_production.production.owned.controllers.fault_tickets.queue_critical_alert"
+)

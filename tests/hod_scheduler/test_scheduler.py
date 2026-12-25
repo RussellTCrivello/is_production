@@ -58,7 +58,9 @@ class SchedulerTests(unittest.TestCase):
     def test_background_run_never_repeats_an_email_already_queued(self):
         db=Mock()
         db.sql.return_value=[('Email Queued',)]
-        fake=SimpleNamespace(db=db)
+        db.exists.return_value=True
+        fake=SimpleNamespace(db=db, local=SimpleNamespace(site='isambane.co.za'),
+                             get_single=lambda name: SimpleNamespace(enable_weekly_dispatch=1))
         with patch.object(scheduler,'frappe',fake),patch.object(scheduler,'_generate') as generate:
             scheduler.deliver('delivery-key')
         generate.assert_not_called()
@@ -66,7 +68,7 @@ class SchedulerTests(unittest.TestCase):
     def test_preview_never_invokes_email_path(self):
         doc=Mock(name='schedule')
         doc.name='schedule'
-        with patch.object(scheduler,'frappe',SimpleNamespace(db=Mock())),patch.object(scheduler,'_schedule',return_value=doc),patch.object(scheduler,'_generate',return_value=(b'PPTX','test.pptx',{'site':['Koppie']})),patch.object(scheduler,'_save_presentation',return_value=SimpleNamespace(name='FILE-1',file_url='/private/files/test.pptx')),patch.object(scheduler,'_claim_delivery') as claim:
+        with patch.object(scheduler,'frappe',SimpleNamespace(db=Mock())),patch.object(scheduler,'_schedule',return_value=doc),patch.object(scheduler,'_generate',return_value=(b'PPTX','test.pptx',{'site':['Koppie']})),patch.object(scheduler,'_save_presentation',return_value=SimpleNamespace(name='FILE-1',file_url='/private/files/test.pptx')),patch.object(scheduler,'_groups',return_value={('Koppie',):['juan@example.com']}),patch.object(scheduler,'_claim_delivery') as claim:
             result=scheduler.run_now('schedule',send=0)
         self.assertEqual(result['status'],'Preview only; no email queued')
         claim.assert_not_called()

@@ -1,0 +1,868 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"geo001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>GIS &amp; Projects</b></span>\", \"col\": 12}}, {\"id\": \"geo002\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Projects, datasets, features, and the GIS workstation.</span>\", \"col\": 12}}, {\"id\": \"geo003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Geo Planning Viewer\", \"col\": 4}}, {\"id\": \"geo004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Geology Viewer\", \"col\": 4}}, {\"id\": \"geo005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"GIS Workstation\", \"col\": 4}}, {\"id\": \"geo006\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"geo007\", \"type\": \"card\", \"data\": {\"card_name\": \"GIS & Projects 1\", \"col\": 4}}, {\"id\": \"geo008\", \"type\": \"card\", \"data\": {\"card_name\": \"GIS & Projects 2\", \"col\": 4}}, {\"id\": \"geo009\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Models &amp; Layouts</b></span>\", \"col\": 12}}, {\"id\": \"geo010\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Geological models, pit layouts, blocks, and material calculations.</span>\", \"col\": 12}}, {\"id\": \"geo011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Geo Batch Contour Viewer\", \"col\": 4}}, {\"id\": \"geo012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Geo Seam 3D Viewer\", \"col\": 4}}, {\"id\": \"geo013\", \"type\": \"card\", \"data\": {\"card_name\": \"Models & Layouts 1\", \"col\": 4}}, {\"id\": \"geo014\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"geo015\", \"type\": \"card\", \"data\": {\"card_name\": \"Models & Layouts 2\", \"col\": 4}}, {\"id\": \"geo016\", \"type\": \"card\", \"data\": {\"card_name\": \"Models & Layouts 3\", \"col\": 4}}, {\"id\": \"geo017\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Scheduling &amp; Simulation</b></span>\", \"col\": 12}}, {\"id\": \"geo018\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Mine schedules, scenarios, block selection, and simulation.</span>\", \"col\": 12}}, {\"id\": \"geo019\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mine Schedule Workspace\", \"col\": 4}}, {\"id\": \"geo020\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mining Schedule Viewer\", \"col\": 4}}, {\"id\": \"geo021\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mining Schedule Gantt\", \"col\": 4}}, {\"id\": \"geo022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"geo023\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mining Schedule Simulator\", \"col\": 4}}, {\"id\": \"geo024\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mining Block Selector\", \"col\": 4}}, {\"id\": \"geo025\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mining Simulation\", \"col\": 4}}, {\"id\": \"geo026\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"geo027\", \"type\": \"card\", \"data\": {\"card_name\": \"Scheduling & Simulation 1\", \"col\": 4}}, {\"id\": \"geo028\", \"type\": \"card\", \"data\": {\"card_name\": \"Scheduling & Simulation 2\", \"col\": 4}}, {\"id\": \"geo029\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Reports &amp; Analysis</b></span>\", \"col\": 12}}, {\"id\": \"geo030\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Geo model, material, schedule, and equipment reports.</span>\", \"col\": 12}}, {\"id\": \"geo031\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports & Analysis\", \"col\": 4}}, {\"id\": \"geo032\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Import &amp; Processing</b></span>\", \"col\": 12}}, {\"id\": \"geo033\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Batch imports, layout assignments, and GIS processing jobs.</span>\", \"col\": 12}}, {\"id\": \"geo034\", \"type\": \"card\", \"data\": {\"card_name\": \"Import & Processing\", \"col\": 4}}, {\"id\": \"geo035\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h2\\\"><b>Setup &amp; Reference</b></span>\", \"col\": 12}}, {\"id\": \"geo036\", \"type\": \"paragraph\", \"data\": {\"text\": \"<span class=\\\"text-muted\\\">Lookup lists, GIS services, quality domains, and source settings.</span>\", \"col\": 12}}, {\"id\": \"geo037\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup & Reference 1\", \"col\": 4}}, {\"id\": \"geo038\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup & Reference 2\", \"col\": 4}}, {\"id\": \"geo039\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup & Reference 3\", \"col\": 4}}]",
+ "creation": "2026-12-25 19:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "geo-globe-duotone",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Geo Planning",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS & Projects 1",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Project",
+   "link_count": 0,
+   "link_to": "Geo Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Project",
+   "link_count": 0,
+   "link_to": "GIS Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Dataset",
+   "link_count": 0,
+   "link_to": "GIS Dataset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Feature",
+   "link_count": 0,
+   "link_to": "GIS Feature",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Feature",
+   "link_count": 0,
+   "link_to": "Geo Feature",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Drillhole",
+   "link_count": 0,
+   "link_to": "Geo Drillhole",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS & Projects 2",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Work Area",
+   "link_count": 0,
+   "link_to": "Mining Work Area",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Work Area Cut Fill Run",
+   "link_count": 0,
+   "link_to": "Mining Work Area Cut Fill Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Workspace Polygon",
+   "link_count": 0,
+   "link_to": "Mining Workspace Polygon",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pit Outline Points",
+   "link_count": 0,
+   "link_to": "Pit Outline Points",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Models & Layouts 1",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Calculated Points",
+   "link_count": 0,
+   "link_to": "Geo Calculated Points",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Calculation Batch",
+   "link_count": 0,
+   "link_to": "Geo Calculation Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Model Output",
+   "link_count": 0,
+   "link_to": "Geo Model Output",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Model Output Type",
+   "link_count": 0,
+   "link_to": "Geo Model Output Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Model Point",
+   "link_count": 0,
+   "link_to": "Geo Model Point",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Model Points",
+   "link_count": 0,
+   "link_to": "Geo Model Points",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Models & Layouts 2",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Pit Layout",
+   "link_count": 0,
+   "link_to": "Geo Pit Layout",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Pit Layout Block",
+   "link_count": 0,
+   "link_to": "Geo Pit Layout Block",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Pit Layout Geology Result",
+   "link_count": 0,
+   "link_to": "Geo Pit Layout Geology Result",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Pit Layout Geology Run",
+   "link_count": 0,
+   "link_to": "Geo Pit Layout Geology Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Pit Layout Material Stack",
+   "link_count": 0,
+   "link_to": "Geo Pit Layout Material Stack",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Block",
+   "link_count": 0,
+   "link_to": "Mining Block",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Models & Layouts 3",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Block Generation Batch",
+   "link_count": 0,
+   "link_to": "Mining Block Generation Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Block Material Calculation Batch",
+   "link_count": 0,
+   "link_to": "Mining Block Material Calculation Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Block Material Summary",
+   "link_count": 0,
+   "link_to": "Mining Block Material Summary",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Block Material Value",
+   "link_count": 0,
+   "link_to": "Mining Block Material Value",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Scheduling & Simulation 1",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mine Schedule Block",
+   "link_count": 0,
+   "link_to": "Mine Schedule Block",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mine Schedule Period",
+   "link_count": 0,
+   "link_to": "Mine Schedule Period",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mine Schedule Scenario",
+   "link_count": 0,
+   "link_to": "Mine Schedule Scenario",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Allocation",
+   "link_count": 0,
+   "link_to": "Mining Schedule Allocation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Calendar Day",
+   "link_count": 0,
+   "link_to": "Mining Schedule Calendar Day",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Engine Run",
+   "link_count": 0,
+   "link_to": "Mining Schedule Engine Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Scheduling & Simulation 2",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Fleet Resource",
+   "link_count": 0,
+   "link_to": "Mining Schedule Fleet Resource",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Rule Set",
+   "link_count": 0,
+   "link_to": "Mining Schedule Rule Set",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Scenario",
+   "link_count": 0,
+   "link_to": "Mining Schedule Scenario",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Selection",
+   "link_count": 0,
+   "link_to": "Mining Schedule Selection",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Task",
+   "link_count": 0,
+   "link_to": "Mining Schedule Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Simulation Project",
+   "link_count": 0,
+   "link_to": "Mining Simulation Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports & Analysis",
+   "link_count": 4,
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Model Points Viewer",
+   "link_count": 0,
+   "link_to": "Geo Model Points Viewer",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Block Material Report",
+   "link_count": 0,
+   "link_to": "Mining Block Material Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Schedule Scenario Comparison",
+   "link_count": 0,
+   "link_to": "Mining Schedule Scenario Comparison",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mining Simulation Equipment Plan",
+   "link_count": 0,
+   "link_to": "Mining Simulation Equipment Plan",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Import & Processing",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Import Batch",
+   "link_count": 0,
+   "link_to": "Geo Import Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Import Export Job",
+   "link_count": 0,
+   "link_to": "GIS Import Export Job",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Processing Job",
+   "link_count": 0,
+   "link_to": "GIS Processing Job",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Layout Generation Batch",
+   "link_count": 0,
+   "link_to": "Geo Layout Generation Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Layout Geology Assignment Batch",
+   "link_count": 0,
+   "link_to": "Geo Layout Geology Assignment Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup & Reference 1",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Define Geo Feature Type",
+   "link_count": 0,
+   "link_to": "Define Geo Feature Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Drillhole Type",
+   "link_count": 0,
+   "link_to": "Drillhole Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "File Format",
+   "link_count": 0,
+   "link_to": "File Format",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Geo Lithology Interval",
+   "link_count": 0,
+   "link_to": "Geo Lithology Interval",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hole Satus",
+   "link_count": 0,
+   "link_to": "Hole Satus",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Interval Type",
+   "link_count": 0,
+   "link_to": "Interval Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup & Reference 2",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Material Type",
+   "link_count": 0,
+   "link_to": "Material Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Map Service",
+   "link_count": 0,
+   "link_to": "GIS Map Service",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Plugin",
+   "link_count": 0,
+   "link_to": "GIS Plugin",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Plugin Settings",
+   "link_count": 0,
+   "link_to": "GIS Plugin Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GIS Settings",
+   "link_count": 0,
+   "link_to": "GIS Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Project Status Setup",
+   "link_count": 0,
+   "link_to": "Project Status Setup",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup & Reference 3",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality Domain",
+   "link_count": 0,
+   "link_to": "Quality Domain",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality Variable Code",
+   "link_count": 0,
+   "link_to": "Quality Variable Code",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality Variable Name",
+   "link_count": 0,
+   "link_to": "Quality Variable Name",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality Variable Unit",
+   "link_count": 0,
+   "link_to": "Quality Variable Unit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Source System Setup",
+   "link_count": 0,
+   "link_to": "Source System Setup",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Source Type Setup",
+   "link_count": 0,
+   "link_to": "Source Type Setup",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-25 19:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Geo Planning",
+ "name": "Geo Planning",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 60,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Geo Planning Viewer",
+   "link_to": "geo-planning-viewer",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Geology Viewer",
+   "link_to": "geology-viewer",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "GIS Workstation",
+   "type": "URL",
+   "url": "/portal_gis"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Geo Batch Contour Viewer",
+   "link_to": "geo-batch-contour-vi",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Geo Seam 3D Viewer",
+   "link_to": "geo-seam-3d-viewer",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Mine Schedule Workspace",
+   "link_to": "mine-schedule-worksp",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Mining Schedule Viewer",
+   "link_to": "mining-schedule-view",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Mining Schedule Gantt",
+   "link_to": "mining-schedule-gant",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Mining Schedule Simulator",
+   "link_to": "mining-schedule-simu",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Mining Block Selector",
+   "link_to": "mining-block-selecto",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Mining Simulation",
+   "type": "URL",
+   "url": "/portal_mining_simulation"
+  }
+ ],
+ "standard": 1,
+ "title": "Geo Planning",
+ "type": "Workspace"
+}

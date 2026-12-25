@@ -211,8 +211,8 @@ def production_adt_availability_segments(
     production_adts, assets, breakdowns, start, end, now, *,
     all_adts=None, include_excluded=False
 ):
-    """Delegate to Engineering's shared time-weighted PBM calculation."""
-    from engineering.controllers.pbm import get_adt_availability_segments
+    """Calculate time-weighted PBM segments with application-owned logic."""
+    from is_production.production.controllers.pbm import get_adt_availability_segments
 
     return get_adt_availability_segments(
         production_adts, assets, breakdowns, start, end, now,
@@ -1060,7 +1060,7 @@ def _get_machine_availability(site, from_date, to_date, machine_scope):
             "Plant Breakdown or Maintenance", "read", throw=True
         )
 
-        from engineering.controllers.pbm import get_pbm_records
+        from is_production.production.owned.controllers.pbm import get_pbm_records
 
         pbm_records = get_pbm_records(
             site, start, end, assets, include_excluded=True

@@ -1,0 +1,293 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-05-08 13:15:59.178640",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_psiv",
+  "naming_series",
+  "report_datetime",
+  "site",
+  "fleet_number",
+  "machine_type",
+  "machine_model",
+  "pre_use_no",
+  "recurring_deviation",
+  "operating_status",
+  "action",
+  "section_break_deviation",
+  "deviation_details",
+  "pre_use_attachment",
+  "section_break_reported_by",
+  "reported_by_coy_number",
+  "reported_by_name_and_surname",
+  "section_break_resolution",
+  "resolution_summary",
+  "job_card_attachment",
+  "action_date_and_time",
+  "date_service_report_received",
+  "job_card_number",
+  "section_break_actioned_by",
+  "actioned_by_coy_number",
+  "actioned_by_name_and_surname",
+  "section_break_status",
+  "action_status",
+  "percentage_block_bar",
+  "completion_percentage"
+ ],
+ "fields": [
+  {
+   "description": "fleet_number.",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series"
+  },
+  {
+   "fieldname": "report_datetime",
+   "fieldtype": "Datetime",
+   "label": "Date and Time",
+   "reqd": 1
+  },
+  {
+   "description": "site.",
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Site",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fleet_number",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fleet Number",
+   "options": "Asset",
+   "reqd": 1
+  },
+  {
+   "fieldname": "machine_type",
+   "fieldtype": "Data",
+   "label": "Machine Type"
+  },
+  {
+   "fieldname": "machine_model",
+   "fieldtype": "Data",
+   "label": "Machine Model"
+  },
+  {
+   "fieldname": "pre_use_no",
+   "fieldtype": "Int",
+   "label": "Pre-Use No."
+  },
+  {
+   "fieldname": "section_break_deviation",
+   "fieldtype": "Section Break",
+   "label": "Deviation"
+  },
+  {
+   "fieldname": "deviation_details",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Deviation Details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pre_use_attachment",
+   "fieldtype": "Attach",
+   "label": "Pre-Use Attachment"
+  },
+  {
+   "fieldname": "section_break_reported_by",
+   "fieldtype": "Section Break",
+   "label": "Reported By"
+  },
+  {
+   "fieldname": "reported_by_coy_number",
+   "fieldtype": "Link",
+   "label": "Reported By Coy Number",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "reported_by_name_and_surname",
+   "fieldtype": "Data",
+   "label": "Reported By Name and Surname",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_resolution",
+   "fieldtype": "Section Break",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "resolution_summary",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Resolution Summary"
+  },
+  {
+   "fieldname": "job_card_attachment",
+   "fieldtype": "Attach",
+   "label": "Job Card Attachment"
+  },
+  {
+   "fieldname": "job_card_number",
+   "fieldtype": "Data",
+   "label": "Job Card Number"
+  },
+  {
+   "fieldname": "section_break_actioned_by",
+   "fieldtype": "Section Break",
+   "label": "Actioned By"
+  },
+  {
+   "fieldname": "actioned_by_coy_number",
+   "fieldtype": "Link",
+   "label": "Actioned By Coy Number",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "actioned_by_name_and_surname",
+   "fieldtype": "Data",
+   "label": "Actioned By Name and Surname",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "percentage_block_bar",
+   "fieldtype": "HTML",
+   "label": "Percentage Block / Bar"
+  },
+  {
+   "fieldname": "operating_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Operating Status",
+   "options": "Off Site\nParts Order\nPending Incident report\nGo But 48 Hours\nGo But Plan ASP (WEEK)\nWorking\nRepair within 24 hours\nRepair within 1 week\nDon't operate machine"
+  },
+  {
+   "default": "0",
+   "fieldname": "completion_percentage",
+   "fieldtype": "Percent",
+   "label": "Completion Percentage",
+   "precision": "0"
+  },
+  {
+   "fieldname": "action_date_and_time",
+   "fieldtype": "Datetime",
+   "label": "Action Date and Time"
+  },
+  {
+   "default": "Open",
+   "fieldname": "action_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Action Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_psiv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "recurring_deviation",
+   "fieldtype": "Data",
+   "label": "Recurring Deviation"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Data",
+   "label": "Action"
+  },
+  {
+   "fieldname": "date_service_report_received",
+   "fieldtype": "Date",
+   "label": "Date Service Report Received"
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-28 14:26:15.153204",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Pre Use Deviation",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Manager",
+   "select": 1,
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production User",
+   "select": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
