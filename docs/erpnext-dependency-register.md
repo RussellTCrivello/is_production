@@ -146,8 +146,9 @@ decoupled**, not fully standalone.
   Arabic review draft. It rejects translation-memory matches whose checked
   placeholders or HTML tags differ.
 - Current temporary draft: **449 fuzzy matches, 6,277 untranslated**. It is not
-  a release catalog. Final `locale/ar.po`, `translations/ar.csv`, MO, and RTL
-  validation remain outstanding.
+  a release catalog. Final `locale/ar.po`, `translations/ar.csv`, and MO remain
+  outstanding. A disposable core-page browser RTL check passed, but it does not
+  validate the app's release catalog or authenticated workstation layouts.
 
 ## Verification commands
 
@@ -216,8 +217,10 @@ at `/tmp/differential_review.py`.
   matches, 6,277 untranslated entries, and 0 rejected matches**. A separate CSV
   and PO check found **0 placeholder/HTML mismatches** among translated rows.
 - No `ar.po`, `ar.mo`, or RTL release artifact exists in the app tree. The fuzzy
-  draft is not suitable for release, and no Arabic/RTL browser or layout check
-  has been performed.
+  draft is not suitable for release. A later Chromium check of the disposable
+  Frappe login page passed for Arabic RTL and English LTR; it is recorded in
+  the clean-site update below and does not validate the app release catalog or
+  authenticated workstation layouts.
 
 ### Test results after replacing stale HOD client assertions
 
@@ -235,19 +238,21 @@ also added. **Production HOD source was not changed.**
 | `python3 -m unittest discover -s is_production -p 'test_*.py'` | **167 run, 147 import errors** (missing `frappe`, `numpy`, `pptx`, and `openpyxl`) |
 | Python syntax compilation across `is_production`, `tests`, and `tools` | **937 files, 0 errors** |
 
-The seven browser JavaScript files could not start because `playwright-core` is
-not installed. The weather saved-render test passed when rerun with a `[]` input
-instead of the prior interactive/timeout invocation. These environment-limited
-results are not a full-suite or production-readiness pass.
+These are earlier environment-limited results. The seven browser JavaScript
+files could not start at that point because `playwright-core` was not installed.
+The weather saved-render test passed when rerun with a `[]` input instead of the
+prior interactive/timeout invocation. Later temporary Chromium validation is
+recorded below; neither set of results is a full-suite or production-readiness
+pass.
 
 ### Merge disposition
 
 **PR #2 remains OPEN and unmerged.** Standalone completion is blocked by the
 required engineering app and its ERPNext/`buff0k/ir` dependencies, unresolved
 external DocType/report/fixture relationships, absent data migrations, missing
-Arabic/RTL release validation, and unavailable real-Frappe v16.68.0 installation,
-migration, data-preservation, and normal-operation tests. This review does not
-approve merging, deleting records, renaming models, or retargeting MPP 2 links.
+release Arabic catalog validation, and unavailable native MariaDB/QGIS and
+Engineering/ERPNext integration testing. This review does not approve merging,
+deleting records, renaming models, or retargeting MPP 2 links.
 
 ## Clean-site validation update — 2026-12-25
 
@@ -283,27 +288,34 @@ no backup or destructive migration was performed.
   clean-site migration preservation evidence only, not evidence for an
   Engineering/ERPNext record migration.
 - Onboarding direction tests passed: 30 Python tests and 4 JavaScript tests,
-  including Arabic/RTL direction handling. No browser-based RTL check or
-  release Arabic catalog has been completed.
-- The app bundles were compiled successfully with Node 24.24.0 and temporary
-  dependencies: CAD, GIS, and production-dependency JavaScript plus LTR and RTL
-  CSS were generated, and the JavaScript syntax checks passed. The generated
-  `dist/` files remain ignored build artifacts, not committed source changes.
+  including Arabic/RTL direction handling.
+- The complete bench build finished with exit code 0 using Node 24.24.0, the
+  exact locked JavaScript dependencies in a temporary bench copy, and a bounded
+  Node heap. It generated Frappe core and app JavaScript, LTR/RTL CSS, framework
+  and page islands, translations, and Studio assets. Generated `dist/` files
+  remain ignored build artifacts, not committed source changes.
+- Real Chromium browser checks passed on the built login page. With
+  `Accept-Language: ar`, the document and body computed to `rtl`, Arabic labels
+  were rendered, and both RTL stylesheets loaded with HTTP 200. With English,
+  the document and body computed to `ltr` and both LTR stylesheets loaded with
+  HTTP 200. Both runs had no page errors, failed local requests, or failed local
+  asset responses. These checks cover Frappe's core login page, not the app's
+  release translation catalog or authenticated GIS/CAD workstation layouts.
 
 ### Remaining blockers
 
 - `MPP 2` still requires its authoritative parent/child schemas, representative
   records, custom metadata, and an approved ownership/mapping/rollback plan.
   No mapping, deletion, rename, or same-named replacement was introduced.
-- The overall `bench build` still exits 1 in Frappe's separate framework island
-  toolchain because its Yarn installation cannot resolve `jsbarcode` through the
-  available registry/network path. A full bench build and browser rendering are
-  therefore not yet validated.
+- The successful build required temporary Node 24, exact locked JavaScript
+  dependencies, registry/path configuration, and a bounded heap in the disposable
+  bench. A reproducible production toolchain and sufficient build memory remain
+  to be configured; the successful disposable build is not deployment readiness.
 - Native GIS/QGIS validation requires MariaDB and the QGIS/PyQGIS toolchain.
   SQLite's BLOB/bbox fallback is not a claim of native spatial or QGIS support.
 - Arabic release artifacts (`ar.po`/`ar.mo`), professional translation review,
-  and browser RTL validation remain outstanding. The fuzzy review draft is not
-  a release catalog.
+  and authenticated app workstation/release-catalog RTL validation remain
+  outstanding. The fuzzy review draft is not a release catalog.
 - Engineering ownership, external record migration, transitive dependency
   review, and normal-operation testing remain open. The application is still
   partially decoupled, and PR #2 is not approved for merge or deployment.
