@@ -409,7 +409,7 @@ def select_plan(plans, site, date):
 
 def load_pbm_records(site, start, end, assets):
     """Compatibility wrapper around Engineering's shared PBM service."""
-    from engineering.controllers.pbm import get_pbm_records
+    from is_production.production.owned.controllers.pbm import get_pbm_records
 
     return get_pbm_records(site, start, end, assets)
 

@@ -1060,7 +1060,7 @@ def _get_machine_availability(site, from_date, to_date, machine_scope):
             "Plant Breakdown or Maintenance", "read", throw=True
         )
 
-        from engineering.controllers.pbm import get_pbm_records
+        from is_production.production.owned.controllers.pbm import get_pbm_records
 
         pbm_records = get_pbm_records(
             site, start, end, assets, include_excluded=True

@@ -45,7 +45,7 @@ MAX_VALID_WORKING_HOURS = 24.0
 EXCAVATOR_CATEGORY_PATTERN = "%excavat%"
 
 DAILY_AVAILABILITY_MODULE = (
-    "engineering.engineering.page.daily_availability_and_utilization_dashboard."
+    "is_production.production.page.daily_availability_and_utilization_dashboard."
     "daily_availability_and_utilization_dashboard"
 )
 
@@ -1390,7 +1390,7 @@ def _industry_data(site, start_date, end_date, machine_scope, asset_ownership):
 def _industry_snapshot(user, site, start, end, scope, ownership):
     """Share one permission-checked Engine (24) snapshot per user/site/filter in this request."""
     name = "availability_and_utilisation_engine_(24)"
-    engine = importlib.import_module(f"engineering.engineering.report.{name}.{name}")
+    engine = importlib.import_module(f"is_production.production.report.{name}.{name}")
     engine.check_access()
     filters = engine.validate_filters({
         "formula": INDUSTRY, "sites": [site], "from_date": start, "to_date": end,

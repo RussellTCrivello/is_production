@@ -4,6 +4,34 @@
 - Branch: `arena/0c16b09c-is-production`
 - Repository: https://github.com/RussellTCrivello/is_production
 
+## Continuation safety audit — uncommitted replacement draft
+
+The committed `HEAD` is still `e2d275e`; the owned-replacement files and the
+removal of `Isambane-Mining/engineering` from `required_apps` are uncommitted
+draft work, not a completed standalone application or an approved migration.
+
+- The draft contains **49 DocTypes whose names are also owned by Engineering**.
+  Their JSON matches the reference schemas apart from module/timestamp metadata,
+  but that does not authorize replacing an existing site's models.
+- `before_install` and `before_migrate` now call
+  `is_production.production.controllers.ownership_guard.guard_doctype_ownership`.
+  The guard compares every shipped DocType's declared module with existing site
+  metadata and stops before schema synchronization on a mismatch. It covers
+  Production, master-data, GIS and CAD DocTypes, including possible ERPNext
+  collisions such as `Asset Movement`; it does not migrate or delete records.
+- A local schema scan found **283 shipped DocTypes**, all with module metadata,
+  and **one unresolved Link/Table target** after accounting for local and
+  Frappe-core models: `HP 2.mpp2_link -> MPP 2`.
+- `Geo Mining Block`, `Geo Mining Block Layout`, `Raven Channel`, and `MPP 2`
+  still lack authoritative schemas in the available sources. The newly added
+  minimal `Supplier` model and the native `Asset Movement`/`Asset Movement Item`
+  drafts also require explicit schema/ownership review; they are not validated
+  replacements.
+- The strengthened dependency audit reports zero direct and zero dynamic
+  external Python/JavaScript references in the current draft. This is a static
+  inventory only, not proof of transitive independence, installation, runtime
+  behavior, or data preservation.
+
 ## Status summary
 
 | Area | Current evidence | Disposition |
@@ -11,9 +39,9 @@
 | Direct `erpnext` Python/JS imports | No executable direct import was found in the repository scan. Remaining matches are comments/documentation. | Keep the automated scan in CI. |
 | Direct `required_apps` entry for ERPNext | Removed by earlier decoupling work. | Complete for the direct entry. |
 | `shridarpatil/frappe_whatsapp` | Removed from this working branch's `required_apps`; no executable WhatsApp integration reference was found. | Removed; verify on the next migrate. |
-| `Isambane-Mining/engineering` | Still listed in `required_apps`. Its own `engineering/hooks.py` declares `required_apps = ["frappe/erpnext", "buff0k/ir"]`. Static and dynamic references remain. | **BLOCKER — not standalone yet.** |
+| `Isambane-Mining/engineering` | Listed in committed `HEAD`; the uncommitted draft removes it and adds owned replacements. Engineering's own `required_apps` still declares ERPNext and `buff0k/ir`. The new ownership guard blocks unreviewed cross-app DocType collisions. | **BLOCKER — draft only; migration and runtime validation remain.** |
 | `buff0k/ir` | Indirect dependency of engineering. | **BLOCKER — included in the engineering migration.** |
-| Non-local DocType relationships | `MPP 2` is still a Link target in `HP 2`; engineering child DocTypes are used by production/HOD schedules. No local `MPP 2` DocType or engineering source schema was found in the checked repository branches. | **BLOCKER — a site DocType export and explicit record mapping are required before migration.** |
+| Non-local DocType relationships | `MPP 2` is still a Link target in `HP 2`; engineering child DocTypes are used by production/HOD schedules. No local `MPP 2` DocType or engineering source schema was found in the checked repository branches. Geo/Raven names and the new Supplier/Asset Movement drafts also need schema review. | **BLOCKER — a site DocType export and explicit record mapping are required before migration.** |
 | Application-owned master data | `master_data/` contains Company, Location, Asset, Asset Category, Employee, Item, Branch, Customer, and Project DocTypes. | Retained; validate links during clean migration. |
 
 A repository-wide search for `erpnext` alone is not sufficient: an indirect

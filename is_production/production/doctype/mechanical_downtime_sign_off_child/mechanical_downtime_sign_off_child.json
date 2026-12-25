@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-06-10 11:01:31.301938",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "information_officer_section",
+  "column_break_lswz",
+  "date_time_io",
+  "shift_io",
+  "information_officer",
+  "information_officer_signature",
+  "comments1",
+  "section_break_jumn",
+  "production_user_section",
+  "date_time_p",
+  "shift_p",
+  "production_user",
+  "production_user_id",
+  "production_signature",
+  "comments2",
+  "engineering_user_table",
+  "date_time_e",
+  "shift_e",
+  "engineering_user",
+  "engineering_user_id",
+  "engineering_signature",
+  "comments3",
+  "section_break_hnno",
+  "fixes"
+ ],
+ "fields": [
+  {
+   "fieldname": "production_user_section",
+   "fieldtype": "Column Break",
+   "label": "Production User"
+  },
+  {
+   "fieldname": "date_time_p",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Date and Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_user",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Production User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_signature",
+   "fieldtype": "Signature",
+   "in_list_view": 1,
+   "label": "Production Signature",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "engineering_user_table",
+   "fieldtype": "Section Break",
+   "label": "Engineering User"
+  },
+  {
+   "fieldname": "date_time_e",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Date and Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "engineering_user",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Engineering User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "engineering_signature",
+   "fieldtype": "Signature",
+   "in_list_view": 1,
+   "label": "Engineering Signature",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "shift_p",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Shift",
+   "options": "Day Shift\nNight Shift",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shift_e",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Shift",
+   "options": "Day Shift\nNight Shift",
+   "read_only": 1
+  },
+  {
+   "fieldname": "information_officer_section",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Information Officer"
+  },
+  {
+   "fieldname": "date_time_io",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Date and Time"
+  },
+  {
+   "fieldname": "shift_io",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Shift",
+   "options": "Day Shift\nNight Shift"
+  },
+  {
+   "fieldname": "information_officer",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Information Officer"
+  },
+  {
+   "fieldname": "information_officer_signature",
+   "fieldtype": "Signature",
+   "hidden": 1,
+   "label": "Information Officer Signature"
+  },
+  {
+   "fieldname": "section_break_jumn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comments1",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Comments"
+  },
+  {
+   "fieldname": "comments2",
+   "fieldtype": "Long Text",
+   "label": "Comments"
+  },
+  {
+   "fieldname": "comments3",
+   "fieldtype": "Long Text",
+   "label": "Comments"
+  },
+  {
+   "fieldname": "section_break_hnno",
+   "fieldtype": "Section Break",
+   "label": "Control Room need to review these comments on their dashboard"
+  },
+  {
+   "fieldname": "fixes",
+   "fieldtype": "Long Text",
+   "label": "Control Room Fixes"
+  },
+  {
+   "fieldname": "column_break_lswz",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "engineering_user_id",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Engineering User ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_user_id",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Production User ID",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-22 14:06:18.300036",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Mechanical Downtime sign-off child",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

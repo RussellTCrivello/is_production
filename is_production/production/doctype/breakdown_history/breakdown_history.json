@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-08 18:22:50.208538",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "parent_breakdown",
+  "update_by",
+  "update_date_time",
+  "breakdown_reason_updates",
+  "location",
+  "asset_name",
+  "breakdown_status",
+  "breakdown_start_hours",
+  "timeclock",
+  "breakdown_resolved",
+  "exclude_from_au"
+ ],
+ "fields": [
+  {
+   "fieldname": "parent_breakdown",
+   "fieldtype": "Link",
+   "label": "Breakdown Parent",
+   "options": "Plant Breakdown or Maintenance"
+  },
+  {
+   "fieldname": "update_by",
+   "fieldtype": "Data",
+   "label": "Update By"
+  },
+  {
+   "fieldname": "update_date_time",
+   "fieldtype": "Datetime",
+   "label": "Update Date and Time"
+  },
+  {
+   "fieldname": "breakdown_reason_updates",
+   "fieldtype": "Text",
+   "label": "Breakdown Reason Updates"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "asset_name",
+   "fieldtype": "Data",
+   "label": "Plant Name"
+  },
+  {
+   "fieldname": "breakdown_status",
+   "fieldtype": "Data",
+   "label": "Breakdown Status"
+  },
+  {
+   "fieldname": "breakdown_start_hours",
+   "fieldtype": "Float",
+   "label": "Breakdown Start Hours",
+   "precision": "1"
+  },
+  {
+   "fieldname": "timeclock",
+   "fieldtype": "Data",
+   "label": "Timeclock"
+  },
+  {
+   "default": "0",
+   "fieldname": "breakdown_resolved",
+   "fieldtype": "Check",
+   "label": "Breakdown Resolved"
+  },
+  {
+   "default": "0",
+   "fieldname": "exclude_from_au",
+   "fieldtype": "Check",
+   "label": "Exclude from Downtime"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-24 16:41:27.875936",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Breakdown History",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

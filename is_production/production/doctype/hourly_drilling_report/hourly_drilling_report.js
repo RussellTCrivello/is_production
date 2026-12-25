@@ -8,7 +8,7 @@ frappe.ui.form.on("Hourly Drilling Report", {
   }
 });
 
-frappe.ui.form.on("Hourly Entries", {
+frappe.ui.form.on("Drills Hourly Entries", {
   meters(frm, cdt, cdn) {
     const row = locals[cdt][cdn];
     row.meters = flt(row.meters || 0);

@@ -37,7 +37,7 @@ MAX_VALID_WORKING_HOURS = 24.0
 EXCAVATOR_CATEGORY_PATTERN = "%excavat%"
 
 DAILY_AVAILABILITY_MODULE = (
-    "engineering.engineering.page."
+    "is_production.production.page."
     "daily_availability_and_utilization_dashboard."
     "daily_availability_and_utilization_dashboard"
 )

@@ -85,7 +85,7 @@ def get_hod_month_end_gauge_averages(
     """Read Production and Overall totals from Month End."""
     import math
 
-    from engineering.engineering.report.availability_and_utilisation_month_end_report import (
+    from is_production.production.report.availability_and_utilisation_month_end_report import (
         availability_and_utilisation_month_end_report as month_end
     )
 
@@ -491,7 +491,7 @@ def _get_hod_effective_downtime_summary(site, start_date, end_date, machines):
     from frappe.utils import (
         add_days, flt, getdate, get_datetime, now_datetime
     )
-    from engineering.engineering.doctype.availability_and_utilisation import (
+    from is_production.production.doctype.availability_and_utilisation import (
         availability_and_utilisation as au
     )
 
@@ -1304,7 +1304,7 @@ def get_hod_reliability(site, start_date, end_date, fleet):
 def get_hod_breakdown_details(machine, site, from_date, to_date):
     """Read authorised PBM details using the existing Month End calculations."""
     from frappe.utils import getdate
-    from engineering.engineering.report.availability_and_utilisation_month_end_report import (
+    from is_production.production.report.availability_and_utilisation_month_end_report import (
         availability_and_utilisation_month_end_report as month_end,
     )
 

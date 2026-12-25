@@ -1,0 +1,276 @@
+{
+ "actions": [],
+ "autoname": "field:external_key",
+ "creation": "2026-11-26 09:14:41.913448",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "identity_section",
+  "external_key",
+  "record_title",
+  "record_type",
+  "asset",
+  "equipment_id",
+  "pin",
+  "serial_number",
+  "oem",
+  "model",
+  "fault_section",
+  "fault_code",
+  "severity",
+  "fault_source",
+  "description",
+  "fault_timing_section",
+  "occurred_at",
+  "fault_timing_col_2",
+  "retrieved_at",
+  "source_section",
+  "query_start",
+  "query_end",
+  "source_event_xml",
+  "source_checksum",
+  "import_tracking_section",
+  "import_failed",
+  "last_import_attempt",
+  "import_status",
+  "import_error",
+  "import_error_details"
+ ],
+ "fields": [
+  {
+   "fieldname": "identity_section",
+   "fieldtype": "Section Break",
+   "label": "Machine Identity"
+  },
+  {
+   "fieldname": "external_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "External Key",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "Fault Event",
+   "fieldname": "record_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Record Type",
+   "options": "Fault Event\nRetrieval Attempt",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Fleet Number",
+   "options": "Asset"
+  },
+  {
+   "fieldname": "equipment_id",
+   "fieldtype": "Data",
+   "label": "Bell Equipment ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pin",
+   "fieldtype": "Data",
+   "label": "OEM ISO Identifier / PIN",
+   "read_only": 1
+  },
+  {
+   "fieldname": "serial_number",
+   "fieldtype": "Data",
+   "label": "Serial Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "oem",
+   "fieldtype": "Data",
+   "label": "OEM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fault_section",
+   "fieldtype": "Section Break",
+   "label": "Fault Information"
+  },
+  {
+   "fieldname": "fault_code",
+   "fieldtype": "Data",
+   "label": "Fault Code"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Data",
+   "label": "Severity",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "description": "Severity supplied by Bell; blank means not provided."
+  },
+  {
+   "fieldname": "fault_source",
+   "fieldtype": "Data",
+   "label": "Fault Source / Controller",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Fault Description"
+  },
+  {
+   "fieldname": "occurred_at",
+   "fieldtype": "Datetime",
+   "label": "Bell Fault Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retrieved_at",
+   "fieldtype": "Datetime",
+   "label": "Isambane Pull Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Source Information"
+  },
+  {
+   "fieldname": "query_start",
+   "fieldtype": "Datetime",
+   "label": "Query Start"
+  },
+  {
+   "fieldname": "query_end",
+   "fieldtype": "Datetime",
+   "label": "Query End"
+  },
+  {
+   "fieldname": "source_event_xml",
+   "fieldtype": "Long Text",
+   "label": "Original Fault XML"
+  },
+  {
+   "fieldname": "source_checksum",
+   "fieldtype": "Data",
+   "label": "Source Checksum",
+   "read_only": 1
+  },
+  {
+   "fieldname": "import_tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Import Tracking"
+  },
+  {
+   "default": "0",
+   "fieldname": "import_failed",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Import Failed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_import_attempt",
+   "fieldtype": "Datetime",
+   "in_standard_filter": 1,
+   "label": "Last Import Attempt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "import_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Import Status",
+   "options": "Success\nFailed",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "import_error",
+   "fieldtype": "Small Text",
+   "label": "Import Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "import_error_details",
+   "fieldtype": "Long Text",
+   "label": "Import Error Details",
+   "read_only": 1
+  },
+  {
+   "fieldname": "record_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Record Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fault_timing_section",
+   "fieldtype": "Section Break",
+   "label": "Retrieval Timing"
+  },
+  {
+   "fieldname": "fault_timing_col_2",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-01 07:37:08.193371",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Bell Equipment Fault Codes",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "role": "Engineering Area Manager"
+  },
+  {
+   "read": 1,
+   "role": "Engineering Manager"
+  },
+  {
+   "read": 1,
+   "role": "Engineering User"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Information Officer",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "asset,pin,fault_code,description",
+ "show_title_field_in_link": 1,
+ "sort_field": "occurred_at",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "record_title",
+ "track_changes": 1
+}

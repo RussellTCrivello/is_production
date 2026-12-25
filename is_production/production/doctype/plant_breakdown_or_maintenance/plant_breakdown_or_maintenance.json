@@ -1,0 +1,473 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{asset_name}-{breakdown_start_key}-.#####-{open_closed}",
+ "creation": "2026-10-30 12:31:09.048696",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "breakdown_details_tab",
+  "location",
+  "shift",
+  "downtime_type",
+  "asset_name",
+  "item_name",
+  "asset_category",
+  "exclude_from_au",
+  "section_break_sbau",
+  "breakdown_duration_display",
+  "breakdown_hours",
+  "site_breakdown_situation_section",
+  "hours_breakdown_starts",
+  "breakdown_start_datetime",
+  "breakdown_reason",
+  "failure_classification",
+  "ai_classification_audit",
+  "mechanic_breakdown_maintenance_start_time",
+  "location1",
+  "column_break_zygn",
+  "resolution_summary",
+  "resolved_datetime",
+  "breakdown_situation",
+  "breakdown_start_key",
+  "open_closed",
+  "section_break_eyak",
+  "mechanic_downtime_approval",
+  "information_officer_approval_section",
+  "information_officer_date_and_time",
+  "information_officer_shift",
+  "information_officer_user",
+  "information_officer_signature",
+  "production_approval_section",
+  "production_manager_date_and_time",
+  "production_manager_shift",
+  "production_manager_user",
+  "production_manager_signature",
+  "engineering_approval_section",
+  "engineering_manager_date_and_time",
+  "engineering_manager_shift",
+  "engineering_manager_user",
+  "engineering_manager_signature",
+  "ai_classification_correction_reason",
+  "ai_classification_request_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Site",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "asset_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plant No.",
+   "options": "Asset"
+  },
+  {
+   "fetch_from": "asset_name.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Read Only",
+   "label": "Plant Model"
+  },
+  {
+   "fetch_from": "asset_name.asset_category",
+   "fieldname": "asset_category",
+   "fieldtype": "Read Only",
+   "label": "Plant Category"
+  },
+  {
+   "description": "Make sure you use the correct downtime discription!",
+   "fieldname": "downtime_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Downtime type",
+   "options": "\nBreakdown\nPlanned Maintenance",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "exclude_from_au",
+   "fieldtype": "Check",
+   "label": "Exclude from Downtime"
+  },
+  {
+   "fieldname": "section_break_sbau",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "breakdown_duration_display",
+   "fieldtype": "HTML",
+   "label": "Breakdown/Maintenance Duration"
+  },
+  {
+   "fieldname": "breakdown_hours",
+   "fieldtype": "Float",
+   "label": "Breakdown/Maintenance Hours"
+  },
+  {
+   "fieldname": "breakdown_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Breakdown Details"
+  },
+  {
+   "fieldname": "site_breakdown_situation_section",
+   "fieldtype": "Section Break",
+   "label": "Site Breakdown/Maintenance Situation"
+  },
+  {
+   "default": "0",
+   "fieldname": "mechanic_downtime_approval",
+   "fieldtype": "Check",
+   "label": "Mechanic downtime approval"
+  },
+  {
+   "fieldname": "information_officer_approval_section",
+   "fieldtype": "Section Break",
+   "label": "Information Officer"
+  },
+  {
+   "fieldname": "information_officer_date_and_time",
+   "fieldtype": "Datetime",
+   "label": "Date and Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "information_officer_shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "\nDay Shift\nNight Shift",
+   "read_only": 1
+  },
+  {
+   "fieldname": "information_officer_user",
+   "fieldtype": "Data",
+   "label": "Information Officer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "information_officer_signature",
+   "fieldtype": "Signature",
+   "label": "Information Officer Signature"
+  },
+  {
+   "fieldname": "production_approval_section",
+   "fieldtype": "Section Break",
+   "label": "Production"
+  },
+  {
+   "fieldname": "production_manager_date_and_time",
+   "fieldtype": "Datetime",
+   "label": "Date and Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_manager_shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "\nDay Shift\nNight Shift",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_manager_user",
+   "fieldtype": "Data",
+   "label": "Production Manager / Foreman",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_manager_signature",
+   "fieldtype": "Signature",
+   "label": "Production Manager Signature"
+  },
+  {
+   "fieldname": "engineering_approval_section",
+   "fieldtype": "Section Break",
+   "label": "Engineering"
+  },
+  {
+   "fieldname": "engineering_manager_date_and_time",
+   "fieldtype": "Datetime",
+   "label": "Date and Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "engineering_manager_shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "\nDay Shift\nNight Shift",
+   "read_only": 1
+  },
+  {
+   "fieldname": "engineering_manager_user",
+   "fieldtype": "Data",
+   "label": "Engineering Manager / Foreman",
+   "read_only": 1
+  },
+  {
+   "fieldname": "engineering_manager_signature",
+   "fieldtype": "Signature",
+   "label": "Engineering Manager Signature"
+  },
+  {
+   "fieldname": "hours_breakdown_starts",
+   "fieldtype": "Float",
+   "label": "Hours Breakdown/Maintenance",
+   "precision": "1",
+   "reqd": 1
+  },
+  {
+   "description": "Control Room, please make sure that the start time is the time when the machine is not in production. (Be aware that it is not always the time reported)",
+   "fieldname": "breakdown_start_datetime",
+   "fieldtype": "Datetime",
+   "label": "Breakdown/Maintenance Start Time",
+   "reqd": 1
+  },
+  {
+   "description": "Update the reason if the problem gets more than reported.",
+   "fieldname": "breakdown_reason",
+   "fieldtype": "Small Text",
+   "label": "Breakdown/Maintenance Reason",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.downtime_type == 'Breakdown'",
+   "fieldname": "failure_classification",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Failure Classification",
+   "mandatory_depends_on": "eval:doc.downtime_type == 'Breakdown'",
+   "options": "Breakdown Failure Classification"
+  },
+  {
+   "fieldname": "column_break_zygn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Do not only say Sorted or Fixed! Be more specific, please.",
+   "fieldname": "resolution_summary",
+   "fieldtype": "Small Text",
+   "label": "Resolution Summary"
+  },
+  {
+   "description": "Capture the exact time the mechanic booked the machine back!",
+   "fieldname": "resolved_datetime",
+   "fieldtype": "Datetime",
+   "label": "Datetime back in production"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.location && doc.asset_name",
+   "fieldname": "breakdown_situation",
+   "fieldtype": "HTML",
+   "label": "Breakdown/Maintenance Situation"
+  },
+  {
+   "fieldname": "breakdown_start_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "breakdown_start_key",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_closed",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Open/Closed"
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "\nDay Shift\nNight Shift",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mechanic_breakdown_maintenance_start_time",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Mechanic Breakdown/Maintenance Start Time"
+  },
+  {
+   "fieldname": "section_break_eyak",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Specify the area of the breakdown if the site manager requires the information.",
+   "fieldname": "location1",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "ai_classification_audit",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "AI Classification Audit",
+   "no_copy": 1,
+   "options": "PBM AI Classification Audit",
+   "read_only": 1
+  },
+  {
+   "description": "Explain changes to an audited breakdown classification or description.",
+   "fieldname": "ai_classification_correction_reason",
+   "fieldtype": "Small Text",
+   "label": "Classification Correction Reason"
+  },
+  {
+   "fieldname": "ai_classification_request_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "AI Classification Request ID",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-21 10:41:07.008620",
+ "modified_by": "Administrator",
+ "module": "Production",
+ "name": "Plant Breakdown or Maintenance",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Foreman",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Area Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Engineering Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Foreman",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Information Officer",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

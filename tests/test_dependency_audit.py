@@ -33,6 +33,40 @@ class TestDependencyAudit(unittest.TestCase):
             self.assertEqual(result["external_imports"][0]["module"], "erpnext")
             self.assertTrue(any("comment" in item["text"] for item in result["textual_references"]))
 
+    def test_dynamic_external_references_include_module_loaders_and_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "is_production").mkdir()
+            (root / "tests").mkdir()
+            (root / "is_production/hooks.py").write_text("required_apps = []\n", encoding="utf-8")
+            (root / "pyproject.toml").write_text(
+                '[project]\ndependencies = []\n', encoding="utf-8"
+            )
+            (root / "is_production/example.py").write_text(
+                'import importlib\n'
+                'importlib.import_module("engineering.controllers.pbm")\n'
+                'frappe.get_app_path("engineering", "public")\n'
+                'importlib.import_module("is_production.production.owned.engineering.report.example")\n',
+                encoding="utf-8",
+            )
+            (root / "is_production/example.js").write_text(
+                'const local = "engineering";\n'
+                'const rpc = "engineering.controllers.pbm.get_data";\n'
+                'const asset = "/assets/engineering/js/example.js";\n'
+                '// "engineering.controllers.comment_only.get_data";\n',
+                encoding="utf-8",
+            )
+            result = audit(root)
+            self.assertEqual(len(result["dynamic_external_references"]), 4)
+            self.assertEqual(
+                [
+                    item["kind"]
+                    for item in result["dynamic_external_references"]
+                    if item["module"] == "engineering"
+                ],
+                ["frappe.get_app_path"],
+            )
+
     def test_cli_emits_one_parseable_json_document_with_blocker_status(self):
         result = {
             "required_apps": ["external/app"],
