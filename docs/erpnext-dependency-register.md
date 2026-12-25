@@ -285,17 +285,20 @@ no backup or destructive migration was performed.
 - Onboarding direction tests passed: 30 Python tests and 4 JavaScript tests,
   including Arabic/RTL direction handling. No browser-based RTL check or
   release Arabic catalog has been completed.
+- The app bundles were compiled successfully with Node 24.24.0 and temporary
+  dependencies: CAD, GIS, and production-dependency JavaScript plus LTR and RTL
+  CSS were generated, and the JavaScript syntax checks passed. The generated
+  `dist/` files remain ignored build artifacts, not committed source changes.
 
 ### Remaining blockers
 
 - `MPP 2` still requires its authoritative parent/child schemas, representative
   records, custom metadata, and an approved ownership/mapping/rollback plan.
   No mapping, deletion, rename, or same-named replacement was introduced.
-- The asset build did not complete: the sandbox has Node 22.22.3 while the
-  pinned Frappe source requires Node 24 or newer. The initial bench-root
-  path error was corrected with `FRAPPE_BENCH_ROOT`; the remaining engine
-  incompatibility is environmental. Built assets and browser rendering remain
-  unverified.
+- The overall `bench build` still exits 1 in Frappe's separate framework island
+  toolchain because its Yarn installation cannot resolve `jsbarcode` through the
+  available registry/network path. A full bench build and browser rendering are
+  therefore not yet validated.
 - Native GIS/QGIS validation requires MariaDB and the QGIS/PyQGIS toolchain.
   SQLite's BLOB/bbox fallback is not a claim of native spatial or QGIS support.
 - Arabic release artifacts (`ar.po`/`ar.mo`), professional translation review,
