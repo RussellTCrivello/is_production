@@ -1,5 +1,26 @@
 # Engineering progress journal
 
+## 2026-12-25 — Frappe 16.68 Desk navigation validation
+
+- Added the app-owned `is_production` Dock and module Sidebar/Workspace
+  fixtures for Geo Planning, CAD Engineering, and Master Data while retaining
+  Production, Mining Planning, Survey Data, onboarding, portal URLs, and the
+  workstation Vue implementations.
+- The disposable SQLite `clean-validation-4.local` migration exited `0`.
+  Boot inspection confirmed six app Dock entries with `added=0`, all four app
+  Sidebars, Production roles and onboarding, and `/desk/production` at sequence
+  `100`. Source-to-database business-field comparison found no differences.
+- The app-only and full-bench production builds both exited `0`. The full build
+  used the disposable runtime's npm registry override after Yarn's default
+  registry was unavailable; no application dependency or lockfile was changed.
+- With the bench Python and Frappe path, all **210 Python tests** and **27
+  standalone JavaScript tests** passed. The Arabic draft remains fuzzy review
+  material only; no approved app Arabic release or MO was produced.
+- The minimal runtime does not install the separate Engineering app. Its
+  existing external `adt-hourly-productivity` Page target is preserved and was
+  confirmed in the Engineering reference; it was not replaced or invented here.
+  No migration was run against the user's site or a production database.
+
 ## 2026-12-25 — fail-closed Arabic review workflow
 
 The localization tooling separates Frappe-compatible review CSV columns from
@@ -9,7 +30,7 @@ source-incomplete catalogs instead of allowing Babel to omit fuzzy entries from
 an MO. The current-source POT has **7,888 msgids**. The uploaded machine-assisted
 Arabic draft now has a populated review value for every entry, but **every entry
 remains fuzzy and unapproved**; its exact coverage and fallback counts are in
-`is_production/locale/ar-machine-audit-summary.json` and
+`is_production/locale/review/ar-machine-audit-summary.json` and
 [`docs/localization.md`](localization.md). The earlier memory-only regeneration
 retained all 6,726 previous msgids and added 1,120; the latest native onboarding
 regeneration added six messages and replaced one intentionally shortened report

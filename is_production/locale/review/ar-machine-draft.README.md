@@ -3,6 +3,10 @@
 This directory contains a draft for the current `main.pot` inventory. It is not
 an approved Arabic translation and must not be installed as a release.
 
+Frappe 16.68.0 discovers direct `locale/*.po` files only. Keeping the draft in
+this `review/` subdirectory prevents `bench build` from treating it as a locale
+or compiling a partial MO. Keep `main.pot` in the parent `locale/` directory.
+
 - `ar-machine-draft.po`: every source entry has a populated review value and is
   marked `fuzzy`.
 - `ar-machine-draft.csv`: headerless `msgid,msgstr,msgctxt` rows for review; do

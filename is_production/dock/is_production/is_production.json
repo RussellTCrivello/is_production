@@ -1,0 +1,63 @@
+{
+ "app": "is_production",
+ "creation": "2026-12-25 19:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "arrow-up-right",
+   "link_to": "Production",
+   "link_type": "Sidebar",
+   "title": "Production"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "geo-globe-duotone",
+   "link_to": "Geo Planning",
+   "link_type": "Sidebar",
+   "title": "Geo Planning"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "component",
+   "link_to": "CAD Engineering",
+   "link_type": "Sidebar",
+   "title": "CAD Engineering"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "database",
+   "link_to": "Master Data",
+   "link_type": "Sidebar",
+   "title": "Master Data"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "pickaxe",
+   "link_to": "Mining Planning",
+   "link_type": "Workspace",
+   "title": "Mining Planning"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "scale-3d",
+   "link_to": "Survey Data",
+   "link_type": "Workspace",
+   "title": "Survey Data"
+  }
+ ],
+ "modified": "2026-12-25 19:38:22.516571",
+ "modified_by": "Administrator",
+ "name": "is_production",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

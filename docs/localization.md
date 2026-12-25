@@ -10,7 +10,7 @@ messages and replaced one over-length report description; the floating checklist
 and guided-tour presentation added 17 source messages. Earlier regeneration
 counts remain historical snapshots.
 
-The uploaded `is_production/locale/ar-machine-draft.*` files are a complete
+The uploaded `is_production/locale/review/ar-machine-draft.*` files are a complete
 **machine-assisted review draft**: every one of the 7,888 source identities has
 a populated review value. This does **not** mean the Arabic is approved or
 linguistically complete. Every PO entry is marked `fuzzy`; the audit summary and
@@ -19,6 +19,12 @@ There is no approved `is_production/locale/ar.po`, release `ar.mo`, or release
 `translations/ar.csv`. No professional translation review or authenticated
 Arabic GIS/CAD workstation validation has been completed. Disposable core-page
 RTL checks do not approve the application catalog or its workstation layouts.
+
+The review artifacts live in `is_production/locale/review/`, not directly in
+`locale/`. Frappe 16.68.0 discovers direct `locale/*.po` files, so this placement
+keeps the fuzzy draft out of `bench build` locale discovery and MO compilation.
+`main.pot` remains in `locale/`; no release Arabic PO/MO/CSV is produced by the
+review builder.
 
 ### Final draft audit
 
@@ -45,15 +51,15 @@ release catalog.
 
 ## Draft artifacts and provenance
 
-- `is_production/locale/ar-machine-draft.po`: PO review catalog; all entries are
+- `is_production/locale/review/ar-machine-draft.po`: PO review catalog; all entries are
   fuzzy and no MO is written by the builder.
-- `is_production/locale/ar-machine-draft.csv`: headerless
+- `is_production/locale/review/ar-machine-draft.csv`: headerless
   `msgid,msgstr,msgctxt` rows for review/export.
-- `is_production/locale/ar-machine-review.csv`: the same rows plus status,
+- `is_production/locale/review/ar-machine-review.csv`: the same rows plus status,
   origin, issues, comments, and source locations.
-- `is_production/locale/ar-machine-audit-summary.json`: structural counts and
+- `is_production/locale/review/ar-machine-audit-summary.json`: structural counts and
   release-gate result.
-- `is_production/locale/ar-machine-draft.README.md`: provenance and safety
+- `is_production/locale/review/ar-machine-draft.README.md`: provenance and safety
   notice.
 
 The builder combines valid exact/normalized Frappe or ERPNext translation-memory
@@ -74,17 +80,21 @@ values, and literal punctuation must be preserved during human review.
 The extractor uses the pinned Frappe source only; it does not need a site or
 database. It excludes `dist`, `node_modules`, and `build` directories so local
 bench artifacts cannot change the source inventory. Set `FRAPPE_SOURCE` to that
-source tree and choose a temporary output directory:
+source tree and choose a temporary output directory. Use the bench environment's
+Python, not the plain system `python`:
 
 ```bash
-FRAPPE_SOURCE=/tmp/frappe_ref TR_OUT=/tmp/tr-current \
-  python3 tools/extract_translations.py
+cd ~/frappe-bench
+BENCH_PYTHON="$PWD/env/bin/python"
+cd apps/is_production
+FRAPPE_SOURCE="$PWD/../frappe" TR_OUT=/tmp/tr-current \
+  "$BENCH_PYTHON" tools/extract_translations.py
 ```
 
 The original memory-only builder can still be used for comparison:
 
 ```bash
-python3 tools/build_translation_catalog.py /tmp/tr-current/msgids.json \
+"$BENCH_PYTHON" tools/build_translation_catalog.py /tmp/tr-current/msgids.json \
   /tmp/tr-current/catalog \
   --frappe-tm /tmp/tr/frappe_ar.json \
   --erpnext-tm /tmp/tr/erpnext_ar.json
@@ -98,7 +108,7 @@ To regenerate the machine-assisted draft, use an environment with Babel,
 `ctranslate2`, and `sentencepiece`, and a converted Argos English/Arabic model:
 
 ```bash
-python3 tools/build_arabic_machine_draft.py /tmp/tr-current/msgids.json \
+"$BENCH_PYTHON" tools/build_arabic_machine_draft.py /tmp/tr-current/msgids.json \
   /tmp/tr-current/machine-catalog \
   --model-root /path/to/argos-en-ar/en_ar \
   --frappe-tm /tmp/tr/frappe_ar.json \
@@ -135,8 +145,8 @@ MO. `tools/validate_translation_catalog.py` makes that behavior fail closed.
 Audit the uploaded draft and save the complete report:
 
 ```bash
-python3 tools/validate_translation_catalog.py \
-  is_production/locale/ar-machine-draft.po \
+"$BENCH_PYTHON" tools/validate_translation_catalog.py \
+  is_production/locale/review/ar-machine-draft.po \
   --inventory /tmp/tr-current/msgids.json \
   --report /tmp/tr-current/machine-catalog/audit.json
 ```
@@ -152,7 +162,7 @@ and model match, cleared fuzzy flags, and confirmed intentional unchanged
 technical values may a separate release PO be compiled:
 
 ```bash
-python3 tools/validate_translation_catalog.py is_production/locale/ar.po \
+"$BENCH_PYTHON" tools/validate_translation_catalog.py is_production/locale/ar.po \
   --inventory /tmp/tr-current/msgids.json \
   --compile /tmp/is_production-ar-review.mo
 ```
@@ -174,8 +184,8 @@ actual application workstations and a record of the translator/reviewer.
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -p 'test_translation*.py' -v
-python3 -m unittest tests.test_arabic_machine_draft -v
+"$BENCH_PYTHON" -m unittest discover -s tests -p 'test_translation*.py' -v
+"$BENCH_PYTHON" -m unittest tests.test_arabic_machine_draft -v
 ```
 
 The tests cover protected tokens, rejected formatting damage, fuzzy and empty

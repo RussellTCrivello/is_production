@@ -101,10 +101,14 @@ this module onboarding configuration.
 
 ## Local validation
 
-Run the focused checks from the repository root:
+Run the focused checks from the repository root with the bench environment's
+Python (the plain bench `python` may not have all test dependencies):
 
 ```bash
-python3 -m unittest tests.test_onboarding_core tests.test_onboarding_schema tests.test_onboarding_service -v
+cd ~/frappe-bench
+BENCH_PYTHON="$PWD/env/bin/python"
+cd apps/is_production
+"$BENCH_PYTHON" -m unittest tests.test_onboarding_core tests.test_onboarding_schema tests.test_onboarding_service -v
 node --test tests/test_onboarding_ui.cjs
 ```
 
@@ -128,9 +132,10 @@ not touch `site1.local` or a production database:
   marking only required steps complete in a rolled-back transaction, it became
   false even while the summary flag remained 0. The transaction was rolled back.
 - The Production app asset build passed again with Node 24 and Frappe (`DONE`,
-  exit 0) after adding the floating assets. A full all-app build had already
-  completed the Production bundle, but its later Studio phase failed because the
-  disposable `common_site_config.json` lacks the unrelated `socketio_port` setting.
+  exit 0) after adding the floating assets. The full all-app production build
+  also exited 0 after the disposable validation environment received its missing
+  `socketio_port` setting and an npm-registry override; those were runtime-only
+  fixes, not application changes.
 - Synthetic Chromium checks passed for panel controls, Driver.js overlay/highlight,
   progress dots, Back/Next, close-to-checklist, rerender rebinding, source
   restoration, stale-response suppression, and route/reset ordering. An
@@ -144,7 +149,7 @@ not touch `site1.local` or a production database:
   token mismatches, and `release_ready = false` because every entry remains
   fuzzy. It contains 6,247 Arabic-containing entries, 1,349 exact source-text
   rows, and 17 explicit source fallbacks; coverage and fallback counts are in
-  `is_production/locale/ar-machine-audit-summary.json`, with row-level detail in
+  `is_production/locale/review/ar-machine-audit-summary.json`, with row-level detail in
   `ar-machine-review.csv`. No release Arabic PO/MO/CSV was produced.
 - Frappe printed its non-fatal flow-server setup warning after migration. Table-row
   tour steps, MariaDB, production migration/rollback, and authenticated Arabic/RTL
@@ -162,33 +167,31 @@ Run these commands **from the bench root**, the directory containing `apps/` and
 not executed against `site1.local` in this workspace:
 
 ```bash
+cd ~/frappe-bench/apps/is_production
+git remote -v
+git pull --ff-only
+
 cd ~/frappe-bench
-
-git -C apps/is_production fetch origin
-git -C apps/is_production checkout arena/0c16b09c-is-production
-git -C apps/is_production pull --ff-only origin arena/0c16b09c-is-production
-
 # Build this app and its production assets.
 bench build --app is_production --force --production
 
 # Build the entire configured bench, including Frappe and all installed apps.
-bench build
+bench build --force --production
 
 bench --site site1.local migrate
 bench restart
 ```
 
-For a fresh clone where the local branch does not exist yet, use
-`git -C apps/is_production checkout -b arena/0c16b09c-is-production --track origin/arena/0c16b09c-is-production`
-instead of the `checkout` line. See [`local-development.md`](local-development.md)
-for prerequisites, new-site installation, focused tests, and the Arabic review
-commands.
+Stay on the already checked-out branch and use the configured remote; do not
+hardcode `origin`. See [`local-development.md`](local-development.md) for
+prerequisites, the bench Python setup, new-site installation, focused tests,
+and the Arabic review commands.
 
-The app-only `bench build --app is_production --force --production` command was
-verified successfully in the disposable Node 24/SQLite runtime. The full-bench
-build requires all configured apps and dependencies. The update, site
-migration, and restart sequence above was **not** executed against `site1.local`
-or a production site.
+Both `bench build --app is_production --force --production` and the full-bench
+`bench build --force --production` command exited `0` in the disposable Node
+24/SQLite runtime. The full-bench build still requires all configured apps and
+dependencies on a workstation. The update, site migration, and restart sequence
+above was **not** executed against `site1.local` or a production site.
 
 Before running the migration on a real site, take the site's approved backup and
 complete the outstanding Engineering/ERPNext ownership, MPP 2 mapping, migration,

@@ -150,8 +150,9 @@ decoupled**, not fully standalone.
   `ar-review.csv` (the Frappe row export is headerless), and neither draft CSV
   is import-ready.
 - `tools/build_arabic_machine_draft.py` creates the uploaded
-  `ar-machine-draft.po`, headerless `ar-machine-draft.csv`, and provenance-rich
-  `ar-machine-review.csv`. It uses exact/normalized translation memory and an
+  `is_production/locale/review/ar-machine-draft.po`, headerless
+  `ar-machine-draft.csv`, and provenance-rich `ar-machine-review.csv` in the
+  same review directory. It uses exact/normalized translation memory and an
   offline Argos model, preserves formatting through validation, and marks every
   entry fuzzy. It never writes an MO. The model's attribution and reuse review
   remain separate from structural validation.
@@ -162,7 +163,7 @@ decoupled**, not fully standalone.
 - The uploaded machine draft covers all 7,888 source identities with populated
   review values and zero checked formatting mismatches. It is **not a release
   catalog**: Arabic coverage, unchanged-source warnings, and source fallbacks
-  are recorded in `is_production/locale/ar-machine-audit-summary.json` and the
+  are recorded in `is_production/locale/review/ar-machine-audit-summary.json` and the
   review CSV. Final `locale/ar.po`, `translations/ar.csv`, and MO remain
   outstanding. A disposable core-page browser RTL check passed, but it does not
   validate the app's release catalog or authenticated workstation layouts. See
@@ -171,16 +172,20 @@ decoupled**, not fully standalone.
 ## Verification commands
 
 ```bash
+cd ~/frappe-bench
+BENCH_PYTHON="$PWD/env/bin/python"
+cd apps/is_production
+
 # Inventory direct imports/required apps; --strict is the eventual CI gate
-python3 tools/audit_dependencies.py
-python3 tools/audit_dependencies.py --strict
+"$BENCH_PYTHON" tools/audit_dependencies.py
+"$BENCH_PYTHON" tools/audit_dependencies.py --strict
 
 # Direct source scan (review every match; comments are not executable dependencies)
 grep -RIn --binary-files=without-match --exclude-dir=.git --exclude-dir=node_modules \
   --exclude-dir=__pycache__ -i erpnext .
 
 # Python syntax check
-python3 - <<'PY'
+"$BENCH_PYTHON" - <<'PY'
 import pathlib, py_compile
 for root in ('is_production', 'tests', 'tools'):
     for path in pathlib.Path(root).rglob('*.py'):
@@ -189,11 +194,11 @@ print('all Python files compiled')
 PY
 
 # Source-only extraction (requires the pinned Frappe source and Babel)
-FRAPPE_SOURCE=/tmp/frappe_ref TR_OUT=/tmp/tr-current \
-  python3 tools/extract_translations.py
-python3 tools/build_translation_catalog.py /tmp/tr-current/msgids.json /tmp/tr-current/catalog \
+FRAPPE_SOURCE="$PWD/../frappe" TR_OUT=/tmp/tr-current \
+  "$BENCH_PYTHON" tools/extract_translations.py
+"$BENCH_PYTHON" tools/build_translation_catalog.py /tmp/tr-current/msgids.json /tmp/tr-current/catalog \
   --frappe-tm /tmp/tr/frappe_ar.json --erpnext-tm /tmp/tr/erpnext_ar.json
-python3 tools/validate_translation_catalog.py /tmp/tr-current/catalog/ar-draft.po \
+"$BENCH_PYTHON" tools/validate_translation_catalog.py /tmp/tr-current/catalog/ar-draft.po \
   --inventory /tmp/tr-current/msgids.json
 ```
 
