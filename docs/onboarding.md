@@ -100,9 +100,13 @@ not touch `site1.local` or a production database:
   onboarding enabled in the process, the custom pending guard was true; after
   marking only required steps complete in a rolled-back transaction, it became
   false even while the summary flag remained 0. The transaction was rolled back.
+- The Production app asset build passed with Node 24 and Frappe (`DONE`, exit
+  0). A full all-app build also completed the Production bundle, but its later
+  Studio phase failed because the disposable `common_site_config.json` lacks the
+  unrelated `socketio_port` setting.
 - Frappe printed its non-fatal flow-server setup warning after migration. This
-  SQLite run does not certify MariaDB, a real bench asset build, authenticated
-  browser behavior, or production rollback.
+  SQLite run does not certify MariaDB, authenticated browser behavior, or
+  production rollback.
 
 The source POT is refreshed from the tracked application tree. A temporary Arabic
 review draft remains incomplete and unapproved; no `ar.po`, release `ar.mo`, or
