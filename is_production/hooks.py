@@ -4,10 +4,11 @@ app_publisher = "Isambane Mining (Pty) Ltd"
 app_description = "Isambane Mining Frappe App for Production Records"
 app_email = "eben@isambane.co.za"
 app_license = "gpl-3.0"
-# Fully decoupled from ERPNext: this app is self-contained on the Frappe
-# framework (v16.68.0) and ships its own master-data DocTypes (Company,
-# Location, Asset, Employee, ...) under the Master Data module.
-required_apps = ["shridarpatil/frappe_whatsapp", "Isambane-Mining/engineering"]
+# ERPNext is not a direct dependency. The engineering app is still required by
+# existing production workflows; its own ERPNext dependency is tracked in
+# docs/erpnext-dependency-register.md until those workflows are migrated.
+# frappe_whatsapp is not imported by this app and is intentionally not required.
+required_apps = ["Isambane-Mining/engineering"]
 source_link = "http://github.com/buff0k/is_production"
 app_logo_url = "/assets/is_production/images/is-logo.png"
 app_home = "/desk/production"

@@ -9,7 +9,7 @@ from datetime import timedelta
 from html import escape
 from frappe.utils import getdate, add_to_date, nowdate, formatdate, flt, get_datetime, now_datetime
 
-from engineering.engineering.page.adt_hourly_productivity.adt_hourly_productivity import _unavailable_seconds
+from is_production.production.controllers.adt_hourly_productivity import _unavailable_seconds
 from is_production.production.controllers.production_summary_periods import source_hour
 
 # MTD summary fields copied from Monthly Production Planning onto the hour for reports

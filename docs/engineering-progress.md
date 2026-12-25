@@ -1,0 +1,125 @@
+# Engineering progress journal
+
+## 2026-12-25 — standalone-app recovery, current verified state
+
+### Pull request and branch
+
+- PR: https://github.com/RussellTCrivello/is_production/pull/1
+- Read directly through GitHub: **MERGED**, target `main`, head
+  `arena/44f9b4d1-is-production`.
+- Merged at: `2026-12-25T02:48:48Z`.
+- Verified merge commit: `5512b945a5e23295acd2ff6197d40cfbd6c4a58b`.
+- GitHub returned no checks in `statusCheckRollup` and no review decision. No
+  additional merge, push, approval, or branch-protection bypass was attempted.
+- PR diff inspected read-only: **56 files, +2,183/−477**, across commits
+  `70bb985` and `095165d`. It removed the direct ERPNext requirement, added
+  nine master-data DocTypes, rewrote setup/patch code, changed `/app/` links to
+  `/desk/`, and wrapped UI text for translation. Key hunks were reviewed; this
+  is not a clean-install certification.
+- The merged content still listed engineering and WhatsApp in `required_apps`.
+  Thus its “self-contained” README wording did not prove standalone operation;
+  the current branch removes WhatsApp only and still has engineering blockers.
+- Current development branch: `arena/0c16b09c-is-production`.
+- Current HEAD remains the merged commit above; all work described below is
+  uncommitted on the development branch.
+
+### Completed in this cycle
+
+- Repaired invalid exception syntax in `diesel_sheet_scan.py` and two invalid
+  multiline f-strings in `productivity.py`; the percentage formulas are unchanged.
+- Removed `shridarpatil/frappe_whatsapp` from `required_apps`. This does **not**
+  make the app standalone while engineering remains required.
+- Added application-owned pure ADT time/availability/production calculations in
+  `production/controllers/adt_hourly_productivity.py` and rewired the existing
+  ADT consumers. Five differential report cases and clock cases matched the
+  engineering reference; 12 new unit tests pass.
+- Added application-owned pure PBM availability segments in
+  `production/controllers/pbm.py` and rewired the analysis consumer. Seven
+  differential scenarios plus the future-time boundary matched the reference;
+  nine new unit tests pass. Database-backed PBM loading is still unresolved.
+- Added strict local fuel-litre validation in `production/controllers/fuel.py`.
+  The Bell health report no longer imports engineering for this conversion;
+  four new unit tests pass.
+- Added pure A&U summary/percentage-basis/rounding calculations in
+  `production/controllers/availability.py` and rewired the two corresponding
+  calls in `build_grid_data`. Differential summary, basis, and rounding checks
+  matched the reference; five new unit tests pass. The large database-backed
+  A&U engine and its models are not ported by this change.
+- Aligned HOD scheduler documentation and stale test doubles with the current
+  explicit opt-in dispatcher and per-recipient site-selection contract. No
+  recipient validation was weakened.
+- Added reproducible source-only translation tools:
+  `tools/extract_translations.py` and `tools/build_translation_catalog.py`.
+- Added `tools/audit_dependencies.py` for static external imports, required
+  apps, and separately labelled textual references. Its current non-strict audit
+  reports the engineering blockers; `--strict` is reserved for the final gate.
+- Generated and parsed `is_production/locale/main.pot`: **6,726 unique msgids**.
+  Extraction reports **0 errors and 0 warnings**. An independent check found
+  **0 missing messages among 1,319 multiline DocType select-option messages**.
+- Built a temporary Arabic review draft with **449 exact translation-memory
+  matches**, all marked fuzzy, and **6,277 untranslated strings**. A regex check
+  found no placeholder/HTML mismatches in those matches. The draft is not a
+  completed Arabic release and has not been copied to the app's release files.
+
+### Verified test results
+
+| Command / check | Result |
+|---|---|
+| Compile all `is_production`, `tests`, and `tools` Python files | **937 files, 0 syntax errors** |
+| `python3 -m unittest discover -s tests/hod_scheduler` | **39 passed** |
+| Focused ADT/PBM/fuel/A&U/weekly-HOD/singleton/translation/audit suite | **61 passed** |
+| `python3 -m unittest discover -s tests -p 'test_*.py'` | **131 run; 2 import errors** |
+| Bell data-health tests | **24 passed** |
+| HOD availability-grid tests with lightweight Frappe stubs | **10 passed** (not a real-Frappe integration run) |
+| Source extraction | **6,726 unique msgids; 0 errors; 0 warnings** |
+| Workspace POT parse | **6,726 messages parsed successfully** |
+
+The two full-discovery errors are `tests/test_hod_date_override.py` (missing
+`frappe`) and `tests/test_hourly_equipment_downtime.py` (missing
+`frappe.model.document.Document`). They are environment/dependency errors, not
+claims of a passing full suite. Earlier diesel-receipt and daily-sheet discovery
+results remain **43 run / 23 passed / 20 skipped** and **32 run / 18 passed /
+14 skipped**, respectively; optional imaging dependencies are unavailable.
+
+There is no `bench`, installed Frappe package, site, MariaDB, or Redis service
+in this sandbox. The project declares Python `>=3.14`, while the sandbox has
+Python 3.11.2. Clean installation, migration, upgrade, database preservation,
+RTL browser rendering, PDF/PPTX generation, and real scheduled-job execution
+have **not** been verified here.
+
+### Outstanding critical work
+
+1. **Remove the indirect ERPNext dependency through
+   `Isambane-Mining/engineering`.** Engineering declares ERPNext and
+   `buff0k/ir`; it remains in `required_apps` and is still imported for PBM
+   loading, A&U models/reports, and dynamic daily dashboards.
+2. Replace or migrate the engineering-backed PBM, A&U, Bell, HOD, and MPP 2
+   relationships without deleting or renaming existing data. The new pure
+   calculation modules do not replace those data models or report backends.
+3. Complete the application-owned A&U database/report backend; the new module
+   covers only pure summary/rounding operations.
+4. Complete professional Arabic translation and RTL review. The current POT is
+   only a source catalog; no final `locale/ar.po`, `translations/ar.csv`, MO,
+   or validated RTL artifact has been produced.
+5. Review the repeated `execute` definitions in `productivity.py` behaviorally;
+   do not delete them merely to make the file shorter.
+6. Add architectural CI checks for direct and transitive dependencies and
+   DocType ownership, then run the full suite on a real Frappe **v16.68.0**
+   bench with a clean site and no ERPNext/engineering/WhatsApp app.
+
+### Localization status
+
+- English remains the source language. Arabic is not complete.
+- Preserve `{0}`, other placeholders, `%s`, HTML, acronyms, dates, units, and
+  technical identifiers during translation. Reused translation-memory entries
+  remain fuzzy until reviewed in their actual app context.
+- The source extractor retains numeric, version, and time-only options as well
+  as alphabetic messages; do not reintroduce an alphabetic-only filter.
+
+### Next implementation priority
+
+Continue the dependency register item by item: implement and test an owned
+replacement for each actively used database model/report backend, add a
+non-destructive migration, rewire consumers, and only then remove the external
+requirement. Do not describe or deploy this branch as a completed standalone
+application.

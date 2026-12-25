@@ -2,6 +2,7 @@
 from datetime import datetime
 import unittest
 import json
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import sys
@@ -56,8 +57,10 @@ class WeeklyHod(unittest.TestCase):
         hod.dispatch_weekly_hod()
         self.f.get_all.assert_not_called()
         self.f.enqueue.assert_not_called()
-        with self.assertRaisesRegex(ValueError, 'only on Isambane Live'):
-            hod._email_ready()
+        self.f.get_single_value.return_value = 0
+        with patch.dict(sys.modules, {"frappe.utils": SimpleNamespace(cint=lambda value: int(value or 0))}):
+            with self.assertRaisesRegex(ValueError, 'only on Isambane Live'):
+                hod._email_ready()
         self.f.sendmail.assert_not_called()
 
     def test_other_days_and_window(self):

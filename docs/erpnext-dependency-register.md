@@ -1,0 +1,133 @@
+# ERPNext dependency-removal register
+
+Last verified: 2026-12-25 UTC  
+Branch: `arena/0c16b09c-is-production`  
+Repository: https://github.com/RussellTCrivello/is_production
+
+## Status summary
+
+| Area | Current evidence | Disposition |
+|---|---|---|
+| Direct `erpnext` Python/JS imports | No executable direct import was found in the repository scan. Remaining matches are comments/documentation. | Keep the automated scan in CI. |
+| Direct `required_apps` entry for ERPNext | Removed by earlier decoupling work. | Complete for the direct entry. |
+| `shridarpatil/frappe_whatsapp` | Removed from this working branch's `required_apps`; no executable WhatsApp integration reference was found. | Removed; verify on the next migrate. |
+| `Isambane-Mining/engineering` | Still listed in `required_apps`. Its own `engineering/hooks.py` declares `required_apps = ["frappe/erpnext", "buff0k/ir"]`. Static and dynamic references remain. | **BLOCKER — not standalone yet.** |
+| `buff0k/ir` | Indirect dependency of engineering. | **BLOCKER — included in the engineering migration.** |
+| Non-local DocType relationships | `MPP 2` is a Link target in `HP 2`; engineering child DocTypes are used by production/HOD schedules. No local `MPP 2` DocType was found. | **BLOCKER — ownership/migration required.** |
+| Application-owned master data | `master_data/` contains Company, Location, Asset, Asset Category, Employee, Item, Branch, Customer, and Project DocTypes. | Retained; validate links during clean migration. |
+
+A repository-wide search for `erpnext` alone is not sufficient: an indirect
+ dependency can be declared by another required app. The engineering declaration
+was inspected directly at
+https://github.com/Isambane-Mining/engineering/blob/main/engineering/hooks.py.
+
+## Dependency and replacement register
+
+### 1. Engineering Python modules
+
+The current AST scan finds six static engineering import statements in four
+production files, plus dynamic report/page loading:
+
+| Current reference | Used for | Replacement/status |
+|---|---|---|
+| `engineering.controllers.pbm` in `hourly_productivity_analysis.py` and `hourly_productivity_summary.py` | Database-backed PBM record loading | **Partial:** pure time-weighted segments are owned in `production/controllers/pbm.py`; `get_pbm_records` and its model remain unresolved. |
+| `engineering.engineering.doctype.availability_and_utilisation` in `hod_presentation.py` | A&U document calculations | **Pending:** owned DocType/model and migration. |
+| `engineering.engineering.report.availability_and_utilisation_month_end_report` in `hod_presentation.py` and `avail_and_util_report.py` | Month-end A&U calculations/details | **Pending:** port required calculations and replace report adapters; do not copy ERPNext-dependent subsystems wholesale. |
+| Dynamic `daily_availability_and_utilization_dashboard` loading in HOD reports | HOD engineering dashboard composition | **Pending:** explicit application-owned backend. |
+| Dynamic `availability_and_utilisation_engine_(24)` loading in HOD reports | Industry Formula A&U snapshot | **Pending:** owned Industry Formula backend. |
+
+Completed pure-function replacements:
+
+- `production/controllers/adt_hourly_productivity.py`: ADT hourly buckets,
+  unavailable-time overlap, excavator events, and target factors. Existing
+  consumers now use this module; database/report rendering remains separate.
+- `production/controllers/pbm.py`: deterministic PBM availability segments.
+  This does not own PBM records or replace `get_pbm_records`.
+- `production/controllers/fuel.py`: strict finite, nonnegative litre conversion.
+  The Bell health report no longer imports engineering for this operation.
+- `production/controllers/availability.py`: pure A&U summary aggregation,
+  percentage-basis application, and rounding. `build_grid_data` uses these
+  functions; the full engineering engine is still required elsewhere.
+
+Each port has unit tests and differential checks against the downloaded
+engineering reference. These checks establish calculation parity only, not a
+clean installation or migration.
+
+### 2. Engineering DocTypes and records
+
+The audit found references to, among others:
+
+- `Availability and Utilisation`, `Availability Child`, `Availability Day Entry 1`
+- `Utilisation Child`, `Utilisation Day Entry`
+- `Availability and Utilisation Efficiency Comments`, `Availability and Utilisation Efficiency Improvements`
+- `Sample Efficiency Child`, `WearCheck Results`, `WearCheck Users`
+- `Breakdown History`, `Plant Breakdown or Maintenance`
+- `API Bell Settings`, `Bell Results`, `Bell Operating Hours Reading`, `Bell Equipment Fuel Consumption`
+- `Plant Technical Specification`, `Support Equipment`, `Support Equipment Assets`
+- `Mechanical Downtime sign-off`, `Mechanical Service Report`
+- `Startup and Fatigue spesification`
+- `MPP 2` (also not owned by the current `is_production` DocType set)
+
+Each referenced model must be classified as (a) already owned locally, (b)
+replaceable with a Frappe-native model, or (c) requiring an owned replacement
+plus a data migration. No records should be deleted or renamed as part of the
+dependency removal. A same-named replacement must not be introduced while the
+engineering DocType still owns the global Frappe DocType name; use an explicit
+migration/ownership plan.
+
+### 3. Installation and runtime verification still required
+
+- Install on a clean Frappe **v16.68.0** site with no ERPNext, engineering,
+  `buff0k/ir`, or WhatsApp app.
+- Run install, migrate, patches, scheduled jobs, and restart checks.
+- Verify all Link/Table targets resolve to an installed DocType.
+- Verify existing records and relationships survive the engineering migration.
+- Run architectural tests that inspect both direct and transitive
+  `required_apps` declarations.
+- Run Arabic/RTL browser checks with English retained as an additional language.
+
+Until those checks pass, the application must be described as **partially
+decoupled**, not fully standalone.
+
+## Localization artifacts and verification
+
+- `is_production/locale/main.pot` is generated from the application source and
+  currently contains **6,726 unique msgids**.
+- `tools/extract_translations.py` uses the pinned Frappe v16.68.0 extractors;
+  it retains numeric/time options and reports extraction errors separately.
+- `tools/build_translation_catalog.py` creates a POT and an explicitly fuzzy
+  Arabic review draft. It rejects translation-memory matches whose checked
+  placeholders or HTML tags differ.
+- Current temporary draft: **449 fuzzy matches, 6,277 untranslated**. It is not
+  a release catalog. Final `locale/ar.po`, `translations/ar.csv`, MO, and RTL
+  validation remain outstanding.
+
+## Verification commands
+
+```bash
+# Inventory direct imports/required apps; --strict is the eventual CI gate
+python3 tools/audit_dependencies.py
+python3 tools/audit_dependencies.py --strict
+
+# Direct source scan (review every match; comments are not executable dependencies)
+grep -RIn --binary-files=without-match --exclude-dir=.git --exclude-dir=node_modules \
+  --exclude-dir=__pycache__ -i erpnext .
+
+# Python syntax check
+python3 - <<'PY'
+import pathlib, py_compile
+for root in ('is_production', 'tests', 'tools'):
+    for path in pathlib.Path(root).rglob('*.py'):
+        py_compile.compile(str(path), doraise=True)
+print('all Python files compiled')
+PY
+
+# Source-only extraction (requires the pinned Frappe source and Babel)
+FRAPPE_SOURCE=/tmp/frappe_ref TR_OUT=/tmp/tr \
+  python3 tools/extract_translations.py
+python3 tools/build_translation_catalog.py /tmp/tr/msgids.json /tmp/tr/catalog \
+  --frappe-tm /tmp/tr/frappe_ar.json --erpnext-tm /tmp/tr/erpnext_ar.json
+```
+
+The register will be updated with the replacement commit, migration patch, and
+test evidence as each item is completed.

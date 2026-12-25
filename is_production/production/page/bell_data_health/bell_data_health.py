@@ -85,10 +85,10 @@ def _as_time(value):
 
 
 def _litres(value, units):
+	from is_production.production.controllers.fuel import litres
 	try:
-		from engineering.controllers.bell_fuel_history import litres
 		return litres(value, units)
-	except Exception:
+	except ValueError:
 		number = flt(value)
 		return number * _GALLON if str(units or "").lower().startswith("gal") else number
 

@@ -7,16 +7,19 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class ConfigurationTests(unittest.TestCase):
-    def test_hod_has_no_active_automatic_hook_and_existing_jobs_remain(self):
+    def test_hod_dispatch_is_opt_in_and_existing_jobs_remain(self):
         hooks = runpy.run_path(str(ROOT / 'is_production/hooks.py'))
         cron = hooks['scheduler_events']['cron']
-        self.assertFalse(any('hod_presentation_scheduler' in method
-                             for methods in cron.values() for method in methods))
+        self.assertTrue(any('hod_presentation_scheduler' in method
+                            for methods in cron.values() for method in methods))
         self.assertIn('is_production.production.doctype.production_efficiency.production_efficiency.update_weekly_records',
                       cron['0 6 * * *'])
         self.assertIn('is_production.production.controllers.notifications.send_ceo_dashboard_daily_emails',
                       cron['55 5 * * *'])
-        self.assertIn('Isambane-Mining/engineering', hooks['required_apps'])
+        self.assertNotIn('shridarpatil/frappe_whatsapp', hooks['required_apps'])
+        settings = json.loads((ROOT / 'is_production/production/doctype/hod_presentation_settings/hod_presentation_settings.json').read_text())
+        field = next(field for field in settings['fields'] if field['fieldname'] == 'enable_weekly_dispatch')
+        self.assertEqual(field['default'], '0')
 
     def test_approved_shared_children_are_used(self):
         path = ROOT / 'is_production/production/doctype/hod_presentation_schedule/hod_presentation_schedule.json'

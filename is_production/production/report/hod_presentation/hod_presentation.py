@@ -24,6 +24,7 @@ from frappe.utils import (
     time_diff_in_hours,
 )
 
+from is_production.production.controllers import availability
 from is_production.production.report.production_performance.production_performance import (
     get_production_actuals,
 )
@@ -3185,8 +3186,8 @@ def build_grid_data(module, *, site, start_date, end_date, machine_scope,
             if not selected:
                 output[cohort] = {'avail': None, 'util': None}
                 continue
-            summary = module.au_engine.build_summary_row(selected, indent=0)
-            module.au_engine.apply_au_percentage_basis([summary], au_target_filter)
+            summary = availability.build_summary_row(selected, indent=0)
+            availability.apply_au_percentage_basis([summary], au_target_filter)
             output[cohort] = {
                 'avail': summary.get('availability_percentage'),
                 'util': summary.get('utilisation_percentage'),

@@ -106,14 +106,14 @@ def get_columns():
 
     for slot in SLOT_LABELS:
         columns.append({
-            "label": _(f"{slot} Used"),
+            "label": _("{0} Used").format(slot),
             "fieldname": make_slot_fieldname(slot, "used"),
             "fieldtype": "Int",
             "width": 70
         })
 
         columns.append({
-            "label": _(f"{slot} Avail"),
+            "label": _("{0} Avail").format(slot),
             "fieldname": make_slot_fieldname(slot, "avail"),
             "fieldtype": "Int",
             "width": 70
