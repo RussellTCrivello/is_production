@@ -110,7 +110,11 @@ have **not** been verified here.
    branches contain no MPP 2 DocType schema. Obtain the site DocType export,
    representative parent/child records, and an explicit migration and rollback
    plan before changing any link. A speculative mapping draft was withdrawn;
-   no MPP 2 records were changed.
+   no MPP 2 records were changed. The user explicitly requires the actual
+   parent/child schemas and representative records, and has not approved an
+   automatic mapping to Monthly Production Planning before the schemas and
+   business rules are compared. Missing or ambiguous mappings must be reported,
+   never guessed or silently discarded.
 3. Complete the application-owned A&U database/report backend; the new module
    covers only pure summary/rounding operations.
 4. Complete professional Arabic translation and RTL review. The current POT is

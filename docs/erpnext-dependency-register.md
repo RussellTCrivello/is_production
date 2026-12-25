@@ -77,6 +77,14 @@ Planning. A safe migration needs the actual DocType JSON, representative
 records (including child rows), and an explicit mapping/rollback plan. No
 MPP 2 record update or destructive migration has been applied.
 
+The required input is the MPP 2 parent DocType JSON, all child-table DocType
+JSON files, at least three representative parent records and their child rows,
+plus relevant custom fields, property setters, and workflows. Automatic mapping
+to Monthly Production Planning is **not approved** until the schemas and business
+rules have been compared. Missing or ambiguous mappings must be reported for
+review, never silently discarded or guessed; original record names,
+relationships, values, and audit history must be preserved wherever possible.
+
 Each referenced model must be classified as (a) already owned locally, (b)
 replaceable with a Frappe-native model, or (c) requiring an owned replacement
 plus a data migration. No records should be deleted or renamed as part of the
